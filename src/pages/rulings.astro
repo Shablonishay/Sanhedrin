@@ -2,7 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+function getYouTubeEmbedUrl(url) {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]+)/);
+  return `https://www.youtube-nocookie.com/embed/${match ? match[1] : ''}`;
+}
+
 const rulings = [
+  {
+    title: 'פסיקת בית הדין בנושא: תקיעת שופר בראש השנה בשבת ה\'תשפ"ו',
+    date: 'ד\' באלול ה\'תשפ"ו',
+    video: 'https://youtu.be/FM1-7lE2wO4',
+    type: 'פסיקה',
+  },
   {
     title: 'החלטת והכרזת בית הדין בנושא חזרת החטופים',
     date: 'ה\' במרחשוון ה\'תשפ"ו',
@@ -86,43 +97,70 @@ const letters = [
               {ruling.date && <p class="text-gray-500 text-xs">{ruling.date}</p>}
             </div>
             <div class="flex gap-2 shrink-0">
-              <a
-                href={ruling.file}
-                target="_blank"
-                rel="noopener"
-                class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors"
-              >
-                פתח ↗
-              </a>
-              <a
-                href={ruling.file}
-                download
-                class="text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors"
-              >
-                הורדה
-              </a>
+              {ruling.video ? (
+                <a
+                  href={ruling.video}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors"
+                >
+                  צפייה ביוטיוב ↗
+                </a>
+              ) : (
+                <>
+                  <a
+                    href={ruling.file}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors"
+                  >
+                    פתח ↗
+                  </a>
+                  <a
+                    href={ruling.file}
+                    download
+                    class="text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors"
+                  >
+                    הורדה
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
-          <details class="border-t border-[#dde3ed]">
-            <summary class="px-5 py-3 text-sm text-[#003f87] font-medium cursor-pointer hover:bg-[#f5f8ff] list-none flex items-center gap-2 select-none">
-              <svg class="w-4 h-4 transition-transform details-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-              צפייה במסמך
-            </summary>
-            <div class="border-t border-[#dde3ed] bg-gray-50 p-1">
-              <p class="text-xs text-gray-400 px-3 py-2">
-                אם המסמך לא נטען, לחץ "פתח ↗" בכפתורים לעיל לצפייה בלשונית חדשה.
-              </p>
-              <iframe
-                data-src={ruling.file}
-                class="w-full border-0 pdf-frame"
-                style="height: 700px;"
-                title={ruling.title}
-              ></iframe>
+          {ruling.video ? (
+            <div class="border-t border-[#dde3ed] bg-gray-50 p-3">
+              <div class="aspect-video w-full">
+                <iframe
+                  src={getYouTubeEmbedUrl(ruling.video)}
+                  class="w-full h-full border-0 rounded"
+                  title={ruling.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
             </div>
-          </details>
+          ) : (
+            <details class="border-t border-[#dde3ed]">
+              <summary class="px-5 py-3 text-sm text-[#003f87] font-medium cursor-pointer hover:bg-[#f5f8ff] list-none flex items-center gap-2 select-none">
+                <svg class="w-4 h-4 transition-transform details-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                צפייה במסמך
+              </summary>
+              <div class="border-t border-[#dde3ed] bg-gray-50 p-1">
+                <p class="text-xs text-gray-400 px-3 py-2">
+                  אם המסמך לא נטען, לחץ "פתח ↗" בכפתורים לעיל לצפייה בלשונית חדשה.
+                </p>
+                <iframe
+                  data-src={ruling.file}
+                  class="w-full border-0 pdf-frame"
+                  style="height: 700px;"
+                  title={ruling.title}
+                ></iframe>
+              </div>
+            </details>
+          )}
         </div>
       ))}
     </div>
