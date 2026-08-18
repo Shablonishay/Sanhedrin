@@ -7,14 +7,17 @@ function getYouTubeEmbedUrl(url) {
   return `https://www.youtube-nocookie.com/embed/${match ? match[1] : ''}`;
 }
 
+// every entry needs a unique id: field — used for the #hash share links
 const rulings = [
   {
+    id: 'shofar-rosh-hashana',
     title: 'פסיקת בית הדין בנושא: תקיעת שופר בראש השנה בשבת ה\'תשפ"ו',
     date: 'ד\' באלול ה\'תשפ"ו',
     video: 'https://youtu.be/FM1-7lE2wO4',
     type: 'פסיקה',
   },
   {
+    id: 'turkey-curse-warning',
     title: 'פסיקת בית הדין בנושא: "המקלל את ישראל יקולל" (בעקבות התעצמות טורקיה וכניסתה לסוריה)',
     date: 'כ"ח בתמוז ה\'תשפ"ו',
     note: 'הפסיקה משולבת בגוף כתבה באנגלית באתר Israel365 News',
@@ -22,18 +25,21 @@ const rulings = [
     type: 'פסיקה',
   },
   {
+    id: 'hostages-return',
     title: 'החלטת והכרזת בית הדין בנושא חזרת החטופים',
     date: 'ה\' במרחשוון ה\'תשפ"ו',
     file: base + 'pdfs/ruling-hostages.pdf',
     type: 'פסיקה',
   },
   {
+    id: 'youth-law-proposal',
     title: 'הצעת הסנהדרין לחוק הנוער לגבי הוצאת ילדים ממשפחותיהם',
     date: 'ז\' באייר ה\'תשפ"ה',
     file: base + 'pdfs/proposal-youth-law.pdf',
     type: 'הצעה',
   },
   {
+    id: 'aharon-hacohen-day',
     title: 'פסיקת בית הדין בנושא: יום אהרן הכהן',
     date: 'כ"ה בתמוז ה\'תשפ"ד',
     file: base + 'pdfs/ruling-aharon-cohen.pdf',
@@ -41,28 +47,34 @@ const rulings = [
   },
 ];
 
+// every entry needs a unique id: field — used for the #hash share links
 const letters = [
   {
+    id: 'jewish-people',
     title: 'לאחינו בני ישראל',
     desc: 'קריאה לאחדות ולחידוש הסנהדרין בדורנו',
     file: base + 'pdfs/letter-to-jewish-people.pdf',
   },
   {
+    id: 'israeli-leaders',
     title: 'מכתב למנהיגי ישראל',
     desc: 'פנייה לנבחרי הציבור ומנהיגי המדינה',
     file: base + 'pdfs/letter-israeli-leaders.pdf',
   },
   {
+    id: 'persians',
     title: 'מכתב לפרסיים',
     desc: 'מסר לאחיהם בפרס על הסנהדרין',
     file: base + 'pdfs/letter-persians.pdf',
   },
   {
+    id: 'muslims',
     title: 'קריאה למוסלמים',
     desc: 'קריאה לבני שם לשמור שבע מצוות בני נוח',
     file: base + 'pdfs/letter-muslims.pdf',
   },
   {
+    id: 'british-people',
     title: 'Letter to the British People',
     desc: 'A call to the British public regarding the Sanhedrin',
     file: base + 'pdfs/letter-british-people.pdf',
@@ -94,7 +106,7 @@ const letters = [
     <h2 class="text-xl font-bold text-[#003f87] mb-4">פסיקות בית הדין</h2>
     <div class="space-y-4 mb-10">
       {rulings.map(ruling => (
-        <div class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden">
+        <div id={`ruling-${ruling.id}`} class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden scroll-mt-20">
           <div class="p-5 flex items-start gap-4 flex-wrap">
             <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#e8f0fb] text-[#003f87]">
               {ruling.type}
@@ -142,6 +154,14 @@ const letters = [
                   </a>
                 </>
               )}
+              <button
+                type="button"
+                class="share-btn text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors"
+                data-share-id={`ruling-${ruling.id}`}
+                data-share-title={ruling.title}
+                aria-label={`שיתוף קישור ישיר לפריט: ${ruling.title}`}
+                aria-live="polite"
+              >שיתוף</button>
             </div>
           </div>
 
@@ -186,7 +206,7 @@ const letters = [
     <h2 class="text-xl font-bold text-[#003f87] mb-4">מכתבים ומסמכים נוספים</h2>
     <div class="space-y-4 mb-10">
       {letters.map(letter => (
-        <div class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden">
+        <div id={`letter-${letter.id}`} class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden scroll-mt-20">
           <div class="p-5 flex items-start gap-4 flex-wrap">
             <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#fff3e0] text-[#b45309]">
               מכתב
@@ -211,6 +231,14 @@ const letters = [
               >
                 הורדה
               </a>
+              <button
+                type="button"
+                class="share-btn text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors"
+                data-share-id={`letter-${letter.id}`}
+                data-share-title={letter.title}
+                aria-label={`שיתוף קישור ישיר לפריט: ${letter.title}`}
+                aria-live="polite"
+              >שיתוף</button>
             </div>
           </div>
 
@@ -251,6 +279,39 @@ const letters = [
   details[open] .details-arrow {
     transform: rotate(180deg);
   }
+
+  @keyframes share-target-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0.45);
+      border-color: #003f87;
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(0, 63, 135, 0);
+      border-color: #003f87;
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0);
+      border-color: #dde3ed;
+    }
+  }
+
+  .share-target-highlight {
+    animation: share-target-pulse 2s ease-out 1;
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .share-target-highlight {
+      animation: none;
+      box-shadow: 0 0 0 3px rgba(0, 63, 135, 0.45);
+      border-color: #003f87;
+      transition: box-shadow 1.4s ease-out, border-color 1.4s ease-out;
+    }
+    .share-target-highlight.share-target-fade {
+      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0);
+      border-color: #dde3ed;
+    }
+  }
 </style>
 
 <script>
@@ -267,4 +328,91 @@ const letters = [
       }
     });
   });
+
+  // Share button: build a per-item deep link, share/copy it, give feedback.
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.share-btn');
+    if (!btn) return;
+
+    var id = btn.getAttribute('data-share-id');
+    var title = btn.getAttribute('data-share-title') || document.title;
+    if (!id) return;
+
+    var url = new URL(location.href);
+    url.hash = id;
+    var shareUrl = url.toString();
+
+    function showCopied() {
+      if (!btn.dataset.originalLabel) btn.dataset.originalLabel = btn.textContent;
+      btn.textContent = 'הועתק ✓';
+      btn.classList.add('pointer-events-none');
+      window.clearTimeout(btn._shareResetTimer);
+      btn._shareResetTimer = window.setTimeout(function () {
+        btn.textContent = btn.dataset.originalLabel;
+        btn.classList.remove('pointer-events-none');
+      }, 1600);
+    }
+
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+      else window.prompt('העתיקו את הקישור:', shareUrl);
+    }
+
+    function copyViaClipboardApi() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(showCopied, legacyCopy);
+      } else {
+        legacyCopy();
+      }
+    }
+
+    if (navigator.share) {
+      navigator.share({ title: title, url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyViaClipboardApi();
+      });
+    } else {
+      copyViaClipboardApi();
+    }
+  });
+
+  // On load: if the URL hash points at a card, highlight it.
+  // Scrolling is not done here — it's the browser's native #id anchor-jump,
+  // which already ran before this script executes and respects each card's
+  // scroll-mt-20 so it clears the sticky navbar correctly.
+  (function () {
+    if (!location.hash || location.hash.length < 2) return;
+    var id = location.hash.slice(1);
+    var target = document.getElementById(id);
+    if (!target || !/^(ruling|letter)-/.test(id)) return;
+
+    target.classList.add('share-target-highlight');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.classList.add('share-target-fade');
+      });
+    });
+
+    var cleanup = function () {
+      target.classList.remove('share-target-highlight', 'share-target-fade');
+    };
+    target.addEventListener('animationend', cleanup, { once: true });
+    window.setTimeout(cleanup, 2200);
+
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.addEventListener('blur', function () {
+      target.removeAttribute('tabindex');
+    }, { once: true });
+  })();
 </script>
