@@ -15,6 +15,13 @@ const rulings = [
     type: 'פסיקה',
   },
   {
+    title: 'פסיקת בית הדין בנושא: "המקלל את ישראל יקולל" (בעקבות התעצמות טורקיה וכניסתה לסוריה)',
+    date: 'כ"ח בתמוז ה\'תשפ"ו',
+    note: 'הפסיקה משולבת בגוף כתבה באנגלית באתר Israel365 News',
+    link: 'https://israel365news.com/419611/turkeys-f-35-push-its-march-into-syria-and-the-sanhedrins-warning-whoever-curses-israel-will-be-cursed/#:~:text=The%20full%20ruling%2C%20issued%20by%20the%20Sanhedrin%E2%80%99s%20sitting%20court%2C%20reads%20as%20follows%3A',
+    type: 'פסיקה',
+  },
+  {
     title: 'החלטת והכרזת בית הדין בנושא חזרת החטופים',
     date: 'ה\' במרחשוון ה\'תשפ"ו',
     file: base + 'pdfs/ruling-hostages.pdf',
@@ -95,9 +102,19 @@ const letters = [
             <div class="flex-1 min-w-0">
               <h3 class="font-semibold text-[#003f87] leading-snug mb-0.5">{ruling.title}</h3>
               {ruling.date && <p class="text-gray-500 text-xs">{ruling.date}</p>}
+              {ruling.note && <p class="text-gray-500 text-xs">{ruling.note}</p>}
             </div>
             <div class="flex gap-2 shrink-0">
-              {ruling.video ? (
+              {ruling.link ? (
+                <a
+                  href={ruling.link}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors"
+                >
+                  צפייה בפסיקה בכתבה ↗
+                </a>
+              ) : ruling.video ? (
                 <a
                   href={ruling.video}
                   target="_blank"
@@ -128,7 +145,7 @@ const letters = [
             </div>
           </div>
 
-          {ruling.video ? (
+          {ruling.link ? null : ruling.video ? (
             <div class="border-t border-[#dde3ed] bg-gray-50 p-3">
               <div class="aspect-video w-full">
                 <iframe
