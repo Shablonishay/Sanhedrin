@@ -144,8 +144,6 @@ const letters = [
                 <button
                   type="button"
                   id={btnId}
-                  popovertarget={menuId}
-                  popovertargetaction="toggle"
                   class="kebab-btn w-7 h-7 inline-flex items-center justify-center rounded border border-[#003f87] text-[#003f87] hover:bg-[#003f87] hover:text-white transition-colors"
                   aria-haspopup="true"
                   aria-expanded="false"
@@ -159,7 +157,7 @@ const letters = [
                   </svg>
                 </button>
 
-                <div id={menuId} popover aria-labelledby={btnId} class="kebab-menu">
+                <div id={menuId} aria-labelledby={btnId} class="kebab-menu">
                   {isFile && (
                     <a href={ruling.file} download class="kebab-item">הורדה</a>
                   )}
@@ -248,8 +246,6 @@ const letters = [
                 <button
                   type="button"
                   id={btnId}
-                  popovertarget={menuId}
-                  popovertargetaction="toggle"
                   class="kebab-btn w-7 h-7 inline-flex items-center justify-center rounded border border-[#003f87] text-[#003f87] hover:bg-[#003f87] hover:text-white transition-colors"
                   aria-haspopup="true"
                   aria-expanded="false"
@@ -263,7 +259,7 @@ const letters = [
                   </svg>
                 </button>
 
-                <div id={menuId} popover aria-labelledby={btnId} class="kebab-menu">
+                <div id={menuId} aria-labelledby={btnId} class="kebab-menu">
                   <a href={letter.file} download class="kebab-item">הורדה</a>
                   <button
                     type="button"
@@ -350,42 +346,32 @@ const letters = [
     }
   }
 
-  /* Kebab overflow-menu (⋮) for "הורדה" / "שיתוף".
-     Primary mechanism: native Popover API — the panel renders in the
-     browser's top layer when shown, so it is immune to any ancestor's
-     overflow/z-index by construction (covers every card variant,
-     including link-only rulings, whose card is exactly header-height
-     with nothing below it). Position is computed in JS (see script).
-     Fallback for browsers without the Popover API reuses the plain
-     absolute-dropdown idiom Navbar.astro already uses for its own
-     "עוד" menu — safe now that overflow-hidden no longer lives on the
-     outer card. */
+  /* Kebab overflow-menu (⋮) for "הורדה" / "שיתוף": a plain dropdown
+     anchored to its own trigger button via the button's `relative`
+     wrapper — the same idiom Navbar.astro already uses for its "עוד"
+     menu. overflow-hidden was moved off the outer card (onto just the
+     PDF/video blocks that need corner-clipping) so this panel is never
+     cut off, even on cards with no lower content block. */
   .kebab-menu {
-    margin: 0;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0.25rem;
+    z-index: 20;
     padding: 0.25rem;
     min-width: 8.5rem;
     max-width: 85vw;
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
     background: #fff;
     border: 1px solid #dde3ed;
     border-radius: 0.5rem;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
-    position: fixed;
   }
 
-  @supports not selector(:popover-open) {
-    .kebab-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 0.25rem;
-    }
-    .kebab-menu.kebab-menu--open {
-      display: flex;
-    }
+  .kebab-menu.kebab-menu-open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
   }
 
   .kebab-item {
@@ -432,105 +418,54 @@ const letters = [
     });
   });
 
-  // Kebab overflow-menu (⋮) for "הורדה" / "שיתוף": prefers the native
-  // Popover API (top layer — immune to any ancestor overflow/z-index,
-  // so it works even for link-only ruling cards whose card is nothing
-  // but its header). Falls back to a manual absolute dropdown — the
-  // same idiom Navbar.astro already uses for its "עוד" menu — for
-  // browsers without Popover API support.
+  // Kebab overflow-menu (⋮) for "הורדה" / "שיתוף": a plain dropdown
+  // anchored to its own trigger button (same idiom Navbar.astro already
+  // uses for its "עוד" menu). Opens on button click, closes on outside
+  // click, Escape, or choosing any item.
   (function () {
-    var supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
-
-    function isOpen(menu) {
-      return supportsPopover && menu.matches(':popover-open');
-    }
+    var openMenu = null;
 
     function closeMenu(menu) {
       if (!menu) return;
-      if (supportsPopover) {
-        if (isOpen(menu)) menu.hidePopover();
-      } else if (menu.classList.contains('kebab-menu--open')) {
-        menu.classList.remove('kebab-menu--open');
-        var btn = document.getElementById(menu.getAttribute('aria-labelledby'));
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
+      menu.classList.remove('kebab-menu-open');
+      var btn = document.getElementById(menu.getAttribute('aria-labelledby'));
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (openMenu === menu) openMenu = null;
     }
 
-    var menus = Array.prototype.slice.call(document.querySelectorAll('.kebab-menu'));
+    document.querySelectorAll('.kebab-btn').forEach(function (btn) {
+      var menu = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!menu) return;
 
-    menus.forEach(function (menu) {
-      var btn = document.getElementById(menu.getAttribute('aria-labelledby'));
-      if (!btn) return;
-
-      if (supportsPopover) {
-        menu.addEventListener('beforetoggle', function (e) {
-          if (e.newState !== 'open') return;
-          var r = btn.getBoundingClientRect();
-          menu.style.top = (r.bottom + 6) + 'px';
-          menu.style.left = r.left + 'px';
-        });
-        menu.addEventListener('toggle', function (e) {
-          var open = e.newState === 'open';
-          btn.setAttribute('aria-expanded', String(open));
-          if (!open) return;
-          requestAnimationFrame(function () {
-            var m = menu.getBoundingClientRect();
-            var margin = 8;
-            if (m.right > window.innerWidth - margin) {
-              menu.style.left = Math.max(margin, window.innerWidth - m.width - margin) + 'px';
-            }
-            if (m.bottom > window.innerHeight - margin) {
-              var r2 = btn.getBoundingClientRect();
-              menu.style.top = Math.max(margin, r2.top - m.height - 6) + 'px';
-            }
-          });
-        });
-      } else {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var willOpen = !menu.classList.contains('kebab-menu--open');
-          menus.forEach(closeMenu);
-          if (willOpen) {
-            menu.classList.add('kebab-menu--open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = menu === openMenu;
+        if (openMenu) closeMenu(openMenu);
+        if (!wasOpen) {
+          menu.classList.add('kebab-menu-open');
+          btn.setAttribute('aria-expanded', 'true');
+          openMenu = menu;
+        }
+      });
     });
 
-    if (!supportsPopover) {
-      document.addEventListener('click', function () { menus.forEach(closeMenu); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
-        menus.forEach(function (menu) {
-          var wasOpen = menu.classList.contains('kebab-menu--open');
-          closeMenu(menu);
-          if (wasOpen) {
-            var btn = document.getElementById(menu.getAttribute('aria-labelledby'));
-            if (btn) btn.focus();
-          }
-        });
-      });
-    } else {
-      // Native light-dismiss already closes the popover on outside click
-      // and Escape; this only restores focus to the trigger after an
-      // Escape-close, which the Popover API does not guarantee on its own.
-      document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
-        var open = menus.filter(isOpen)[0];
-        if (!open) return;
-        var btn = document.getElementById(open.getAttribute('aria-labelledby'));
-        requestAnimationFrame(function () { if (btn) btn.focus(); });
-      });
-    }
+    // Outside click closes the open menu (clicks inside it, e.g. on a
+    // kebab-item, are handled by the dedicated listener below).
+    document.addEventListener('click', function (e) {
+      if (openMenu && !openMenu.contains(e.target)) closeMenu(openMenu);
+    });
 
-    // Close the menu after choosing "הורדה" (or any future non-share item).
-    // "שיתוף" manages its own close timing in the share-btn handler below,
-    // so its "הועתק ✓" confirmation stays visible/announced first.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !openMenu) return;
+      var btn = document.getElementById(openMenu.getAttribute('aria-labelledby'));
+      closeMenu(openMenu);
+      if (btn) btn.focus();
+    });
+
+    // Choosing any item ("הורדה" or "שיתוף") closes its menu immediately.
     document.addEventListener('click', function (e) {
       var item = e.target.closest && e.target.closest('.kebab-item');
-      if (!item || item.classList.contains('share-btn')) return;
-      closeMenu(item.closest('.kebab-menu'));
+      if (item) closeMenu(item.closest('.kebab-menu'));
     });
   })();
 
@@ -547,18 +482,6 @@ const letters = [
     url.hash = id;
     var shareUrl = url.toString();
 
-    var menu = btn.closest('.kebab-menu');
-    function closeShareMenu() {
-      if (!menu) return;
-      if (menu.hidePopover) {
-        if (menu.matches(':popover-open')) menu.hidePopover();
-      } else if (menu.classList.contains('kebab-menu--open')) {
-        menu.classList.remove('kebab-menu--open');
-      }
-      var menuBtn = document.getElementById(menu.getAttribute('aria-labelledby'));
-      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    }
-
     function showCopied() {
       if (!btn.dataset.originalLabel) btn.dataset.originalLabel = btn.textContent;
       btn.textContent = 'הועתק ✓';
@@ -567,7 +490,6 @@ const letters = [
       btn._shareResetTimer = window.setTimeout(function () {
         btn.textContent = btn.dataset.originalLabel;
         btn.classList.remove('pointer-events-none');
-        closeShareMenu();
       }, 1600);
     }
 
@@ -583,7 +505,7 @@ const letters = [
       try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(ta);
       if (ok) showCopied();
-      else { window.prompt('העתיקו את הקישור:', shareUrl); closeShareMenu(); }
+      else window.prompt('העתיקו את הקישור:', shareUrl);
     }
 
     function copyViaClipboardApi() {
@@ -595,12 +517,10 @@ const letters = [
     }
 
     if (navigator.share) {
-      navigator.share({ title: title, url: shareUrl })
-        .then(closeShareMenu)
-        .catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          copyViaClipboardApi();
-        });
+      navigator.share({ title: title, url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyViaClipboardApi();
+      });
     } else {
       copyViaClipboardApi();
     }
