@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const rabbis = [
@@ -50,7 +52,7 @@ const rabbis = [
     photo: base + 'images/rabbis/rabbi-sharki.jpg',
     expandLabel: 'לקריאת דברי הרב שרקי על חידוש הסנהדרין',
     expandContent: [
-      `<strong class="text-[#003f87]">חידוש הסנהדרין בימינו</strong>`,
+      `<strong class="text-navy">חידוש הסנהדרין בימינו</strong>`,
       `הניסיון לחדש את הסנהדרין חזר שוב עם הופעת הציונות. הרב קוק רצה להקים את הסנהדרין, אך כשלב ראשון הוא הקים את הרבנות הראשית. כאשר הוקמה הרבנות הראשית, הציע הרב קוק שיהיו בה שבעים חברים, אך משיקולים תקציביים הדבר נדחה, והסתפקו בעשרים ושלושה חברים. הרב קוק אמר שאולי טרם הגיע הזמן. שכן על מנת לחדש את הסנהדרין דרושים לנו תלמידי חכמים גדולים, וכמובן שצריך שכל חכמי ישראל יסכימו למנות עליהם רב אחד.`,
       `הרב יהודה לייב הכהן פישמן (המכונה מימון) גם רצה להקים את הסנהדרין, ואף כתב ספר בנושא הנקרא "חידוש הסנהדרין". לאחר דיון רחב ברבנות הראשית, התקבלה ההחלטה שהנושא יעלה לדיון שוב לאחר הקמת רבנות עולמית. כל עוד אין אוטוריטה רוחנית אחת המייצגת את כל האומה, יש חילול השם בעולם. אין קול אחד, כל אחד אומר משהו אחר.`,
       `במקום להקים את הסנהדרין, הרב מימון בנה שני בתי כנסת בירושלים. האחד הוא בית כנסת ישורון, הבנוי בצורת חצי גורן עגולה, כפי שישבה הסנהדרין. ובית הכנסת השני הוא "בית יהודה" במוסד הרב קוק, הבנוי גם הוא בצורת חצי גורן עגולה. גם הרב גורן בנה בכולל האידרא בעיר העתיקה חדר בצורת חצי גורן כהכנה למושב הסנהדרין.`,
@@ -108,7 +110,7 @@ const rabbis = [
     photo: base + 'images/rabbis/rabbi-rubin.jpg',
     expandLabel: 'לדברי הרב רובין על הרבנות הראשית והסנהדרין',
     expandContent: [
-      `<strong class="text-[#003f87]">הרבנות הראשית לא יכולה להיות הגוף שיצמיח את הסנהדרין!</strong>`,
+      `<strong class="text-navy">הרבנות הראשית לא יכולה להיות הגוף שיצמיח את הסנהדרין!</strong>`,
       `הרב קוק נאלץ להקים רבנות ראשית במקום סנהדרין שהוא כתב בעדה, ושהיא מחויבת לחזור עם שיבתנו לציון. אך המציאות המורכבת של שלטון מנדטורי בריטי שהגביל את עצמאות הישוב היהודי והקרע מול הישוב הישן הביאו את הרב קוק לפתרון זמני — הרבנות הראשית — שבבוא העת נוכל ממנה להקים את הסנהדרין.`,
       `כיום, לצערנו הרב, חזונו של הרב התרחק מאוד. הרבנות הראשית במהותה מנציחה את המחלוקת ההלכתית והתרבותית בין ספרדים לאשכנזים בעצם המינויים המוגדרים שלה — רבנים ראשיים ספרדים ואשכנזים. הרבנות נשלטת בידי אינטרסנטים פוליטיים המשתמשים בה כקרדום לחפור בו. למעלה מ-80% מהמינויים בה ב-20 השנים האחרונות היו מטעם מפלגה אחת.`,
       `הרבנים שממונים בעצמם לא סומכים על כשרות הרבנות, לא צורכים אותה ומורים לקהל שומעם לנהוג כן. החלטות הרבנות הראשית נרמסות תחתיה, וכל חיבורים לימים המיוחדים שבהם תקנה הרבנות תפילות חגיגיות — הם עושים כמי שכפאם שד, ומיד בסיום תפקידם מסבירים שבגלל התפקיד נכחו.`,
@@ -137,115 +139,101 @@ const rabbis = [
     photo: base + 'images/rabbis/rabbi-ariel.jpg',
     expandLabel: 'לקריאת מאמר הרב אריאל: חידוש הסנהדרין בדורנו',
     expandContent: [
-      `<strong class="block text-[#003f87] text-base">חידוש הסנהדרין בדורנו — שאלה הלכתית או רגשית?</strong>`,
+      `<strong class="block text-navy text-base">חידוש הסנהדרין בדורנו — שאלה הלכתית או רגשית?</strong>`,
       `בראש מערכת המשפט העברי עומד מוסד הסנהדרין. הרב ישראל אריאל על חיוב ההקמה התמידי ועל הסרת העיכובים והמניעות.`,
-      `<strong class="text-[#003f87]">אין מקום לכך שסמיכה מעכבת את הקמת הסנהדרין</strong>`,
+      `<strong class="text-navy">אין מקום לכך שסמיכה מעכבת את הקמת הסנהדרין</strong>`,
       `רבות עסקו חכמים בהלכה שחידש הרמב"ם בשאלת חידוש הסמיכה בישראל. אחת השאלות שיש לעסוק בה היא רצף הסמיכה. מאחר שהרמב"ם כותב בהלכות סנהדרין ד, א. שצריך רציפות בסמיכה מאז משה רבינו, נמצא לפי דבריו שאם נותקה השלשלת מפני החורבן והגלות הארוכה — לכאורה אין כל דרך לחדש את הסמיכה!`,
       `עם זאת, כותב הרמב"ם בהמשך אותו פרק בהלכה יא: "נראין לי הדברים, שאם הסכימו כל החכמים שבארץ ישראל למנות דיינים ולסמוך אותם, הרי אלו סמוכים, ויש להן לדון דיני קנסות ויש להן לסמוך לאחרים. אם כן למה היו החכמים מצטערין על הסמיכה — לפי שישראל מפוזרין ואי אפשר שיסכימו כולן."`,
-      `<strong class="text-[#003f87]">מצוות מינוי הסנהדרין היא מצווה מחייבת לדורות</strong>`,
+      `<strong class="text-navy">מצוות מינוי הסנהדרין היא מצווה מחייבת לדורות</strong>`,
       `ראה ספר המצוות לרמב"ם (מצות עשה קעו): "שציונו למנות שופטים ושוטרים שיכריחו לעשות מצוות התורה... ויתמנו בירושלם בית דין הגדול משבעים דיינים... כלומר, שהוא דבר מתמיד ואינה מצוה לפי שעה אבל הוא ראוי ומחויב לדורי דורות."`,
       `הרמב"ם קובע כדבר מוחלט שחובה לחדש את הסנהדרין ואין דבר המעכב את המצווה: "שאם לא תאמר כן, אי אפשר שתמצא בית דין הגדול לעולם." בכך מטיל הרמב"ם אחריות על כל יחיד בארץ-ישראל לחדש את המצווה לבל תתבטל.`,
-      `<strong class="text-[#003f87]">שלוש אפשרויות לחידוש הסמיכה לפי הרמב"ם</strong>`,
+      `<strong class="text-navy">שלוש אפשרויות לחידוש הסמיכה לפי הרמב"ם</strong>`,
       `<strong>אפשרות א — כינוס כל חכמי ישראל בארץ-ישראל:</strong> לשון המאירי (סנהדרין יד א): "כבר בארנו שר' יהודה בן בבא סמך חמשה זקנים בבת אחת... ומכל מקום כתבו גדולי המחברים, שאם היו כל דייני ארץ ישראל וחכמיה במעמד כללי, והסכימו למנות דיינין ולסמכן — עושים."`,
       `<strong>אפשרות ב — הממנים את הסמוך הם תלמידים וחכמים בישיבה בארץ-ישראל:</strong> מדברי הרמב"ם בפירוש המשניות למסכת סנהדרין (א, ג) עולה, שקיימת דרך נוספת לחידוש הסמיכה — די בכך שבני ישיבה מסוימת בארץ-ישראל ימנו עליהם אחד מבני הישיבה לראש ולסמוך, אזי "תתקיים לו הישיבה!"`,
       `<strong>אפשרות ג — "בני ארץ-ישראל", ואפילו אינם תלמידי חכמים:</strong> הרמב"ם בפירוש המשנה (בכורות ד, ד): "אינו נקרא 'בית דין' בשם מוחלט, אלא סמוך בארץ ישראל... לפי שבני ארץ ישראל הם הנקראים 'קהל'... ואפילו היו עשרה אנשים." הרמב"ם קורא להם "בני ארץ ישראל" ולא הזכיר "חכמים" — לדיעבד, גם אם עשרה מיושבי ארץ-ישראל הקימו בית-דין, הרי זה בית-דין סמוך.`,
-      `<strong class="text-[#003f87]">בחידוש הסמיכה אין מניעה הלכתית — אלא רגשית</strong>`,
+      `<strong class="text-navy">בחידוש הסמיכה אין מניעה הלכתית — אלא רגשית</strong>`,
       `דברי הרמב"ם עוררו פולמוס בין תלמידי החכמים בתקופת מחבר השולחן ערוך, ר' יוסף קארו. ר' יעקב בירב מצפת נהג בהתאם לדברי הרמב"ם וחידש את הסמיכה. אולם לא היה המשך לפעולה, עקב התנגדותם של חכמי ירושלים.`,
       `אם יש בעיה כלשהי בחידוש הסמיכה — אין זו מניעה הלכתית אלא מניעה רגשית. מתברר שהוויכוח ההלכתי יסודו בעכבה נפשית שהיא מורשת דורות הגלות. העכבה מתחלקת לשלוש: <strong>קנאה ותחרות</strong> בין חכמים; <strong>מצוות "לא תגורו"</strong> — קושי להביע דעה הסותרת את הממסד; <strong>פחד מהשינוי</strong> — כאותו עבד עברי שקרא "אהבתי את אדוני... לא אצא חופשי."`,
       `זו אפוא השאלה העומדת בפני דורנו: האם ממשיכים אנו להידבק בסדרי הרבנות המפולגת של תקופת הגלות — או שמא חפצים אנו לשבור את עולו ולקבל על עצמנו את מלכות ה' ומשפט ה' ותורתו כפי שניתנו בסיני?`,
     ],
   },
 ];
+
+const shortName = (n: string) => 'הרב ' + n.replace(/^הרה"ג\s+/, '').replace(/\s+(שליט"א|זצ"ל|זצוק"ל)$/, '');
 ---
 
 <Layout
-  title="מאמרים ורבנים תומכים"
-  description='מאמרים ורבנים התומכים בחידוש הסנהדרין — הרה"ג מאיר מאזוז, הרה"ג שבתי סבתו, הראי"ה קוק ועוד עשרות רבנים'
+  title="רבנים תומכים ומאמרים על חידוש הסנהדרין"
+  crumb="רבנים תומכים"
+  description='רבנים ותלמידי חכמים התומכים בחידוש הסנהדרין: הראי"ה קוק, הרב עדין אבן ישראל שטיינזלץ, הרב מאיר מאזוז, הרב שבתי סבתו, הרב שמואל אליהו, הרב ישראל אריאל ועוד, עם דבריהם ומאמריהם.'
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">מאמרים ותומכים</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-6"></div>
+  <PageHeader
+    title="רבנים תומכים ומאמרים"
+    crumb="רבנים תומכים"
+    eyebrow="גדולי ישראל"
+    lead="תלמידי חכמים מכל הזרמים, ספרדים ואשכנזים, חרדים, חסידים וציונים דתיים, שתמכו וקראו לחידוש הסנהדרין בדורנו, ודבריהם בעניין."
+  />
 
-    <!-- Intro -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm mb-8">
-      <h2 class="text-xl font-bold text-[#003f87] mb-3">חובת הסנהדרין בדורנו!</h2>
-      <p class="text-gray-700 leading-relaxed mb-3">
-        האחד מסתכל על השני בעין חשדנית ויש מתנשאים ויש מזלזלים בכאלו שאינם כמותם והפילוג במחנה שומרי התורה הוא פירוד הלבבות.
-      </p>
-      <p class="text-[#003f87] font-semibold text-lg mb-2">לא עוד ספרדי / אשכנזי / חרדי / דתי / חסידי וכו'!</p>
-      <p class="text-gray-700 leading-relaxed">
-        עפ"י הוראת ה' אין מקום לזה — יש מוסד עליון שמאחד את ההלכה ומוציא פסק אחיד בלבד! בתוך הסנהדרין ישבו שבעים ואחד חכמים שייצגו את מגוון הדעות ההלכתיות.
-      </p>
+  <div class="container-page py-12 md:py-14">
+    <div class="card card-pad">
+      <h2 class="card-title">חובת הסנהדרין בדורנו</h2>
+      <div class="prose-he">
+        <p>האחד מסתכל על השני בעין חשדנית, יש מתנשאים ויש מזלזלים בכאלו שאינם כמותם, והפילוג במחנה שומרי התורה הוא פירוד הלבבות.</p>
+        <p class="font-serif text-xl !text-navy font-bold">לא עוד ספרדי / אשכנזי / חרדי / דתי / חסידי!</p>
+        <p>על פי הוראת ה' אין מקום לזה: יש מוסד עליון שמאחד את ההלכה ומוציא פסק אחיד בלבד. בתוך הסנהדרין ישבו שבעים ואחד חכמים שייצגו את מגוון הדעות ההלכתיות.</p>
+      </div>
     </div>
 
-    <!-- Quick-jump anchor list -->
-    <nav class="bg-[#f5f8ff] rounded-lg border border-[#dde3ed] p-5 mb-8">
-      <p class="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wide">קפיצה מהירה לרב</p>
-      <ul class="flex flex-wrap gap-2">
-        {rabbis.map(rabbi => (
+    <nav class="mt-10" aria-label="קפיצה לרב">
+      <p class="text-sm font-semibold text-muted mb-3">קפיצה מהירה:</p>
+      <ul class="flex flex-wrap gap-2 list-none m-0 p-0">
+        {rabbis.map((rabbi) => (
           <li>
-            <a
-              href={`#${rabbi.id}`}
-              class="inline-block text-sm text-[#003f87] border border-[#c5d5f0] rounded-full px-3 py-1 hover:bg-[#003f87] hover:text-white transition-colors"
-            >
-              {'הרב ' + rabbi.name.replace(/^הרה"ג\s+/, '').replace(/\s+(שליט"א|זצ"ל|זצוק"ל)$/, '')}
+            <a href={`#${rabbi.id}`} class="inline-block text-sm text-navy bg-white border border-line rounded-full px-3.5 py-1.5 hover:border-gold-light hover:bg-gold-soft transition-colors">
+              {shortName(rabbi.name)}
             </a>
           </li>
         ))}
       </ul>
     </nav>
 
-    <!-- Rabbis grid -->
-    <h2 class="text-xl font-bold text-[#003f87] mb-4">רבנים ותלמידי חכמים תומכים</h2>
-    <div class="grid gap-4">
-      {rabbis.map(rabbi => (
-        <div id={rabbi.id} class="bg-white rounded-lg border border-[#dde3ed] p-5 shadow-sm flex gap-4 items-start scroll-mt-20">
-          {rabbi.photo && (
-            <img
-              src={rabbi.photo}
-              alt={rabbi.name}
-              class="w-20 h-20 object-cover rounded-lg shrink-0 border border-[#dde3ed]"
-            />
-          )}
-          <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-[#003f87] mb-1">{rabbi.name}</h3>
-            <p class="text-gray-600 text-sm mb-2">{rabbi.role}</p>
-            <p class="text-gray-700 text-sm leading-relaxed border-r-4 border-[#003f87] pr-3 py-1 bg-[#f8faff] rounded">{rabbi.stance}</p>
-            {rabbi.expandContent && (
-              <details class="mt-3">
-                <summary class="text-sm text-[#003f87] font-medium cursor-pointer hover:underline list-none flex items-center gap-1 select-none">
-                  <svg class="w-3.5 h-3.5 transition-transform details-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                  {rabbi.expandLabel}
-                </summary>
-                <div class="mt-3 text-sm text-gray-700 leading-relaxed bg-[#f8faff] border border-[#dde3ed] rounded p-4 space-y-3">
-                  {rabbi.expandContent.map((para: string) => (
-                    <p set:html={para}></p>
-                  ))}
-                </div>
-              </details>
+    <h2 class="section-title mt-12 mb-6">רבנים ותלמידי חכמים תומכים</h2>
+    <div class="grid gap-5">
+      {rabbis.map((rabbi) => (
+        <article id={rabbi.id} class="card p-5 md:p-7 scroll-mt-24">
+          <div class="flex gap-5 items-start">
+            {rabbi.photo && (
+              <img src={rabbi.photo} alt={rabbi.name} width="112" height="112" loading="lazy"
+                   class="w-20 h-20 md:w-28 md:h-28 object-cover rounded-xl shrink-0 ring-4 ring-gold-soft" />
             )}
+            <div class="flex-1 min-w-0">
+              <h3 class="font-serif font-bold text-xl md:text-2xl">{rabbi.name}</h3>
+              <p class="text-muted mt-1 leading-relaxed">{rabbi.role}</p>
+              <p class="callout mt-4 text-[1.02rem] leading-relaxed">{rabbi.stance}</p>
+            </div>
           </div>
-        </div>
+          {rabbi.expandContent && (
+            <details class="mt-4 border-t border-line pt-3">
+              <summary class="text-navy-mid font-semibold cursor-pointer flex items-center gap-2 select-none py-1 hover:underline">
+                <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                {rabbi.expandLabel}
+              </summary>
+              <div class="prose-he mt-3 bg-parchment border border-line rounded-xl p-5 md:p-6">
+                {rabbi.expandContent.map((para: string) => <p set:html={para} />)}
+              </div>
+            </details>
+          )}
+        </article>
       ))}
     </div>
 
-    <!-- Call to action -->
-    <div class="mt-8 bg-[#003f87] text-white rounded-lg p-8">
-      <p class="font-bold text-lg mb-2">כבר היום ניתן לראות מפגן אחדות מרגש</p>
-      <p class="text-blue-200 leading-relaxed">
-        ניתן לראות תלמידי חכמים מזרמים שונים: ספרדים, אשכנזים, חרדים, כיפות סרוגות וחסידים היושבים יחדיו, מכבדים זה את זה ופועלים במשותף לחידוש וכינון הסנהדרין.
+    <section class="band-navy rounded-2xl p-8 md:p-10 mt-12">
+      <h2 class="font-serif font-bold text-2xl md:text-3xl">כבר היום: מפגן אחדות מרגש</h2>
+      <p class="text-white/80 leading-relaxed mt-3 max-w-2xl text-lg">
+        תלמידי חכמים מזרמים שונים, ספרדים, אשכנזים, חרדים, כיפות סרוגות וחסידים, יושבים יחדיו, מכבדים זה את זה ופועלים במשותף לחידוש הסנהדרין.
       </p>
-      <a href={`${base}contact`} class="inline-block mt-4 bg-white text-[#003f87] font-semibold px-6 py-2.5 rounded hover:bg-blue-50 transition-colors text-sm">
-        הצטרפו אלינו
-      </a>
-    </div>
+    </section>
   </div>
-</Layout>
 
-<style>
-  details[open] .details-chevron {
-    transform: rotate(180deg);
-  }
-</style>
+  <JoinCta />
+</Layout>

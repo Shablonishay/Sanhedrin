@@ -1,349 +1,229 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_URL, absolute } from '../data/site';
+import { rulings, letters } from '../data/documents';
 
-function getYouTubeEmbedUrl(url) {
+function getYouTubeEmbedUrl(url: string) {
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]+)/);
   return `https://www.youtube-nocookie.com/embed/${match ? match[1] : ''}`;
 }
 
-// every entry needs a unique id: field — used for the #hash share links
-const rulings = [
-  {
-    id: 'aliyah-call-5787',
-    title: 'קריאת הסנהדרין לעלות מיידית לארץ ישראל',
-    date: 'כ"ז בכסליו ה\'תשפ"ז',
-    file: base + 'pdfs/call-aliyah-5787.pdf',
-    article: 'https://israel365news.com/423318/sanhedrin-calls-on-every-jew-in-exile-to-come-home-now-this-may-be-the-last-chance/',
-    articleLabel: 'כתבה באנגלית ב-Israel365 News ↗',
-    type: 'קריאה',
-  },
-  {
-    id: 'shofar-rosh-hashana',
-    title: 'פסיקת בית הדין בנושא: תקיעת שופר בראש השנה בשבת ה\'תשפ"ז',
-    date: 'ד\' באלול ה\'תשפ"ו',
-    video: 'https://youtu.be/FM1-7lE2wO4',
-    type: 'פסיקה',
-  },
-  {
-    id: 'turkey-curse-warning',
-    title: 'פסיקת בית הדין בנושא: "המקלל את ישראל יקולל" (בעקבות התעצמות טורקיה וכניסתה לסוריה)',
-    date: 'כ"ח בתמוז ה\'תשפ"ו',
-    note: 'הפסיקה משולבת בגוף כתבה באנגלית באתר Israel365 News',
-    link: 'https://israel365news.com/419611/turkeys-f-35-push-its-march-into-syria-and-the-sanhedrins-warning-whoever-curses-israel-will-be-cursed/#:~:text=The%20full%20ruling%2C%20issued%20by%20the%20Sanhedrin%E2%80%99s%20sitting%20court%2C%20reads%20as%20follows%3A',
-    type: 'פסיקה',
-  },
-  {
-    id: 'hostages-return',
-    title: 'החלטת והכרזת בית הדין בנושא חזרת החטופים',
-    date: 'ה\' במרחשוון ה\'תשפ"ו',
-    file: base + 'pdfs/ruling-hostages.pdf',
-    type: 'פסיקה',
-  },
-  {
-    id: 'youth-law-proposal',
-    title: 'הצעת הסנהדרין לחוק הנוער לגבי הוצאת ילדים ממשפחותיהם',
-    date: 'ז\' באייר ה\'תשפ"ה',
-    file: base + 'pdfs/proposal-youth-law.pdf',
-    type: 'הצעה',
-  },
-  {
-    id: 'aharon-hacohen-day',
-    title: 'פסיקת בית הדין בנושא: יום אהרן הכהן',
-    date: 'כ"ה בתמוז ה\'תשפ"ד',
-    file: base + 'pdfs/ruling-aharon-cohen.pdf',
-    type: 'פסיקה',
-  },
-];
+const pageUrl = `${SITE_URL}rulings/`;
+const schema = {
+  '@type': 'ItemList',
+  name: 'פסקי דין, קריאות ומסמכים של בית הדין של הסנהדרין',
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  numberOfItems: rulings.length + letters.length,
+  itemListElement: [
+    ...rulings.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': r.video ? 'VideoObject' : 'DigitalDocument',
+        name: r.title,
+        ...(r.summary ? { description: r.summary } : {}),
+        ...(r.video ? { uploadDate: r.isoDate, thumbnailUrl: absolute('og-image.jpg'), contentUrl: r.video } : { datePublished: r.isoDate }),
+        url: `${pageUrl}#ruling-${r.id}`,
+        inLanguage: 'he',
+        ...(r.file ? { encodingFormat: 'application/pdf', contentUrl: absolute(r.file) } : {}),
+        author: { '@id': `${SITE_URL}#organization` },
+      },
+    })),
+    ...letters.map((l, i) => ({
+      '@type': 'ListItem',
+      position: rulings.length + i + 1,
+      item: {
+        '@type': 'DigitalDocument',
+        name: l.title,
+        description: l.desc,
+        url: `${pageUrl}#letter-${l.id}`,
+        inLanguage: l.lang ?? 'he',
+        encodingFormat: 'application/pdf',
+        contentUrl: absolute(l.file),
+        author: { '@id': `${SITE_URL}#organization` },
+      },
+    })),
+  ],
+};
 
-// every entry needs a unique id: field — used for the #hash share links
-const letters = [
-  {
-    id: 'jewish-people',
-    title: 'לאחינו בני ישראל',
-    desc: 'קריאה לאחדות ולחידוש הסנהדרין בדורנו',
-    file: base + 'pdfs/letter-to-jewish-people.pdf',
-  },
-  {
-    id: 'israeli-leaders',
-    title: 'מכתב למנהיגי ישראל',
-    desc: 'פנייה לנבחרי הציבור ומנהיגי המדינה',
-    file: base + 'pdfs/letter-israeli-leaders.pdf',
-  },
-  {
-    id: 'persians',
-    title: 'מכתב לפרסיים',
-    desc: 'מסר לאחיהם בפרס על הסנהדרין',
-    file: base + 'pdfs/letter-persians.pdf',
-  },
-  {
-    id: 'muslims',
-    title: 'קריאה למוסלמים',
-    desc: 'קריאה לבני שם לשמור שבע מצוות בני נוח',
-    file: base + 'pdfs/letter-muslims.pdf',
-  },
-  {
-    id: 'british-people',
-    title: 'Letter to the British People',
-    desc: 'A call to the British public regarding the Sanhedrin',
-    file: base + 'pdfs/letter-british-people.pdf',
-  },
-];
+const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag tag-gold', 'קריאה': 'tag tag-gold' };
 ---
 
 <Layout
-  title="פסיקות ומסמכים"
-  description="פסקי דין, מכתבים ומסמכים רשמיים של הסנהדרין לישראל — פסיקות לאומיות ופניות לממשלה ולעמים"
+  title="פסקי דין ומסמכים של בית הדין"
+  crumb="פסיקות ומסמכים"
+  description="פסקי הדין, הקריאות וההצעות של בית הדין של הסנהדרין, ומכתבים רשמיים לעם ישראל, למנהיגי המדינה ולעמים. לצפייה, להורדה ולשיתוף."
+  schema={schema}
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">פסיקות ומסמכים</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-6"></div>
+  <PageHeader
+    title="פסיקות ומסמכים"
+    eyebrow="מבית הדין של הסנהדרין"
+    lead="פסקי הדין, הקריאות וההצעות של בית הדין, ומכתבים רשמיים לעם ישראל ולעמים. אפשר לצפות בכל מסמך כאן, להוריד אותו או לשתף קישור ישיר."
+  >
+    <nav class="flex flex-wrap gap-2 mt-7" aria-label="בעמוד זה">
+      <a href="#rulings" class="btn btn-sm btn-light">פסיקות בית הדין ({rulings.length})</a>
+      <a href="#letters" class="btn btn-sm btn-ghost-light">מכתבים ({letters.length})</a>
+    </nav>
+  </PageHeader>
 
-    <!-- Beit din session photo -->
-    <div class="mb-8 rounded-lg overflow-hidden border border-[#dde3ed] shadow-sm">
-      <img
-        src={`${base}images/d21c095dccd1b52e4fe3d015edd7d7cd.jpg`}
-        alt="ישיבת בית הדין של הסנהדרין"
-        class="w-full h-52 object-cover object-top"
-      />
-      <div class="px-5 py-3 bg-[#f5f8ff]">
-        <p class="text-sm text-[#003f87] font-medium">ישיבת בית הדין של הסנהדרין</p>
-      </div>
-    </div>
-
-    <!-- Rulings -->
-    <h2 class="text-xl font-bold text-[#003f87] mb-4">פסיקות בית הדין</h2>
-    <div class="space-y-4 mb-10">
+  <div class="container-page py-12 md:py-14">
+    <h2 id="rulings" class="section-title mb-6 scroll-mt-24">פסיקות בית הדין</h2>
+    <div class="space-y-5 mb-14">
       {rulings.map((ruling) => {
         const cardId = `ruling-${ruling.id}`;
         const menuId = `menu-${cardId}`;
         const btnId = `kebab-${cardId}`;
-        const isFile = !ruling.link && !ruling.video;
+        const isFile = !!ruling.file && !ruling.link && !ruling.video;
         const primaryHref = ruling.link || ruling.video || ruling.file;
-        const primaryLabel = ruling.link
-          ? 'צפייה בפסיקה בכתבה ↗'
-          : ruling.video
-          ? 'צפייה ביוטיוב ↗'
-          : 'פתח ↗';
+        const primaryLabel = ruling.link ? 'לפסיקה בכתבה' : ruling.video ? 'צפייה ביוטיוב' : 'פתיחת המסמך';
         return (
-        <div id={cardId} class="bg-white rounded-lg border border-[#dde3ed] shadow-sm scroll-mt-20">
-          <div class="p-5">
-            <div class="flex items-start gap-3">
-              <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#e8f0fb] text-[#003f87]">
-                {ruling.type}
-              </span>
-              <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-[#003f87] leading-snug mb-0.5">{ruling.title}</h3>
-                {ruling.date && <p class="text-gray-500 text-xs">{ruling.date}</p>}
-                {ruling.note && <p class="text-gray-500 text-xs">{ruling.note}</p>}
-              </div>
+        <article id={cardId} class="card scroll-mt-24">
+          <div class="p-5 md:p-6">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class={typeTag[ruling.type]}>{ruling.type}</span>
+              <time datetime={ruling.isoDate} class="text-sm text-muted">{ruling.date}</time>
             </div>
+            <h3 class="font-serif font-bold text-xl leading-snug mt-3">{ruling.title}</h3>
+            {ruling.summary && <p class="body-text !text-base mt-2">{ruling.summary}</p>}
+            {ruling.note && <p class="text-muted text-sm mt-2">{ruling.note}</p>}
 
-            <div class="flex flex-wrap items-center justify-end gap-2 mt-3">
-              {ruling.article && (
-                <a
-                  href={ruling.article}
-                  target="_blank"
-                  rel="noopener"
-                  class="text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors whitespace-nowrap"
-                >
-                  {ruling.articleLabel || 'כתבה ↗'}
-                </a>
-              )}
-              <a
-                href={primaryHref}
-                target="_blank"
-                rel="noopener"
-                class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors whitespace-nowrap"
-              >
+            <div class="flex flex-wrap items-center gap-2 mt-5">
+              <a href={primaryHref} target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <Icon name={ruling.video ? 'play' : ruling.link ? 'external' : 'pdf'} class="w-4 h-4" />
                 {primaryLabel}
               </a>
-
-              <div class="relative shrink-0">
+              {ruling.article && (
+                <a href={ruling.article} target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                  <Icon name="external" class="w-4 h-4" />
+                  {ruling.articleLabel || 'כתבה'}
+                </a>
+              )}
+              <div class="relative shrink-0 ms-auto">
                 <button
                   type="button"
                   id={btnId}
-                  class="kebab-btn w-7 h-7 inline-flex items-center justify-center rounded border border-[#003f87] text-[#003f87] hover:bg-[#003f87] hover:text-white transition-colors"
+                  class="kebab-btn w-9 h-9 inline-flex items-center justify-center rounded-lg border border-line text-navy hover:border-navy transition-colors"
                   aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls={menuId}
                   aria-label={`פעולות נוספות עבור: ${ruling.title}`}
                 >
                   <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <circle cx="10" cy="4" r="1.6" />
-                    <circle cx="10" cy="10" r="1.6" />
-                    <circle cx="10" cy="16" r="1.6" />
+                    <circle cx="10" cy="4" r="1.6" /><circle cx="10" cy="10" r="1.6" /><circle cx="10" cy="16" r="1.6" />
                   </svg>
                 </button>
-
                 <div id={menuId} aria-labelledby={btnId} class="kebab-menu">
-                  {isFile && (
-                    <a href={ruling.file} download class="kebab-item">הורדה</a>
-                  )}
-                  <button
-                    type="button"
-                    class="kebab-item share-btn"
-                    data-share-id={cardId}
-                    data-share-title={ruling.title}
-                    aria-label={`שיתוף קישור ישיר לפריט: ${ruling.title}`}
-                    aria-live="polite"
-                  >שיתוף</button>
+                  {isFile && <a href={ruling.file} download class="kebab-item">הורדה</a>}
+                  <button type="button" class="kebab-item share-btn" data-share-id={cardId} data-share-title={ruling.title}
+                    aria-label={`שיתוף קישור ישיר לפריט: ${ruling.title}`} aria-live="polite">שיתוף</button>
                 </div>
               </div>
             </div>
           </div>
 
           {ruling.link ? null : ruling.video ? (
-            <div class="border-t border-[#dde3ed] bg-gray-50 p-3 rounded-b-lg overflow-hidden">
+            <div class="border-t border-line bg-parchment p-3 rounded-b-[0.875rem] overflow-hidden">
               <div class="aspect-video w-full">
                 <iframe
                   src={getYouTubeEmbedUrl(ruling.video)}
-                  class="w-full h-full border-0 rounded"
+                  class="w-full h-full border-0 rounded-lg"
                   title={ruling.title}
+                  loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen
                 ></iframe>
               </div>
             </div>
           ) : (
-            <details class="border-t border-[#dde3ed] rounded-b-lg overflow-hidden">
-              <summary class="px-5 py-3 text-sm text-[#003f87] font-medium cursor-pointer hover:bg-[#f5f8ff] list-none flex items-center gap-2 select-none">
-                <svg class="w-4 h-4 transition-transform details-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-                צפייה במסמך
+            <details class="border-t border-line rounded-b-[0.875rem] overflow-hidden">
+              <summary class="px-5 md:px-6 py-3.5 text-sm text-navy font-semibold cursor-pointer hover:bg-parchment flex items-center gap-2 select-none">
+                <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                צפייה במסמך כאן
               </summary>
-              <div class="border-t border-[#dde3ed] bg-gray-50 p-1">
-                <p class="text-xs text-gray-400 px-3 py-2">
-                  אם המסמך לא נטען, לחץ "פתח ↗" בכפתורים לעיל לצפייה בלשונית חדשה.
-                </p>
-                <iframe
-                  data-src={ruling.file}
-                  class="w-full border-0 pdf-frame"
-                  style="height: 700px;"
-                  title={ruling.title}
-                ></iframe>
+              <div class="border-t border-line bg-parchment p-1">
+                <p class="text-xs text-muted px-3 py-2">אם המסמך לא נטען, לחצו "פתיחת המסמך" למעלה.</p>
+                <iframe data-src={ruling.file} class="w-full border-0 pdf-frame bg-white" style="height: 75vh; max-height: 760px;" title={ruling.title}></iframe>
               </div>
             </details>
           )}
-        </div>
+        </article>
         );
       })}
     </div>
 
-    <!-- Letters -->
-    <h2 class="text-xl font-bold text-[#003f87] mb-4">מכתבים ומסמכים נוספים</h2>
-    <div class="space-y-4 mb-10">
+    <h2 id="letters" class="section-title mb-6 scroll-mt-24">מכתבים ומסמכים נוספים</h2>
+    <div class="grid gap-5 md:grid-cols-2">
       {letters.map((letter) => {
         const cardId = `letter-${letter.id}`;
         const menuId = `menu-${cardId}`;
         const btnId = `kebab-${cardId}`;
         return (
-        <div id={cardId} class="bg-white rounded-lg border border-[#dde3ed] shadow-sm scroll-mt-20">
-          <div class="p-5">
-            <div class="flex items-start gap-3">
-              <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#fff3e0] text-[#b45309]">
-                מכתב
-              </span>
-              <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-[#003f87] leading-snug mb-0.5">{letter.title}</h3>
-                <p class="text-gray-500 text-xs">{letter.desc}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 mt-3">
-              <a
-                href={letter.file}
-                target="_blank"
-                rel="noopener"
-                class="text-xs text-white bg-[#003f87] rounded px-2.5 py-1 hover:bg-[#0057b8] transition-colors whitespace-nowrap"
-              >
-                פתח ↗
+        <article id={cardId} class="card scroll-mt-24 flex flex-col" lang={letter.lang ?? 'he'} dir={letter.lang === 'en' ? 'ltr' : 'rtl'}>
+          <div class="p-5 md:p-6 flex-1">
+            <span class="tag tag-gold">{letter.lang === 'en' ? 'Letter' : 'מכתב'}</span>
+            <h3 class="font-serif font-bold text-lg leading-snug mt-3">{letter.title}</h3>
+            <p class="text-muted text-sm mt-1">{letter.desc}</p>
+            <div class="flex items-center gap-2 mt-5">
+              <a href={letter.file} target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <Icon name="pdf" class="w-4 h-4" />{letter.lang === 'en' ? 'Open' : 'פתיחת המסמך'}
               </a>
-
-              <div class="relative shrink-0">
+              <div class="relative shrink-0 ms-auto">
                 <button
                   type="button"
                   id={btnId}
-                  class="kebab-btn w-7 h-7 inline-flex items-center justify-center rounded border border-[#003f87] text-[#003f87] hover:bg-[#003f87] hover:text-white transition-colors"
+                  class="kebab-btn w-9 h-9 inline-flex items-center justify-center rounded-lg border border-line text-navy hover:border-navy transition-colors"
                   aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls={menuId}
                   aria-label={`פעולות נוספות עבור: ${letter.title}`}
                 >
                   <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <circle cx="10" cy="4" r="1.6" />
-                    <circle cx="10" cy="10" r="1.6" />
-                    <circle cx="10" cy="16" r="1.6" />
+                    <circle cx="10" cy="4" r="1.6" /><circle cx="10" cy="10" r="1.6" /><circle cx="10" cy="16" r="1.6" />
                   </svg>
                 </button>
-
                 <div id={menuId} aria-labelledby={btnId} class="kebab-menu">
                   <a href={letter.file} download class="kebab-item">הורדה</a>
-                  <button
-                    type="button"
-                    class="kebab-item share-btn"
-                    data-share-id={cardId}
-                    data-share-title={letter.title}
-                    aria-label={`שיתוף קישור ישיר לפריט: ${letter.title}`}
-                    aria-live="polite"
-                  >שיתוף</button>
+                  <button type="button" class="kebab-item share-btn" data-share-id={cardId} data-share-title={letter.title}
+                    aria-label={`שיתוף קישור ישיר לפריט: ${letter.title}`} aria-live="polite">שיתוף</button>
                 </div>
               </div>
             </div>
           </div>
-
-          <details class="border-t border-[#dde3ed] rounded-b-lg overflow-hidden">
-            <summary class="px-5 py-3 text-sm text-[#003f87] font-medium cursor-pointer hover:bg-[#f5f8ff] list-none flex items-center gap-2 select-none">
-              <svg class="w-4 h-4 transition-transform details-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-              צפייה במסמך
+          <details class="border-t border-line rounded-b-[0.875rem] overflow-hidden">
+            <summary class="px-5 md:px-6 py-3.5 text-sm text-navy font-semibold cursor-pointer hover:bg-parchment flex items-center gap-2 select-none">
+              <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              {letter.lang === 'en' ? 'View here' : 'צפייה במסמך כאן'}
             </summary>
-            <div class="border-t border-[#dde3ed] bg-gray-50 p-1">
-              <p class="text-xs text-gray-400 px-3 py-2">
-                אם המסמך לא נטען, לחץ "פתח ↗" בכפתורים לעיל לצפייה בלשונית חדשה.
-              </p>
-              <iframe
-                data-src={letter.file}
-                class="w-full border-0 pdf-frame"
-                style="height: 700px;"
-                title={letter.title}
-              ></iframe>
+            <div class="border-t border-line bg-parchment p-1">
+              <iframe data-src={letter.file} class="w-full border-0 pdf-frame bg-white" style="height: 75vh; max-height: 760px;" title={letter.title}></iframe>
             </div>
           </details>
-        </div>
+        </article>
         );
       })}
     </div>
-
-    <div class="bg-[#e8f0fb] rounded-lg border border-[#c5d5f0] p-6 text-center">
-      <p class="text-[#003f87] font-medium">לדברי תורה ועדכונים נוספים</p>
-      <p class="text-gray-600 text-sm mt-1">עקבו אחרינו בוואטסאפ ובפייסבוק</p>
-      <a href={`${base}contact`} class="inline-block mt-3 bg-[#003f87] text-white font-medium px-6 py-2 rounded hover:bg-[#0057b8] transition-colors text-sm">
-        צרו קשר
-      </a>
-    </div>
   </div>
+
+  <JoinCta title="לעדכונים מבית הדין" text="פסיקות חדשות, דברי תורה ומאמרים נשלחים קודם כול לקבוצת העדכונים בווטסאפ." />
 </Layout>
 
 <style>
-  details[open] .details-arrow {
-    transform: rotate(180deg);
-  }
 
   @keyframes share-target-pulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0.45);
-      border-color: #003f87;
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0.45);
+      border-color: #13265f;
     }
     70% {
-      box-shadow: 0 0 0 10px rgba(0, 63, 135, 0);
-      border-color: #003f87;
+      box-shadow: 0 0 0 10px rgba(19, 38, 95, 0);
+      border-color: #13265f;
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0);
-      border-color: #dde3ed;
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0);
+      border-color: #e4dfd3;
     }
   }
 
@@ -355,13 +235,13 @@ const letters = [
   @media (prefers-reduced-motion: reduce) {
     .share-target-highlight {
       animation: none;
-      box-shadow: 0 0 0 3px rgba(0, 63, 135, 0.45);
-      border-color: #003f87;
+      box-shadow: 0 0 0 3px rgba(19, 38, 95, 0.45);
+      border-color: #13265f;
       transition: box-shadow 1.4s ease-out, border-color 1.4s ease-out;
     }
     .share-target-highlight.share-target-fade {
-      box-shadow: 0 0 0 0 rgba(0, 63, 135, 0);
-      border-color: #dde3ed;
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0);
+      border-color: #e4dfd3;
     }
   }
 
@@ -382,7 +262,7 @@ const letters = [
     min-width: 8.5rem;
     max-width: 85vw;
     background: #fff;
-    border: 1px solid #dde3ed;
+    border: 1px solid #e4dfd3;
     border-radius: 0.5rem;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
   }
@@ -403,7 +283,7 @@ const letters = [
     font-size: 0.75rem;
     line-height: 1.2;
     text-align: right;
-    color: #003f87;
+    color: #13265f;
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
@@ -412,12 +292,12 @@ const letters = [
 
   .kebab-item:hover,
   .kebab-item:focus-visible {
-    background-color: #f0f4ff;
+    background-color: #faf7f0;
     outline: none;
   }
 
   .kebab-btn[aria-expanded='true'] {
-    background-color: #003f87;
+    background-color: #13265f;
     color: #fff;
   }
 </style>

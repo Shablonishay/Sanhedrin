@@ -1,176 +1,249 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import JoinCta from '../components/JoinCta.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, asset, href, learnLinks } from '../data/site';
+import { rulings } from '../data/documents';
+import heroImg from '../assets/beit-din-session.jpg';
+import tiberiasImg from '../assets/tiberias.jpg';
+import renewalImg from '../assets/renewal-tiberias.jpg';
+
+const latest = rulings.slice(0, 3);
+
+const facts = [
+  { big: '71', label: 'חכמים בבית הדין הגדול' },
+  { big: 'תשס"ה', label: 'חידוש הסנהדרין בטבריה' },
+  { big: '200+', label: 'סמוכים בדורנו' },
+  { big: 'בהתנדבות', label: 'ללא שכר, כדרישת הרמב"ם' },
+];
+
+const supporters = [
+  { id: 'maazuz', name: 'הרב מאיר מאזוז זצ"ל', photo: 'images/rabbis/rabbi-maazuz.jpg' },
+  { id: 'sabato', name: 'הרב שבתי הכהן סבתו שליט"א', photo: 'images/rabbis/rabbi-sabato.jpg' },
+  { id: 'kook', name: 'הראי"ה קוק זצ"ל', photo: 'images/rabbis/rabbi-kook.jpg' },
+  { id: 'steinsaltz', name: 'הרב עדין אבן ישראל שטיינזלץ זצ"ל', photo: 'images/rabbis/rabbi-steinsaltz.jpg' },
+];
+
+const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag tag-gold', 'קריאה': 'tag tag-gold' };
 ---
 
 <Layout
   title="חידוש הסנהדרין בדורנו"
-  description="מיזם לחידוש הסנהדרין — בית הדין הגדול של שבעים ואחד — לאחד את פסיקת ההלכה ולשקם מוסדות עם ישראל בארצו"
+  fullTitle="סנהדרין לישראל | חידוש הסנהדרין בדורנו – בית הדין הגדול של 71 חכמים"
+  description="סנהדרין לישראל: חידוש הסנהדרין בדורנו על פי הרמב״ם. בית הדין הגדול של 71 חכמים, חידוש הסמיכה, פסקי דין עדכניים של בית הדין, רבנים תומכים ושאלות נפוצות."
 >
-  <!-- Hero with collage -->
-  <section class="bg-[#003f87] text-white py-10">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8">
-      <div class="flex-1 text-center md:text-right">
-        <h1 class="text-4xl font-bold mb-4">סנהדרין לישראל!</h1>
-        <p class="text-blue-200 text-lg max-w-xl leading-relaxed">
-          לשיקום מוסדות ישראל על יסוד התורה — חידוש הסנהדרין בדורנו
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-navy-deep text-white">
+    <Image
+      src={heroImg}
+      alt=""
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+    />
+    <div class="absolute inset-0 bg-gradient-to-l from-navy-deep via-navy-deep/85 to-navy-deep/30" aria-hidden="true"></div>
+    <div class="relative container-wide py-20 md:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow !text-gold-light mb-4">{SITE.name}</p>
+        <h1 class="font-serif font-bold text-4xl md:text-6xl leading-[1.1] !text-white">
+          חידוש הסנהדרין <span class="text-gold-light">בדורנו</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-white/85 leading-relaxed">
+          לשיקום מוסדות ישראל על יסוד התורה: בית דין גדול של שבעים ואחד חכמים, שיאחד את פסיקת ההלכה לעם ישראל כולו.
         </p>
-        <a href={`${base}articles`} class="inline-block mt-5 bg-white text-[#003f87] font-semibold px-6 py-2.5 rounded hover:bg-blue-50 transition-colors text-sm">
-          רבנים ותומכים ◀
-        </a>
-      </div>
-      <div class="shrink-0">
-        <a href={`${base}articles`}>
-          <img
-            src={`${base}images/39adaf0c6f913e19ba81a7ad56d7af05.jpg`}
-            alt="רבני הסנהדרין"
-            class="w-72 h-auto rounded-lg shadow-lg border-2 border-blue-300 hover:opacity-90 transition-opacity"
-          />
-        </a>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href={href('sanhedrin')} class="btn btn-light">מהי הסנהדרין</a>
+          <a href={href('rulings')} class="btn btn-ghost-light">פסיקות בית הדין</a>
+        </div>
+        <p class="font-serif text-white/70 mt-10 text-lg">
+          "וְאָשִׁיבָה שֹׁפְטַיִךְ כְּבָרִאשֹׁנָה וְיֹעֲצַיִךְ כְּבַתְּחִלָּה"
+          <span class="text-sm text-white/50 font-sans">(ישעיהו א, כו)</span>
+        </p>
       </div>
     </div>
   </section>
 
-  <div class="max-w-4xl mx-auto px-6 py-10 space-y-8">
+  <!-- Facts -->
+  <section class="container-wide relative -mt-10 z-10" aria-label="עובדות">
+    <dl class="card grid grid-cols-2 lg:grid-cols-4">
+      {facts.map((f, i) => (
+        <div class:list={[
+          'p-5 md:p-6 text-center border-line',
+          i > 0 && 'lg:border-r',
+          i % 2 === 1 && 'max-lg:border-r',
+          i < 2 && 'max-lg:border-b',
+        ]}>
+          <dt class="sr-only">{f.label}</dt>
+          <dd class="font-serif font-bold text-3xl md:text-4xl text-navy"><bdi dir={/^\d/.test(f.big) ? 'ltr' : 'rtl'}>{f.big}</bdi></dd>
+          <dd class="text-muted text-sm mt-1">{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
-    <!-- Opening paragraph -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <p class="text-gray-700 leading-relaxed text-base">
-        כמעט אלפיים שנה חלפו מעת חורבן בית מקדשנו ויציאתנו לגלות הארוכה. התפזרנו בארבע קצוות תבל. כל קהילה העמידה בראשה חכם שנאלץ להתמודד עם גזירות מקומיות ועם חיים בצל תרבות שולטת מקומית. כך מהלכה פסוקה אחת בישראל — בבחינת הציווי החוזר "תּוֹרָה אַחַת וּמִשְׁפָּט אֶחָד יִהְיֶה לָכֶם"... נעשו לדאבוננו תורות הרבה!
+  <!-- Latest from the court -->
+  <section class="container-wide mt-16 md:mt-20">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="eyebrow mb-2">מבית הדין</p>
+        <h2 class="section-title">פסיקות וקריאות אחרונות</h2>
+      </div>
+      <a href={href('rulings')} class="hidden sm:inline-flex btn btn-outline btn-sm">לכל הפסיקות</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-3">
+      {latest.map((r) => (
+        <a href={href(`rulings#ruling-${r.id}`)} class="card p-6 flex flex-col group">
+          <div class="flex items-center justify-between gap-3">
+            <span class={typeTag[r.type]}>{r.type}</span>
+            <span class="text-xs text-muted">{r.date}</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg leading-snug mt-4">{r.title}</h3>
+          {r.summary && <p class="text-muted text-sm leading-relaxed mt-2 line-clamp-3">{r.summary}</p>}
+          <span class="mt-auto pt-5 text-sm font-semibold text-navy-mid inline-flex items-center gap-1">
+            {r.video ? 'לצפייה בפסיקה' : 'לקריאת המסמך'}
+            <Icon name="arrow" class="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+          </span>
+        </a>
+      ))}
+    </div>
+    <a href={href('rulings')} class="sm:hidden btn btn-outline w-full mt-4">לכל הפסיקות</a>
+  </section>
+
+  <!-- Why -->
+  <section class="container-wide mt-20 grid gap-10 lg:grid-cols-[1.15fr_1fr] items-center">
+    <div>
+      <p class="eyebrow mb-2">למה עכשיו</p>
+      <h2 class="section-title">"תורה אחת ומשפט אחד יהיה לכם"</h2>
+      <div class="prose-he mt-5">
+        <p>
+          כמעט אלפיים שנה חלפו מעת חורבן בית מקדשנו ויציאתנו לגלות הארוכה. התפזרנו בארבע קצוות תבל, וכל קהילה העמידה בראשה חכם שנאלץ להתמודד עם גזירות מקומיות ועם חיים בצל תרבות שולטת. כך מהלכה פסוקה אחת בישראל נעשו, לדאבוננו, תורות הרבה.
+        </p>
+        <p>
+          עתה, מששבנו לארץ ישראל, נוצרה מציאות קשה: חכמי התורה, זה מתיר וזה אוסר. האחד מסתכל על השני בעין חשדנית, והציבור מתבלבל ומתרחק.
+        </p>
+        <p>
+          <strong>הסנהדרין היא המוסד שהתורה קבעה כדי לאחד את ההלכה:</strong> שבעים ואחד חכמים מכל הזרמים, שמכריעים יחד ומוציאים פסק אחד לכל העם.
+        </p>
+      </div>
+      <a href={href('relevance')} class="btn btn-primary mt-7">למה דווקא היום</a>
+    </div>
+    <figure class="card overflow-hidden">
+      <Image src={tiberiasImg} alt="ציור של טבריה והכנרת" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 34rem, 100vw" class="w-full h-72 md:h-96 object-cover" />
+      <figcaption class="p-4 text-sm">
+        <span class="font-semibold text-navy">טבריה, עיר חידוש הסנהדרין.</span>
+        <span class="text-muted"> לפי המסורת, בטבריה תתחדש הסנהדרין תחילה.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Tiberias -->
+  <section class="mt-20 bg-white border-y border-line">
+    <div class="container-wide py-16 md:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] items-start">
+      <figure class="card overflow-hidden lg:sticky lg:top-24">
+        <Image src={renewalImg} alt="מעמד חידוש הסנהדרין בטבריה, תשס״ה" widths={[480, 646]} sizes="(min-width: 1024px) 30rem, 100vw" class="w-full aspect-square object-cover" />
+        <figcaption class="p-4 text-sm">
+          <span class="font-semibold text-navy">מעמד חידוש הסנהדרין בטבריה (תשס"ה).</span>
+          <span class="text-muted"> שבעים ואחד סמוכים התכנסו והכריזו על חידוש הסנהדרין.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow mb-2">קבלה ומסורת</p>
+        <h2 class="section-title">"ומשם עתידין להיגאל"</h2>
+        <div class="prose-he mt-5">
+          <p>
+            קבלה ומסורת ביד חכמינו ז"ל שבטבריה עתידה הסנהדרין להתחדש. במסכת ראש השנה (לא, ב) מונה הגמרא עשר גלויות שגלתה הסנהדרין מירושלים עד טבריה, ומוסיפים חז"ל: <strong>ומשם עתידין להיגאל.</strong>
+          </p>
+          <blockquote class="callout font-serif text-lg leading-relaxed">
+            "וכשנתקלקלה השורה גלו ממקום למקום ולעשרה מקומות גלו, וסופן לטבריא... וקבלה היא שבטבריא עתידין לחזור תחילה ומשם נעתקין למקדש."
+            <footer class="font-sans text-sm text-muted mt-2">רמב"ם, הלכות סנהדרין יד, יב</footer>
+          </blockquote>
+          <h3 class="font-serif font-bold text-xl !mt-8">רבי מאיר בעל הנס</h3>
+          <p>
+            רבי מאיר בעל הנס ידוע כמי שביקש לחדש את הסנהדרין מתוך כמיהתו לגאולה, שידע שתבוא לאחר חידושה. הוא היה בין החכמים שייסדו מחדש את הסנהדרין באושא, לאחר שנעקרה מיבנה בעקבות מרד בר כוכבא (ג'תתצ"ב–ג'תתצ"ו, 132–136 למניינם).
+          </p>
+          <p>
+            בתלמוד הבבלי מתואר שם כי מונה להיות ה"חכם". בתקופת מעבר הסנהדרין לאושא ישב רבי מאיר בעיירות טבעין וערדסקוס הסמוכות לחיפה.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="band-navy">
+    <div class="container-page py-16 md:py-20 text-center">
+      <p class="verse max-w-3xl mx-auto">
+        הגיע הזמן לאחד את עם ישראל בתורה ומצוות, לנער את עצמנו מהגלות, לבקש את מלכות בית דוד ואת השבת שופטינו כבראשונה: <span class="text-gold-light">הסנהדרין!</span>
       </p>
-      <p class="text-gray-700 leading-relaxed mt-4">
-        האחד מסתכל על השני בעין חשדנית ויש מתנשאים ויש מזלזלים... עתה מששבנו לארץ ישראל נוצרה מציאות קשה ובלתי אפשרית, חכמי התורה — זה מתיר בזה והשני אוסר ומחמיר.
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="container-wide mt-16 md:mt-20 grid gap-6 lg:grid-cols-2">
+    <article class="card card-pad flex flex-col">
+      <p class="eyebrow mb-2">רקע הלכתי</p>
+      <h2 class="font-serif font-bold text-2xl">חובה לדורות</h2>
+      <p class="body-text mt-4">
+        גדול הפוסקים שעסק בעניין הוא הרמב"ם. בספרו "היד החזקה" הוא פוסק את חובת בניין עם ישראל בארצו, ומרחיב בחיוב הקמת הסנהדרין ובתפקידיה עם שיבתנו לארצנו.
       </p>
-    </div>
-
-    <!-- 1. תמונת טבריה -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] overflow-hidden shadow-sm">
-      <img
-        src={`${base}images/4d34dcb67b7bbeee6c93cd06c1b34a6c.jpg`}
-        alt="טבריה — עיר חידוש הסנהדרין"
-        class="w-full h-52 object-cover"
-      />
-      <div class="p-4">
-        <p class="text-sm text-[#003f87] font-semibold">טבריה — עיר חידוש הסנהדרין</p>
-        <p class="text-xs text-gray-500 mt-1">לפי המסורת, בטבריה תחודש הסנהדרין בדורות האחרונים</p>
-      </div>
-    </div>
-
-    <!-- 2. רבי מאיר בעל הנס -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <div class="flex items-start gap-3 mb-4">
-        <div class="shrink-0 w-1 self-stretch bg-[#003f87] rounded-full"></div>
-        <h2 class="text-xl font-bold text-[#003f87]">טבריה ורבי מאיר בעל הנס</h2>
-      </div>
-      <div class="space-y-3 text-gray-700 leading-relaxed text-sm">
-        <p>רבי מאיר בעל הנס, ידוע כמי שניסה לחדש את הסנהדרין עקב כמיהתו לגאולה, שידע שתגיע לאחר חידוש הסנהדרין.</p>
-        <p>הוא היה בין החכמים שייסדו מחדש את הסנהדרין באושא, לאחר שנעקרה ונסגרה ביבנה, לאחר חורבן בית המקדש השני, בעקבות מרד בר כוכבא בשנים ג'תתצ"ב–ג'תתצ"ו (132–136 למניינם) לספירה.</p>
-        <p>בתלמוד הבבלי מתואר כי שם מונה להיות ה'חכם'. בתקופת מעבר הסנהדרין לאושא ישב רבי מאיר בעיירות טבעין וערדסקוס הסמוכות לחיפה.</p>
-      </div>
-    </div>
-
-    <!-- 3. תמונת מעמד חידוש הסנהדרין -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] overflow-hidden shadow-sm">
-      <img
-        src={`${base}images/13b5d640cee1b2a4fcb4e5c840e116cb.jpg`}
-        alt="מעמד חידוש הסנהדרין בטבריה"
-        class="w-full h-52 object-cover"
-      />
-      <div class="p-4">
-        <p class="text-sm text-[#003f87] font-semibold">מעמד חידוש הסנהדרין בטבריה (תשס"ה)</p>
-        <p class="text-xs text-gray-500 mt-1">שבעים ואחד סמוכים התכנסו והכריזו על חידוש הסנהדרין</p>
-      </div>
-    </div>
-
-    <!-- 4. קבלה ומסורת -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <div class="flex items-start gap-3 mb-4">
-        <div class="shrink-0 w-1 self-stretch bg-[#003f87] rounded-full"></div>
-        <h2 class="text-xl font-bold text-[#003f87]">קבלה ומסורת — טבריה ועתיד הסנהדרין</h2>
-      </div>
-      <div class="space-y-3 text-gray-700 leading-relaxed text-sm">
-        <p>קבלה ומסורת היא ביד חכמינו ז"ל, כי בטבריה עתידה הסנהדרין להתחדש. כך מובא במסכת ראש השנה לא, ב — שם מונה הגמרא עשר גלויות שגלתה הסנהדרין מירושלים עד טבריה, ומוסיפים חז"ל: <span class="font-semibold text-[#003f87]">ומשם עתידין להיגאל.</span></p>
-        <p>אף הרמב"ם בהלכות סנהדרין יד, יב כתב: "כתחילה כשנבנה בית המקדש היו בית דין הגדול יושבין בלשכת הגזית... וכשנתקלקלה השורה גלו ממקום למקום ולעשרה מקומות גלו — <span class="font-semibold text-[#003f87]">וסופן לטבריא... וקבלה היא — שבטבריא עתידין לחזור תחילה ומשם נעתקין למקדש!</span>"</p>
-      </div>
-    </div>
-
-    <!-- 5. קריאה לפעולה -->
-    <div class="bg-[#003f87] text-white rounded-lg p-8 shadow-sm text-center">
-      <p class="text-lg font-bold leading-relaxed">
-        הגיע הזמן לאחד את עם ישראל בתורה ומצוות, לנער את עצמינו מהגלות הארורה, לבקש חזרה את מלכות בית דוד, את השבת שופטינו כבראשונה — הסנהדרין!
-      </p>
-    </div>
-
-    <!-- Supporters preview -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <h2 class="text-xl font-bold text-[#003f87] mb-4">רבנים תומכים</h2>
-      <ul class="space-y-2 text-gray-700">
-        <li class="flex items-start gap-2">
-          <span class="text-[#003f87] mt-1">◀</span>
-          <a href={`${base}articles#maazuz`} class="hover:text-[#003f87] hover:underline">הרה"ג מאיר מאזוז זצ"ל</a>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-[#003f87] mt-1">◀</span>
-          <a href={`${base}articles#sabato`} class="hover:text-[#003f87] hover:underline">הרה"ג שבתי הכהן סבתו שליט"א</a>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-[#003f87] mt-1">◀</span>
-          <a href={`${base}articles#kook`} class="hover:text-[#003f87] hover:underline">הרה"ג הראי"ה קוק זצ"ל</a>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-[#003f87] mt-1">◀</span>
-          <a href={`${base}articles#steinsaltz`} class="hover:text-[#003f87] hover:underline">הרה"ג עדין אבן ישראל שטיינזלץ זצ"ל</a>
-        </li>
-      </ul>
-      <a href={`${base}articles`} class="inline-block mt-4 text-sm text-[#003f87] font-medium hover:underline">
-        למאמרים נוספים ולרבנים נוספים התומכים ◀
-      </a>
-    </div>
-
-    <!-- Halachic background -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <h2 class="text-xl font-bold text-[#003f87] mb-4">רקע הלכתי</h2>
-      <p class="text-gray-700 leading-relaxed mb-4">
-        גדול הפוסקים שעסק בעניין הוא הרמב"ם. בספרו 'היד החזקה' הרמב"ם פוסק את חובת תהליך בניין עם ישראל בארצו, ומרחיב בחיוב הקמת הסנהדרין ותפקידיה עם שיבתנו לארצנו.
-      </p>
-      <blockquote class="border-r-4 border-[#003f87] pr-4 py-2 bg-[#f5f8ff] rounded text-gray-700 text-sm leading-relaxed my-4">
-        <strong>הלכה א</strong> — שלש מצות נצטוו ישראל בשעת כניסתן לארץ: למנות להם מלך שנאמר "שום תשים עליך מלך", ולהכרית זרעו של עמלק, ולבנות בית הבחירה שנאמר "לשכנו תדרשו ובאת שמה".
-        <footer class="mt-2 text-[#003f87] font-medium">משנה תורה לרמב"ם · הלכות מלכים ומלחמות · פרק ראשון</footer>
+      <blockquote class="callout mt-5 text-[0.95rem] leading-relaxed">
+        "שלש מצות נצטוו ישראל בשעת כניסתן לארץ: למנות להם מלך... ולהכרית זרעו של עמלק, ולבנות בית הבחירה."
+        <footer class="text-sm text-muted mt-2">רמב"ם, הלכות מלכים ומלחמות א, א</footer>
       </blockquote>
-      <a href={`${base}relevance`} class="inline-block mt-2 text-sm text-[#003f87] font-medium hover:underline">להמשך הרקע ההלכתי ◀</a>
-    </div>
-
-    <!-- Historical background -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <h2 class="text-xl font-bold text-[#003f87] mb-4">רקע היסטורי</h2>
-      <p class="text-gray-700 leading-relaxed mb-3">
-        סַנְהֶדְרִין (סנהדרֵי גדולה / בית דין הגדול) היא בית דין של שבעים ואחד דיינים שהיווה ערכאה עליונה לפסיקת הלכה ומשפט בעם היהודי. הסנהדרין פעלה בעם ישראל עד שנת ד'קפ"ה (425 למניינם) לערך.
+      <a href={href('relevance')} class="mt-auto pt-6 text-navy-mid font-semibold inline-flex items-center gap-1 hover:underline">להמשך הרקע ההלכתי <Icon name="arrow" class="w-4 h-4" /></a>
+    </article>
+    <article class="card card-pad flex flex-col">
+      <p class="eyebrow mb-2">רקע היסטורי</p>
+      <h2 class="font-serif font-bold text-2xl">בית דין של שבעים ואחד</h2>
+      <p class="body-text mt-4">
+        הסנהדרין (סנהדרי גדולה, בית הדין הגדול) היא בית דין של שבעים ואחד דיינים, שהיווה ערכאה עליונה לפסיקת הלכה ומשפט בעם היהודי. הסנהדרין פעלה בעם ישראל עד שנת ד'קפ"ה (425 למניינם) לערך.
       </p>
-      <p class="text-gray-700 leading-relaxed">
-        בתלמוד הבבלי, פירט רבי יוחנן מהן התכונות הנדרשות מחברי הסנהדרין: "אין מושיבים בסנהדרין אלא בעלי חכמה, בעלי מראה, בעלי קומה, בעלי זקנה..."
+      <p class="body-text mt-3">
+        בתלמוד הבבלי פירט רבי יוחנן את התכונות הנדרשות מחברי הסנהדרין: "אין מושיבים בסנהדרין אלא בעלי חכמה, בעלי מראה, בעלי קומה, בעלי זקנה..."
       </p>
-      <a href={`${base}sanhedrin`} class="inline-block mt-3 text-sm text-[#003f87] font-medium hover:underline">על הסנהדרין ומשמעה ◀</a>
-    </div>
+      <a href={href('sanhedrin')} class="mt-auto pt-6 text-navy-mid font-semibold inline-flex items-center gap-1 hover:underline">על הסנהדרין ומשמעה <Icon name="arrow" class="w-4 h-4" /></a>
+    </article>
+  </section>
 
-    <!-- Additional topics -->
-    <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-      <h2 class="text-xl font-bold text-[#003f87] mb-5">נושאים נוספים באתר</h2>
-      <div class="grid md:grid-cols-2 gap-3">
-        {[
-          { href: `${base}relevance`,     label: 'רלוונטיות להיום',                    desc: 'מדוע חידוש הסנהדרין דחוף בדורנו' },
-          { href: `${base}smicha`,        label: 'חידוש הסמיכה',                        desc: 'כיצד הוחדשה הסמיכה על פי הרמב"ם' },
-          { href: `${base}small-bet-din`, label: 'ב"ד סנהדרין קטנה בכל עיר',           desc: 'הקמת בתי דין מקומיים בכל קהילה' },
-          { href: `${base}tzochek`,       label: 'צוחק מי שצוחק אחרון',                desc: 'הלקח ההיסטורי ממתנגדי שיבת ציון' },
-          { href: `${base}parshiot`,      label: 'פרשות השבוע',                         desc: 'הסנהדרין בפרשיות התורה השבועיות' },
-          { href: `${base}faq`,           label: 'שאלות נפוצות',                        desc: 'תשובות לשאלות הנפוצות ביותר' },
-        ].map(item => (
-          <a href={item.href} class="block p-4 rounded-lg border border-[#dde3ed] hover:border-[#003f87] hover:bg-[#f5f8ff] transition-colors group">
-            <p class="font-semibold text-[#003f87] group-hover:underline text-sm">{item.label} ◀</p>
-            <p class="text-gray-500 text-xs mt-0.5">{item.desc}</p>
-          </a>
-        ))}
+  <!-- Supporters -->
+  <section class="container-wide mt-16 md:mt-20">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="eyebrow mb-2">גדולי ישראל</p>
+        <h2 class="section-title">רבנים התומכים בחידוש הסנהדרין</h2>
       </div>
+      <a href={href('articles')} class="hidden sm:inline-flex btn btn-outline btn-sm">לכל הרבנים</a>
     </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {supporters.map((s) => (
+        <a href={href(`articles#${s.id}`)} class="card p-5 text-center group">
+          <img src={asset(s.photo)} alt={s.name} width="96" height="96" loading="lazy" class="w-24 h-24 mx-auto rounded-full object-cover ring-4 ring-gold-soft group-hover:ring-gold-light transition" />
+          <p class="font-serif font-bold text-navy mt-4 leading-snug">{s.name}</p>
+        </a>
+      ))}
+    </div>
+    <a href={href('articles')} class="sm:hidden btn btn-outline w-full mt-4">לכל הרבנים</a>
+  </section>
 
-  </div>
+  <!-- Topics -->
+  <section class="container-wide mt-16 md:mt-20">
+    <p class="eyebrow mb-2">להרחבה</p>
+    <h2 class="section-title mb-6">נושאים באתר</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[...learnLinks, { href: href('faq'), label: 'שאלות נפוצות', desc: 'תשובות לשאלות הנפוצות ביותר' }].map((t) => (
+        <a href={t.href} class="card p-5 flex items-center justify-between gap-4 group">
+          <span>
+            <span class="block font-serif font-bold text-lg text-navy">{t.label}</span>
+            <span class="block text-muted text-sm mt-0.5">{t.desc}</span>
+          </span>
+          <Icon name="arrow" class="w-5 h-5 text-gold shrink-0 transition-transform group-hover:-translate-x-1" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <JoinCta />
 </Layout>

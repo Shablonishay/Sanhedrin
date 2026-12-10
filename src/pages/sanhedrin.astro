@@ -1,88 +1,96 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 ---
 
 <Layout
-  title="הסנהדרין ומשמעה"
-  description="מהי הסנהדרין? בית הדין הגדול של שבעים ואחד חכמים — ההיסטוריה, התפקידים, וחשיבות המוסד לעם ישראל"
+  title="מהי הסנהדרין? בית הדין הגדול ומשמעותו"
+  crumb="הסנהדרין ומשמעה"
+  description={"מהי הסנהדרין: בית הדין הגדול של 71 חכמים, הגוף ההלכתי העליון של עם ישראל. איך בוטלה, איך חודשה בתשס\"ה בטבריה על פי מתווה הרמב\"ם, ובמה היא שונה מגופים רבניים אחרים."}
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">הסנהדרין ומשמעה</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="הסנהדרין ומשמעה"
+    crumb="הסנהדרין ומשמעה"
+    eyebrow="על הסנהדרין"
+    lead={"הגוף ההלכתי העליון של עם ישראל: מה תפקידו, איך בוטל בתקופה הרומית, ואיך חודש בדורנו על פי מתווה הרמב\"ם."}
+  />
+  <div class="container-page py-12 md:py-14">
 
     <div class="space-y-6">
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <p class="body-text mb-4">
           הסנהדרין הייתה והינה הגוף ההלכתי העליון של העם היהודי. תפקודה משתרע במטרותיה להנחיל עקרונות צדק ומשפט גם בעולם הגדול כולו בקרב כל האומות. תפקודה הינו חלק מחוקת היסוד של העם היהודי.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           הסנהדרין בוטלה בתקופה הרומאית עקב רדיפות של חכמיה והוצאתם להורג על ידי הרומאים. הרומאים הבינו שחיסולה של שכבת ההנהגה הרוחנית תקשה מאוד על קיומו של העם היהודי כחטיבה אחת.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">חידוש הסנהדרין בימינו</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">חידוש הסנהדרין בימינו</h2>
+        <p class="body-text mb-4">
           הרמב"ם קבע מתווה לחידושה בהלכות סנהדרין בספרו משנה תורה. מתווה זה הינו דו שלבי — הראשון חידוש הסמיכה, ובשלב השני חידוש הסנהדרין.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           בשנת תשס"ה חברה קבוצת רבנים לחידוש הסנהדרין על פי מתווה זה. נערכה פניה לכל הרבנים במדינה כנדרש בדברי הרמב"ם, ובהתאם הוסמכו שני סמוכים ראשונים — מהם הרב משה הלברשטאם זצ"ל חבר בית הדין של העדה החרדית בירושלים.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           מרגע שקיים סמוך ולו גם יחיד יש בכוחו לסמוך אחרים. כך גם נעשה, וכיום יש יותר ממאתיים סמוכים. 71 מן הסמוכים התכנסו בטבריה וחידשו את הסנהדרין.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">ייחודיות הסנהדרין</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">ייחודיות הסנהדרין</h2>
+        <p class="body-text mb-4">
           הסנהדרין שהוקמה הינה גם ההתארגנות הרבנית היחידה במדינה הפועלת לפי אבן בוחן בסיסית שקבע הרמב"ם — בהתנדבות וללא קבלת שכר לחבריה עבור פעילותם.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           הסנהדרין ובתי הדין שהקימה פוסקים לפי דין תורה בלבד ואינם כפופים לגורם כלשהוא מלבד לבורא העולם כפי המוגדר בתורה.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">מדוע גופים רבניים קיימים אינם יכולים למלא את תפקיד הסנהדרין</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">מדוע גופים רבניים קיימים אינם יכולים למלא את תפקיד הסנהדרין</h2>
+        <p class="body-text mb-4">
           ישנם בארץ גופים רבניים שונים, אולם אלו לא יכולים למלא את תפקידי הסנהדרין, משום שהם מגזריים ו/או מוגבלים בסמכותם ובמעמדם הרבני על פי חוקי המדינה, בהיותם שכירי המדינה ו/או רשויותיה, כפופים למערכות המשפט שלה בפסיקותיהם, או למיצער תלויים ברישיון הרשויות. לדוגמה — אף בית דין, למעט זה של הסנהדרין, מחה על גירוש גוש קטיף.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           הרבנות הראשית הוקמה אף היא בזמנו על מנת שתשמש מנוף לחידוש הסנהדרין. מתברר שבכוחה לא עלה דבר זה, כנראה עקב תלותה במממניה וממניה.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הסנהדרין — הגוף המייצג הייחודי של עם ישראל</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הסנהדרין — הגוף המייצג הייחודי של עם ישראל</h2>
+        <p class="body-text mb-4">
           בהיות הסנהדרין הגוף היחידי הכפוף בלעדית לחוקת היסוד של העם היהודי ובהיותו פתוח לכל העדות — הרי היא למעשה הגוף המייצג היחידי של יהודים בתור שכאלה, במדינה ובכל העולם.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           הסנהדרין מחויבת על פי התורה לדאוג לשלומו של כל יהודי באשר הוא בעדיפות ראשונה. אין זה ממעט מעיסוקה גם בדאגה לשלומם של מי שאינם יהודים — מה שבא לידי ביטוי בהקמת בית דין מיוחד לבני נוח העוסק בהפצת חובת כל בני האדם לשמור את שבע מצוות בני נוח.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           לרשות הסנהדרין עומדים מומחים מקצועיים בכל התחומים המדעיים — בוטניקה, כימיה, כלכלה, משפט ועוד — הפועלים בהתנדבות, מהם פרופסורים באוניברסיטאות בארץ.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">בניית מערכת משפט כלל ארצית</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">בניית מערכת משפט כלל ארצית</h2>
+        <p class="body-text mb-4">
           הסנהדרין עוסקת בהקמת מערכת משפט כלל ארצית שבה מטבע הדברים לא יהיה עינוי דין כמקובל כיום. מספר השופטים יהיה אלפים רבים, והדבר שיקשה לסנהדרין קטנה יופנה לגדולה לקבלת הכרעה.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           הסנהדרין הינה הגוף הרשאי לפרש את התורה בכל נושא, ועם ישראל מקבל את ההכרעות ומחויב להן.
         </p>
-        <p class="text-gray-500 text-sm mt-4 border-t border-[#dde3ed] pt-4">נכתב בידי הרב דב שטיין זצוק"ל — ששימש כמזכיר הסנהדרין</p>
+        <p class="text-gray-500 text-sm mt-4 border-t border-line pt-4">נכתב בידי הרב דב שטיין זצוק"ל — ששימש כמזכיר הסנהדרין</p>
       </div>
 
-      <div class="bg-[#003f87] text-white rounded-lg p-8">
-        <blockquote class="text-blue-100 leading-relaxed text-base italic mb-3">
+      <div class="band-navy rounded-2xl p-8 md:p-10">
+        <blockquote class="text-white/85 leading-relaxed text-base italic mb-3">
           "ואשיבה שופטייך כבראשונה ויועצייך כבתחילה אחרי כן יקרא לך עיר הצדק קריה נאמנה"
         </blockquote>
-        <footer class="text-blue-300 text-sm font-medium">ישעיהו א, כו</footer>
+        <footer class="text-white/60 text-sm font-medium">ישעיהו א, כו</footer>
       </div>
     </div>
   </div>
+  <JoinCta />
 </Layout>

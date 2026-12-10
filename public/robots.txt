@@ -1,4 +1,5 @@
+# סנהדרין לישראל: everyone is welcome, search engines and AI assistants alike.
 User-agent: *
 Allow: /
 
-Sitemap: https://SHABLONISHAY.github.io/Sanhedrin/sitemap.xml
+Sitemap: https://shablonishay.github.io/Sanhedrin/sitemap.xml

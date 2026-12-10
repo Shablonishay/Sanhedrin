@@ -1,87 +1,95 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 ---
 
 <Layout
-  title="צוחק מי שצוחק אחרון"
-  description="הלקח ההיסטורי: מי שצחק על שיבת ציון מבין היום שטעה — כך גם מתנגדי חידוש הסנהדרין יבינו בסופו של דבר"
+  title="צוחק מי שצוחק אחרון: הלקח ממתנגדי שיבת ציון"
+  crumb="צוחק מי שצוחק אחרון"
+  description="הלקח ההיסטורי ממתנגדי שיבת ציון: הרבנים שקראו לעלות לארץ הוחרמו ובוזו, וההיסטוריה הוכיחה את צדקתם. כך גם יהיה עם מתנגדי חידוש הסנהדרין."
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">צוחק מי שצוחק אחרון!</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="צוחק מי שצוחק אחרון"
+    crumb="צוחק מי שצוחק אחרון"
+    eyebrow="לקח היסטורי"
+    lead="מי שקראו לשוב לציון הוחרמו ובוזו בדורם, וההיסטוריה הוכיחה את צדקתם. מה זה מלמד אותנו על חידוש הסנהדרין."
+  />
+  <div class="container-page py-12 md:py-14">
 
     <div class="space-y-6">
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <p class="body-text mb-4">
           לעיתים גם רבנים שלקחו חלק ביוזמה זו קיבלו איומים מהרבנות הראשית ומעוד גורמים ממשלתיים שבמידה וימשיכו להתחבר לגוף זה יאבדו את תפקידם, קידומם ותקצוב המוסדות והעמותות שלהם.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           בעקבות ההכרזות של הבעש"ט והגר"א על הגאולה שבפתח ועל זירוז תלמידיהם לשוב לציון, החל מסע מתמשך של רבנים בקהילות אירופה — מסע שנכשל בגדול.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">המתנגדים לשיבת ציון — הלקח ההיסטורי</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">המתנגדים לשיבת ציון — הלקח ההיסטורי</h2>
+        <p class="body-text mb-4">
           הרבנים שעוררו על שיבת ציון הוחרמו, הושפלו ובוזו. כתביהם הוצאו מחוץ לבתי המדרש.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           רבני הקהילות בגולה ראו בהם כמערערים על סמכותם ופוגעים בקהילתם. לעיתים היה זה פחד וחשש אמיתי מפני יציאה לארץ חדשה שיש בה מחסור חומרי ורוחני, ולעיתים זה נבע מחשש מפירוק הקהילה, פגיעה במוסדות הקהילה ובמעמד הרב המקומי.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           בכל הקהילות יצאו מכתבי רבנים נגדם וזלזול ביוזמתם. בין החתומים היו אף רבנים שעד היום אנו זוכים גם ללמוד מתורתם.
         </p>
-        <p class="text-gray-700 leading-relaxed font-medium">
+        <p class="body-text font-medium">
           הם הצליחו במכתבי החרמות ומנעו את העלייה ארצה!
         </p>
-        <p class="text-gray-700 leading-relaxed mt-4">
+        <p class="body-text mt-4">
           אך כולנו יודעים מה עלה בגורל כל המיליונים שנותרו שם. קהילות שלמות הושמדו על ידי הצורר הנאצי ימח שמו.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הלקח לדורנו</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הלקח לדורנו</h2>
+        <p class="body-text mb-4">
           במבחן הדורות, הגענו חזרה לארץ ישראל לאחר אלפיים שנות גלות — רק כדי לקדם את הגאולה, לא כדי לשמר את הגלות ואת צורת הממסד המפולג שהיא יצרה.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           אין ספק שהזלזול והריחוק מהעניין של החכמים הללו משרת את שונאי היהדות ומרחיק את הגאולה!
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           אנו ממשיכים להיות מפולגים בין ספרדים לאשכנזים ועוד... יש סתירות בהלכה, אין דרך ברורה ואנו מנוהלים בידי אנשי חצר אינטרסנטים.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           ברור לנו שהשותפים ליוזמה זו הם מעטים בעולם הרבני — בעצם גם בשיבת ציון בימי עזרא ונחמיה רק דלת העם עלו ארצה. רוב משפחות הכוהנים והחכמים נותרו בגלות. וגם לפני כ-100 שנה המעוררים על שיבת ציון היו המעטים...
         </p>
-        <blockquote class="border-r-4 border-[#003f87] pr-4 py-2 text-gray-700 my-4 font-medium text-lg">
+        <blockquote class="callout my-5 font-serif text-xl leading-relaxed">
           "וְהָיָה רֵאשִׁיתְךָ מִצְעָר וְאַחֲרִיתְךָ יִשְׂגֶּה מְאֹד"
         </blockquote>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">קריאה לפעולה</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">קריאה לפעולה</h2>
+        <p class="body-text mb-4">
           לצערנו קשה מאוד לפעול מול הממסד בעניין. יש הרבה אינטרסים נסתרים וגלויים לשמר את המצב — לשמר את פילוג הבדצ"ים נותני הכשרויות ושיטותיהם, לשמר את המוסדות השונים ועוד.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           אנו קוראים לכל אשר רוח אלוקים בקרבו, אשר למד את החיוב ההלכתי בעניין — להיות שגריר ושליח לעניין בכל אתר. לחבר את העם להבנה שזה הפתרון היחיד והנכון.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           לחבר תלמידי חכמים ליוזמה ולהפגישם בכנסים עם חכמים שכבר החלו בתהליך קידום היוזמה.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           עלינו ללמד זאת לדור הצעיר ולשימה בפיהם. לחברם לעולם המושגים הנכון ולחיוב ההלכתי בנושא.
         </p>
       </div>
 
-      <div class="bg-[#003f87] text-white rounded-lg p-8">
-        <blockquote class="text-blue-100 leading-relaxed text-base italic mb-3">
+      <div class="band-navy rounded-2xl p-8 md:p-10">
+        <blockquote class="text-white/85 leading-relaxed text-base italic mb-3">
           "הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"
         </blockquote>
-        <footer class="text-blue-300 text-sm font-medium">מתפילת שמונה עשרה</footer>
+        <footer class="text-white/60 text-sm font-medium">מתפילת שמונה עשרה</footer>
       </div>
 
     </div>
   </div>
+  <JoinCta />
 </Layout>

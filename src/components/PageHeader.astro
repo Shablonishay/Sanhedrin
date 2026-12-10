@@ -1,0 +1,29 @@
+---
+import { BASE } from '../data/site';
+
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  /** Breadcrumb label; defaults to title */
+  crumb?: string;
+  dir?: 'rtl' | 'ltr';
+}
+const { title, lead, eyebrow, crumb, dir = 'rtl' } = Astro.props;
+---
+
+<section class="band-navy" dir={dir}>
+  <div class="container-page pt-8 pb-12 md:pt-10 md:pb-16">
+    <nav aria-label={dir === 'ltr' ? 'Breadcrumb' : 'פירורי לחם'} class="text-sm text-white/60 mb-6">
+      <ol class="flex items-center gap-2 list-none m-0 p-0">
+        <li><a href={BASE} class="hover:text-white transition-colors">{dir === 'ltr' ? 'Home' : 'ראשי'}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-white/85 truncate">{crumb ?? title}</li>
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow !text-gold-light mb-3">{eyebrow}</p>}
+    <h1 class="font-serif font-bold text-3xl md:text-5xl leading-tight !text-white">{title}</h1>
+    {lead && <p class="mt-4 text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl">{lead}</p>}
+    <slot />
+  </div>
+</section>

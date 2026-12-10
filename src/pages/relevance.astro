@@ -1,107 +1,114 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Layout
-  title="רלוונטיות להיום"
-  description="מדוע חידוש הסנהדרין דחוף בדורנו — פסיקת הלכה אחידה, אחדות עם ישראל, ושיבת שופטינו כבראשונה"
+  title="למה צריך סנהדרין היום? חידוש הסנהדרין בדורנו"
+  crumb="למה דווקא היום"
+  description={"מדוע חידוש הסנהדרין דחוף בדורנו: פסיקת הלכה אחידה לכל העם, סוף לפילוג בין העדות והזרמים, ושיבת \"השיבה שופטינו כבראשונה\" עם שיבתנו לארץ."}
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">רלוונטיות להיום</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="למה דווקא היום"
+    crumb="למה דווקא היום"
+    eyebrow="על הסנהדרין"
+    lead="עם שיבתנו לארץ שב הציווי למנות סנהדרין. בלעדיה התורה נעשית תורות רבות, והעם מתפלג. כך היא פועלת, ולכן היא נחוצה עכשיו."
+  />
+  <div class="container-page py-12 md:py-14">
 
     <div class="space-y-6">
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <p class="body-text mb-4">
           האחד מסתכל על השני בעין חשדנית ויש מתנשאים ויש מזלזלים בכאלו שאינם כמותם והפילוג במחנה שומרי התורה הוא פירוד הלבבות. ציבור שומרי המצוות מתגדר בשלו. הציבור המסורתי מתבלבל מהפסקים השונים. והציבור הכללי רואה זאת ומתרחק עוד ועוד...
         </p>
-        <p class="text-gray-700 leading-relaxed font-semibold">
+        <p class="body-text font-semibold">
           לא עוד ספרדי / אשכנזי / חרדי / דתי / חסידי וכו'!
         </p>
-        <p class="text-gray-700 leading-relaxed mt-3">
+        <p class="body-text mt-3">
           עפ"י הוראת ה' אין מקום לזה — יש מוסד עליון שמאחד את ההלכה ומוציא פסק אחיד בלבד!
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">כיצד פועלת הסנהדרין</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">כיצד פועלת הסנהדרין</h2>
+        <p class="body-text mb-4">
           בתוך הסנהדרין ישבו שבעים ואחד חכמים שייצגו את מגוון הדעות ההלכתיות. בכל דיון החלו לשמוע את דעת הדיינים הצעירים קודם, כדי שלא ייווצר מצב שהוותיקים יכריעו והקטנים בלית ברירה לא ישמיעו את דעתם.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           לבסוף הייתה נערכת הצבעה ובה הרוב מכריע!
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           דיין ככל שיהיה גדול וחכם ביותר שיצא נגד פסיקת הסנהדרין, עלול להיכנס בהגדרה של 'זקן ממרא' שעונשו חמור.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הסנהדרין — החיוב ההלכתי בדורנו</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הסנהדרין — החיוב ההלכתי בדורנו</h2>
+        <p class="body-text mb-4">
           כיום מששבנו לארץ, שב הציווי ההלכתי למנות סנהדרין.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           אך מאידך, יש אתגר קשה; כל גורם הלכתי / רב / ראש ישיבה וכד' חושש מפגיעה במעמדו, ברלוונטיות שלו ובפסיקותיו הטוטאליות...
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           לדבר יש השלכות רבות. אנשי חצר רבים הסובבים את גדולי הדור ושיטותיהם מתפרנסים מבד"צים נותני כשרות ייחודיים לפסיקותיהם, וממערך שלם של מוסדות המושתתים על שיטתם.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הלקח מדורות עברו</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הלקח מדורות עברו</h2>
+        <p class="body-text mb-4">
           כשעודדו הגר"א והבעש"ט את תלמידיהם לעלות לא"י כחלק מתהליך הגאולה, לא כל ראשי הקהילות השכילו לראות זאת. וכשהגיעו רבנים שעוררו על שיבת ציון — רבני הקהילות יצאו כנגדם בחרמות ונידוים על כך שהם מפרקים את הקהילה ושולחים את האנשים למקום סכנה. כולנו יודעים היטב מה עלה בגורלם של הקהילות הללו באירופה...
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           כולנו מתפללים כל יום 'השיבה שופטינו כבראשונה' — מתפללים להשבת הסנהדרין, אך בפועל לא עושים מאמץ לשנות.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הקושי הנפשי של בעלי המעמד</h2>
-        <p class="text-gray-700 leading-relaxed mb-2">מובא במסכת אבות דרבי נתן (נוסחא א, פרק י):</p>
-        <blockquote class="border-r-4 border-[#003f87] pr-4 py-3 bg-[#f5f8ff] rounded text-gray-700 text-sm leading-relaxed my-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הקושי הנפשי של בעלי המעמד</h2>
+        <p class="body-text mb-2">מובא במסכת אבות דרבי נתן (נוסחא א, פרק י):</p>
+        <blockquote class="callout my-5 leading-relaxed">
           "הוא היה אומר, כל מי שיאמר לי קודם שאכנס לגדולה זו הכנס, רוצה אני שארד עמו עד לחייו. עכשיו שנכנסתי, כל מי שיאמר לי רד הימנה, רוצה אני שאפיל עליו קומקומוס של חמין. שהגדולה קשה היא להעלותה. וכשם שקשה היא להעלותה, כך קשה להורידה. שכן מצינו בשאול בשעה שאמר לו עמוד במלכות, היה מתחבא שנאמר (ש"א י) 'ויאמר ה' הנה הוא נחבא אל הכלים'. ובשעה שאמר ליה רד הימנה, היה מחזיר אחרי דוד להרגו."
         </blockquote>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           דהיינו, ככל שהאדם הוא בעל מעמד ושררה רבנית — הניסיון שלו גדול יותר וה'הפסד' לכאורה הוא עצום מבחינתו! לכן, עלינו הקטנים והפשוטים לעורר מלמטה תביעה זו לאיחוד החכמים.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           עלינו לבקש מכל חכם שבאמת מבטל את עצמו וכבודו ומוותר על מוטות השליטה והתקציבים — להתאחד ולהתכנס בסנהדרין שתאחד את ההלכה ועימה את כל האומה. ומכאן קצרה הדרך לעוד שלב משמעותי בגאולה.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">אחדות ממשית כבר היום</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">אחדות ממשית כבר היום</h2>
+        <p class="body-text mb-4">
           כבר היום ניתן לראות מפגן אחדות מרגש בין יוזמי חידוש הסנהדרין. ניתן לראות תלמידי חכמים מזרמים שונים: ספרדים, אשכנזים, חרדים, כיפות סרוגות וחסידים — היושבים יחדיו, מכבדים זה את זה ופועלים במשותף לחידוש וכינון הסנהדרין.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           אם גם אתם רוצים להיות שותפים ליוזמה ברוכה זו — הצטרפו עוד היום. שתפו את העניין בכל דרך אפשרית! כל סיוע יתקבל בברכה.
         </p>
         <div class="mt-4">
-          <a href={`${base}contact`} class="inline-block bg-[#003f87] text-white font-medium px-6 py-2.5 rounded hover:bg-[#0057b8] transition-colors text-sm">
+          <a href={`${base}contact/`} class="btn btn-primary btn-sm mt-1">
             צרו קשר והצטרפו
           </a>
         </div>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">הרקע ההלכתי — מצוות הסנהדרין</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">הרקע ההלכתי — מצוות הסנהדרין</h2>
+        <p class="body-text mb-4">
           גדול הפוסקים שעסק בעניין הוא הרמב"ם. בספרו 'היד החזקה', הרמב"ם פוסק את חובת תהליך בניין עם ישראל בארצו, ומרחיב בחיוב הקמת הסנהדרין ותפקידיה עם שיבתנו לארצנו.
         </p>
-        <blockquote class="border-r-4 border-[#003f87] pr-4 py-3 bg-[#f5f8ff] rounded text-gray-700 text-sm leading-relaxed my-4">
+        <blockquote class="callout my-5 leading-relaxed">
           <p class="font-semibold mb-2">משנה תורה לרמב"ם · ספר שופטים · הלכות מלכים ומלחמות · פרק ראשון:</p>
           <p class="mb-2">שלש מצות נצטוו ישראל בשעת כניסתן לארץ: למנות להם מלך שנאמר "שום תשים עליך מלך", ולהכרית זרעו של עמלק, ולבנות בית הבחירה שנאמר "לשכנו תדרשו ובאת שמה".</p>
           <p class="mb-2">מינוי מלך קודם למלחמת עמלק, ומלחמת עמלק קודמת לבנין הבית.</p>
           <p>אין מעמידין מלך בתחילה אלא על פי בית דין של שבעים ואחד זקנים ועל פי נביא.</p>
         </blockquote>
-        <blockquote class="border-r-4 border-[#003f87] pr-4 py-3 bg-[#f5f8ff] rounded text-gray-700 text-sm leading-relaxed my-4">
+        <blockquote class="callout my-5 leading-relaxed">
           <p class="font-semibold mb-2">משנה תורה לרמב"ם · ספר שופטים · הלכות סנהדרין והעונשין המסורין להם:</p>
           <p class="mb-2">יש בכללן שלושים מצות: עשר מצוות עשה, ועשרים מצוות לא תעשה.</p>
           <p>(א) למנות שופטים. (ב) שלא למנות דיין שאינו יודע דרך המשפט. (ג) לנטות אחרי רבים אם נחלקו השופטים. (ד) שלא להרוג אם רבו המחייבין באיש אחד, עד שיהיו יתר שנים. (ה) שלא ילמד חובה, מי שלמד זכות בדיני נפשות...</p>
@@ -110,4 +117,5 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
     </div>
   </div>
+  <JoinCta />
 </Layout>

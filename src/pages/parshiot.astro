@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 
 const entries = [
   {
@@ -468,50 +470,66 @@ const entries = [
     ],
   },
 ];
+
+const slug = (name: string) => name.replace(/^פרש(ת|ות)\s+/, '').replace(/[\s/]+/g, '-');
+const bookStarts = [
+  { book: 'בראשית', first: 'פרשת בראשית' },
+  { book: 'שמות', first: 'פרשת שמות' },
+  { book: 'ויקרא', first: 'פרשת ויקרא' },
+  { book: 'במדבר', first: 'פרשת במדבר' },
+  { book: 'דברים', first: 'פרשת דברים' },
+];
+const starts = bookStarts.map((b) => entries.findIndex((e) => e.parasha === b.first));
+const books = bookStarts.map((b, i) => ({
+  book: b.book,
+  items: entries.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : entries.length),
+}));
 ---
 
 <Layout
-  title="הסנהדרין בפרשות השבוע"
-  description="הסנהדרין ובית הדין הגדול בפרשיות התורה השבועיות — ניתוח מקיף של 54 פרשיות מנקודת עיני הסנהדרין"
+  title="הסנהדרין בפרשת השבוע: דבר תורה לכל פרשה"
+  crumb="הסנהדרין בפרשת השבוע"
+  description="דבר תורה לכל פרשת שבוע, מבראשית ועד האזינו, המחבר את הפרשה לחידוש הסנהדרין ולמנהיגות תורנית אחת לעם ישראל."
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">חשיבות הסנהדרין על סדר פרשות השבוע</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-4"></div>
+  <PageHeader
+    title="הסנהדרין בפרשת השבוע"
+    eyebrow="דברי תורה"
+    lead="בכל פרשת שבוע יש רמז או לקח הנוגע לחידוש הסנהדרין ולמנהיגות תורנית אחת לעם ישראל. דבר תורה קצר לכל פרשה."
+  >
+    <nav class="flex flex-wrap gap-2 mt-7" aria-label="חומשים">
+      {books.map((b) => <a href={`#book-${b.book}`} class="btn btn-sm btn-ghost-light">ספר {b.book}</a>)}
+    </nav>
+  </PageHeader>
 
-    <p class="text-gray-600 leading-relaxed mb-8">
-      בכל פרשת שבוע ניתן למצוא רמז או לקח הנוגע לחידוש הסנהדרין ולמנהיגות תורנית אחת לעם ישראל. להלן דברי תורה עדכניים המחברים כל פרשה לנושא חידוש הסנהדרין בדורנו.
-    </p>
-
-    <div class="space-y-3">
-      {entries.map((entry) => (
-        <div class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden">
-          <details class="group">
-            <summary class="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[#f8faff] transition-colors">
-              <div>
-                <span class="text-xs font-semibold text-[#003f87] bg-[#e8f0fb] px-2 py-0.5 rounded ml-2">{entry.parasha}</span>
-                <span class="text-sm font-semibold text-gray-800">{entry.title}</span>
+  <div class="container-page py-12 md:py-14 space-y-12">
+    {books.map((b) => (
+      <section id={`book-${b.book}`} class="scroll-mt-24">
+        <h2 class="section-title mb-5">ספר {b.book}</h2>
+        <div class="space-y-3">
+          {b.items.map((entry) => (
+            <details class="card overflow-hidden" id={slug(entry.parasha)}>
+              <summary class="flex items-center justify-between gap-4 p-4 md:p-5 cursor-pointer select-none hover:bg-parchment transition-colors">
+                <span class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                  <span class="tag w-fit">{entry.parasha}</span>
+                  <span class="font-serif font-bold text-lg text-navy leading-snug">{entry.title}</span>
+                </span>
+                <svg class="w-4 h-4 text-navy shrink-0 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              </summary>
+              <div class="prose-he px-4 md:px-6 pb-6 pt-4 border-t border-line">
+                {entry.content.map((para: string) => <p>{para}</p>)}
+                <p class="font-serif font-bold !text-navy text-lg">רק סנהדרין תאחד את ההלכה ואת העם!</p>
               </div>
-              <svg class="w-4 h-4 text-[#003f87] shrink-0 mr-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 border-t border-[#dde3ed] pt-4 space-y-3">
-              <p class="font-bold text-[#003f87] text-sm">{entry.title}</p>
-              {entry.content.map((para: string) => (
-                <p class="text-gray-700 leading-relaxed text-sm">{para}</p>
-              ))}
-              <p class="font-bold text-gray-800 text-sm">רק סנהדרין תאחד את ההלכה ואת העם!</p>
-            </div>
-          </details>
+            </details>
+          ))}
         </div>
-      ))}
-    </div>
+      </section>
+    ))}
 
-    <div class="mt-8 bg-[#003f87] text-white rounded-lg p-8">
-      <blockquote class="text-blue-100 leading-relaxed text-base italic mb-3">
-        "הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"
-      </blockquote>
-      <footer class="text-blue-300 text-sm font-medium">מתפילת שמונה עשרה</footer>
-    </div>
+    <section class="band-navy rounded-2xl p-8 md:p-10 text-center">
+      <p class="verse">"הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"</p>
+      <p class="text-white/60 text-sm mt-3">מתפילת שמונה עשרה</p>
+    </section>
   </div>
+
+  <JoinCta title="דבר תורה בכל שישי" text="הצטרפו לקבוצת העדכונים וקבלו את דבר התורה על פרשת השבוע ישירות לווטסאפ." />
 </Layout>

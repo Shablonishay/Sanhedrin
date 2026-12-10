@@ -1,50 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Layout
-  title="אודות המיזם"
-  description="אודות מיזם סנהדרין לישראל — המטרה, הרקע ההיסטורי, ומי עומד מאחורי הפרויקט לחידוש הסנהדרין בדורנו"
+  title="אודות מיזם סנהדרין לישראל"
+  crumb="אודות"
+  description="אודות סנהדרין לישראל: מיזם לקידום חידוש הסנהדרין ולאיחוד פסיקת ההלכה בעם ישראל, מעבר למחיצות בין ספרדים, אשכנזים, חרדים, דתיים וחסידים."
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">אודות</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="אודות המיזם"
+    crumb="אודות"
+    eyebrow="סנהדרין לישראל"
+    lead="תורה אחת ומשפט אחד לכל עם ישראל: מיזם לקידום חידוש הסנהדרין, מעבר לכל המחיצות."
+  />
+  <div class="container-page py-12 md:py-14">
 
     <div class="space-y-6">
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <p class="body-text mb-4">
           כמעט אלפיים שנה חלפו מעת חורבן בית מקדשנו ויציאתנו לגלות הארוכה. התפזרנו בארבע קצוות תבל. כל קהילה העמידה בראשה חכם שנאלץ להתמודד עם גזירות מקומיות ועם חיים בצל תרבות שולטת מקומית. כך מהלכה פסוקה אחת בישראל — בבחינת הציווי החוזר "תּוֹרָה אַחַת וּמִשְׁפָּט אֶחָד יִהְיֶה לָכֶם"... נעשו לדאבוננו תורות הרבה!
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           האחד מסתכל על השני בעין חשדנית ויש מתנשאים ויש מזלזלים בכאלו שאינם כמותם והפילוג במחנה שומרי התורה הוא פירוד הלבבות. ציבור שומרי המצוות מתגדר בשלו. הציבור המסורתי מתבלבל מהפסקים השונים. והציבור הכללי רואה זאת ומתרחק עוד ועוד...
         </p>
-        <p class="text-[#003f87] font-bold text-lg mb-2">לא עוד ספרדי / אשכנזי / חרדי / דתי / חסידי וכו'!</p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="text-navy font-bold text-lg mb-2">לא עוד ספרדי / אשכנזי / חרדי / דתי / חסידי וכו'!</p>
+        <p class="body-text">
           עפ"י הוראת ה' אין מקום לזה — יש מוסד עליון שמאחד את ההלכה ומוציא פסק אחיד בלבד! בתוך הסנהדרין ישבו שבעים ואחד חכמים שייצגו את מגוון הדעות ההלכתיות. בכל דיון החלו לשמוע את דעת הדיינים הצעירים קודם, כדי שלא ייווצר מצב שהוותיקים יכריעו והקטנים בלית ברירה לא ישמיעו את דעתם.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">המצב כיום</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">המצב כיום</h2>
+        <p class="body-text mb-4">
           כיום מששבנו לארץ, שב הציווי ההלכתי למנות סנהדרין. אך מאידך, יש אתגר קשה; כל גורם הלכתי/רב/ראש ישיבה/וכד' חושש מפגיעה במעמדו.
         </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
+        <p class="body-text mb-4">
           כולנו מתפללים כל יום 'השיבה שופטינו כבראשונה' — מתפללים להשבת הסנהדרין, אך בפועל לא עושים מאמץ לשנות.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           כבר היום ניתן לראות מפגן אחדות מרגש בין יוזמי חידוש הסנהדרין. ניתן לראות תלמידי חכמים מזרמים שונים: ספרדים, אשכנזים, חרדים, כיפות סרוגות וחסידים היושבים יחדיו, מכבדים זה את זה ופועלים במשותף.
         </p>
       </div>
-
-      <div class="bg-[#e8f0fb] rounded-lg border border-[#c5d5f0] p-6">
-        <p class="text-[#003f87] font-semibold mb-2">אם גם אתם רוצים להיות שותפים ליוזמה ברוכה זו</p>
-        <p class="text-gray-700 text-sm">הצטרפו עוד היום. שתפו את העניין בכל דרך אפשרית! כל סיוע יתקבל בברכה.</p>
-        <a href={`${base}contact`} class="inline-block mt-3 bg-[#003f87] text-white font-medium px-6 py-2 rounded hover:bg-[#0057b8] transition-colors text-sm">
-          צור קשר
-        </a>
-      </div>
     </div>
   </div>
+  <JoinCta />
 </Layout>

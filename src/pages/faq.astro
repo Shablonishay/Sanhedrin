@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
+import { SITE, href } from '../data/site';
 
 const faqs: { q: string; a: string | string[] }[] = [
   {
     q: 'מדוע צריך סנהדרין בדורנו?',
-    a: 'הסנהדרין הינו המפתח לשיקום תורת ישראל ועם ישראל. בהעדר סנהדרין נעשית התורה כתורות רבות עם מחלוקות ללא יכולת להכריע בהן. זהו הגורם העיקרי לפילוג בין שלומי אמוני ישראל. אם הסנהדרין תתקבל על ידי שלומי אמוני ישראל, יש להניח, ששלומי אמוני ישראל יבחרו בנקל להרכיב את הממשלה הבאה. עוד על הרלוונטיות בדורנו ניתן לקרוא בעמוד "רלוונטיות להיום" שבאתר.',
+    a: 'הסנהדרין הינו המפתח לשיקום תורת ישראל ועם ישראל. בהעדר סנהדרין נעשית התורה כתורות רבות עם מחלוקות ללא יכולת להכריע בהן. זהו הגורם העיקרי לפילוג בין שלומי אמוני ישראל. אם הסנהדרין תתקבל על ידי שלומי אמוני ישראל, יש להניח, ששלומי אמוני ישראל יבחרו בנקל להרכיב את הממשלה הבאה. עוד על כך בעמוד "למה דווקא היום" שבאתר.',
   },
   {
     q: 'האם הסנהדרין צריכים לדעת 70 שפות? ומהם הקריטריונים בכלל?',
@@ -54,40 +57,55 @@ const faqs: { q: string; a: string | string[] }[] = [
     a: 'ההיפך. ממסכת עירובין אנו יודעים שאליהו הנביא יבוא לסנהדרין לפני התגלותו (כדי לקבל אישור להיותו הנביא אליהו) והוא הרי יקדם למשיח. כך גם כתב הרמב"ם בפתח פירושו למסכת סנהדרין.',
   },
 ];
+
+const asList = (a: string | string[]) => (Array.isArray(a) ? a : [a]);
+const schema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: asList(f.a).join('\n\n') },
+  })),
+};
 ---
 
 <Layout
-  title="שאלות נפוצות"
-  description="תשובות לשאלות הנפוצות ביותר על חידוש הסנהדרין — הסמיכה, ההלכה, הדרך המעשית, ומי תומך במיזם"
+  title="שאלות נפוצות על חידוש הסנהדרין"
+  crumb="שאלות נפוצות"
+  description="למה צריך סנהדרין בדורנו? מה תוקפה, מי ממנה אותה, אילו רבנים תומכים, ומדוע יש המתנגדים? תשובות לשאלות הנפוצות על חידוש הסנהדרין."
+  schema={schema}
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">שאלות נפוצות</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="שאלות נפוצות"
+    eyebrow="חידוש הסנהדרין"
+    lead="תשובות קצרות לשאלות שעולות שוב ושוב: למה צריך סנהדרין היום, מה תוקפה, מי עומד בראשה ואיך אפשר לסייע."
+  />
 
-    <div class="space-y-4">
-      {faqs.map((faq) => (
-        <div class="bg-white rounded-lg border border-[#dde3ed] shadow-sm overflow-hidden">
-          <details class="group">
-            <summary class="flex items-center justify-between p-6 cursor-pointer list-none select-none hover:bg-[#f8faff] transition-colors">
-              <h2 class="text-base font-semibold text-[#003f87] leading-snug">{faq.q}</h2>
-              <svg class="w-5 h-5 text-[#003f87] shrink-0 mr-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-700 leading-relaxed text-sm border-t border-[#dde3ed] pt-4 space-y-3">
-              {Array.isArray(faq.a)
-                ? faq.a.map((para: string) => <p>{para}</p>)
-                : <p>{faq.a}</p>
-              }
-            </div>
-          </details>
-        </div>
+  <div class="container-page py-12 md:py-14">
+    <div class="space-y-3">
+      {faqs.map((faq, i) => (
+        <details class="card group overflow-hidden" id={`q${i + 1}`} open={i === 0}>
+          <summary class="flex items-center justify-between gap-4 p-5 md:p-6 cursor-pointer select-none hover:bg-parchment transition-colors">
+            <h2 class="font-serif font-bold text-lg md:text-xl leading-snug">{faq.q}</h2>
+            <span class="w-8 h-8 rounded-full bg-navy-soft text-navy flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="prose-he px-5 md:px-6 pb-6 pt-4 border-t border-line">
+            {asList(faq.a).map((para) => <p>{para}</p>)}
+          </div>
+        </details>
       ))}
     </div>
 
-    <div class="mt-8 bg-[#e8f0fb] rounded-lg border border-[#c5d5f0] p-6">
-      <p class="text-[#003f87] font-medium">יש לך שאלה נוספת?</p>
-      <p class="text-gray-700 text-sm mt-1">פנה אלינו בדואר אלקטרוני: <a href="mailto:sanhedrin.leisrael@gmail.com" class="text-[#003f87] hover:underline font-medium" dir="ltr">sanhedrin.leisrael@gmail.com</a></p>
+    <div class="callout mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-semibold text-navy">יש לכם שאלה נוספת?</p>
+        <p class="text-sm mt-1">כתבו לנו ונשמח לענות: <a href={`mailto:${SITE.email}`} class="text-navy-mid underline" dir="ltr">{SITE.email}</a></p>
+      </div>
+      <a href={href('contact')} class="btn btn-primary btn-sm">לשליחת שאלה</a>
     </div>
   </div>
+
+  <JoinCta />
 </Layout>

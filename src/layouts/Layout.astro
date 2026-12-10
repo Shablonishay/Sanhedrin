@@ -2,90 +2,152 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SITE, SITE_URL, ORIGIN, BASE, absolute } from '../data/site';
 
 interface Props {
-  title?: string;
-  description?: string;
+  /** Short page name; becomes "<title> | סנהדרין לישראל" */
+  title: string;
+  /** Full <title> override (the home page uses it) */
+  fullTitle?: string;
+  description: string;
+  /** Path of the share image under public/, e.g. images/x.jpg */
   image?: string;
-  type?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  /** Breadcrumb name of this page; defaults to title. Not shown on the home page. */
+  crumb?: string;
+  /** Extra JSON-LD for this page (an object or a list of objects) */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  lang?: 'he' | 'en';
+  noindex?: boolean;
 }
 
 const {
-  title = 'סנהדרין לישראל',
-  description = 'מיזם לחידוש הסנהדרין — בית הדין הגדול של שבעים ואחד — לאחד את פסיקת ההלכה ולשקם מוסדות עם ישראל בארצו',
-  image = 'images/39adaf0c6f913e19ba81a7ad56d7af05.jpg',
+  title,
+  fullTitle,
+  description,
+  image = SITE.ogImage,
+  imageAlt = 'ישיבת בית הדין של הסנהדרין',
   type = 'website',
+  crumb,
+  schema,
+  lang = 'he',
+  noindex = false,
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const siteOrigin = 'https://SHABLONISHAY.github.io';
-const canonicalURL = new URL(Astro.url.pathname, siteOrigin).href;
-const ogImageURL = `${siteOrigin}${base}${image}`;
-const fullTitle = title === 'סנהדרין לישראל'
-  ? 'סנהדרין לישראל'
-  : `${title} | סנהדרין לישראל`;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonicalURL = new URL(path, ORIGIN).href;
+const isHome = path === BASE;
+const pageTitle = fullTitle ?? `${title} | ${SITE.name}`;
+const ogImageURL = absolute(image);
+const isDefaultImage = image === SITE.ogImage;
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "סנהדרין לישראל",
-  "url": `${siteOrigin}${base}`,
-  "logo": `${siteOrigin}${base}favicon.png`,
-  "email": "sanhedrin.leisrael@gmail.com",
-  "telephone": "+972-54-398-7273",
-  "sameAs": [
-    "https://www.facebook.com/sanhedrin.leisrael",
-    "https://www.youtube.com/@%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F%20%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
-  ],
-  "description": "מיזם לחידוש הסנהדרין — בית הדין הגדול של שבעים ואחד — לאחד את פסיקת ההלכה בישראל"
-};
+const orgId = `${SITE_URL}#organization`;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE.name,
+    alternateName: SITE.alternateName,
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: absolute(SITE.logo), width: 1684, height: 341 },
+    image: absolute(SITE.ogImage),
+    description: SITE.description,
+    slogan: SITE.tagline,
+    email: SITE.email,
+    telephone: SITE.phoneIntl,
+    areaServed: 'IL',
+    knowsLanguage: ['he', 'en'],
+    sameAs: [SITE.facebook, SITE.youtube],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: SITE.email,
+      telephone: SITE.phoneIntl,
+      availableLanguage: ['Hebrew', 'English'],
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}#website`,
+    name: SITE.name,
+    alternateName: SITE.alternateName,
+    url: SITE_URL,
+    inLanguage: 'he',
+    publisher: { '@id': orgId },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalURL}#webpage`,
+    url: canonicalURL,
+    name: pageTitle,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+    about: { '@id': orgId },
+    primaryImageOfPage: ogImageURL,
+  },
+];
+if (!isHome) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ראשי', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: crumb ?? title, item: canonicalURL },
+    ],
+  });
+}
+if (schema) graph.push(...(Array.isArray(schema) ? schema : [schema]));
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang={lang} dir={lang === 'en' ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="icon" href={`${base}favicon.ico`} />
-
-    <!-- SEO Basics -->
-    <title>{fullTitle}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="סנהדרין לישראל" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#13265f" />
+    <meta name="generator" content={Astro.generator} />
 
-    <!-- Open Graph -->
+    <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${BASE}favicon.png`} />
+    <link rel="apple-touch-icon" href={`${BASE}favicon.png`} />
+    <link rel="sitemap" type="application/xml" href={`${SITE_URL}sitemap.xml`} />
+
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'he_IL'} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:locale" content="he_IL" />
-    <meta property="og:site_name" content="סנהדרין לישראל" />
-
-    <!-- Twitter Card -->
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-    <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] btn btn-primary">דילוג לתוכן</a>
     <Navbar />
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />

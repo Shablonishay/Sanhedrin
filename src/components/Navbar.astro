@@ -1,145 +1,140 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { BASE, SITE, asset, href, learnLinks, mainLinks } from '../data/site';
 
-const norm = (p: string) => p.endsWith('/') && p.length > 1 ? p.slice(0, -1) : p;
-const currentPath = norm(Astro.url.pathname);
-const isActive = (href: string) => norm(href) === currentPath;
-
-// These overflow into "עוד" on smaller screens, appear as direct links on larger ones.
-// primaryClass: Tailwind classes for the <li> in the primary nav
-// moreClass: Tailwind classes for the <li> in the dropdown (opposite — shown only when hidden from primary)
-const overflow = [
-  { href: `${base}relevance`, label: 'רלוונטיות להיום', primaryClass: 'hidden sm:block', moreClass: 'sm:hidden' },
-  { href: `${base}rulings`,   label: 'פסיקות',           primaryClass: 'hidden md:block', moreClass: 'md:hidden' },
-  { href: `${base}articles`,  label: 'מאמרים ותומכים',  primaryClass: 'hidden lg:block', moreClass: 'lg:hidden' },
-];
-
-// Always inside the dropdown
-const alwaysMore = [
-  { href: `${base}faq`,           label: 'שאלות נפוצות' },
-  { href: `${base}sanhedrin`,     label: 'הסנהדרין ומשמעה' },
-  { href: `${base}smicha`,        label: 'חידוש הסמיכה' },
-  { href: `${base}small-bet-din`, label: 'ב"ד קטנה בכל עיר' },
-  { href: `${base}tzochek`,       label: 'צוחק מי שצוחק אחרון' },
-  { href: `${base}parshiot`,      label: 'פרשות השבוע' },
-  { href: `${base}about`,         label: 'אודות' },
-];
-
-const moreActive = [...overflow, ...alwaysMore].some(l => isActive(l.href));
-
-const linkClass = (href: string) =>
-  `px-3 py-2 rounded text-sm font-medium transition-colors whitespace-nowrap ${
-    isActive(href)
-      ? 'text-[#003f87] bg-[#e8f0fb] font-semibold'
-      : 'text-gray-700 hover:bg-[#f0f4ff] hover:text-[#003f87]'
-  }`;
-
-const menuItemClass = (href: string) =>
-  `block px-4 py-2 text-sm whitespace-nowrap transition-colors ${
-    isActive(href)
-      ? 'text-[#003f87] bg-[#e8f0fb] font-semibold'
-      : 'text-gray-700 hover:bg-[#f0f4ff] hover:text-[#003f87]'
-  }`;
+const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
+const current = norm(Astro.url.pathname);
+const isActive = (link: string) => norm(link.split('#')[0]) === current;
+const learnActive = learnLinks.some((l) => isActive(l.href));
+const contact = href('contact');
 ---
 
-<header class="bg-white shadow-sm border-t-4 border-t-[#003f87] sticky top-0 z-50">
-  <nav class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
-    <a href={base} class="shrink-0 flex items-center">
-      <img
-        src={`${base}images/a9aaac00894460c500a267eba47c2d1b.jpg`}
-        alt="סנהדרין לישראל"
-        class="h-9 w-auto"
-      />
+<header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-line">
+  <div class="h-1 bg-gradient-to-l from-navy via-navy-mid to-gold"></div>
+  <nav class="container-wide flex items-center justify-between gap-4 h-16" aria-label="ניווט ראשי">
+    <a href={BASE} class="shrink-0 flex items-center" aria-label={`${SITE.name} – לעמוד הראשי`}>
+      <img src={asset(SITE.logo)} alt={SITE.name} width="1684" height="341" class="h-9 md:h-10 w-auto" />
     </a>
 
-    <ul class="flex items-center gap-0.5 list-none m-0 p-0">
-
-      <!-- ראשי — always visible -->
-      <li class="shrink-0">
-        <a href={base} class={linkClass(base)}>ראשי</a>
-      </li>
-
-      <!-- Overflow links — visible as direct links from sm/md/lg and up -->
-      {overflow.map(link => (
-        <li class={`shrink-0 ${link.primaryClass}`}>
-          <a href={link.href} class={linkClass(link.href)}>{link.label}</a>
-        </li>
-      ))}
-
-      <!-- "עוד" dropdown -->
-      <li class="shrink-0 relative" id="more-nav">
+    <!-- Desktop -->
+    <ul class="hidden lg:flex items-center gap-1 list-none m-0 p-0">
+      <li class="relative" data-dropdown>
         <button
-          id="more-btn"
-          aria-haspopup="true"
+          type="button"
+          class:list={['nav-link flex items-center gap-1', learnActive && 'is-active']}
           aria-expanded="false"
-          class={`flex items-center gap-1 px-3 py-2 rounded text-sm font-medium transition-colors whitespace-nowrap
-            ${moreActive
-              ? 'text-[#003f87] bg-[#e8f0fb] font-semibold'
-              : 'text-gray-700 hover:bg-[#f0f4ff] hover:text-[#003f87]'
-            }`}
+          aria-controls="learn-menu"
         >
-          עוד
-          <svg id="more-chevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
+          על הסנהדרין
+          <svg class="w-3.5 h-3.5 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
         </button>
-
-        <ul
-          id="more-menu"
-          class="hidden absolute left-0 top-full mt-1 bg-white border border-[#dde3ed] rounded-lg shadow-lg min-w-max py-1 z-50 list-none p-0 m-0"
-          role="menu"
-        >
-          <!-- Overflow links shown here only when they're hidden from the primary nav -->
-          {overflow.map(link => (
-            <li role="none" class={link.moreClass}>
-              <a href={link.href} role="menuitem" class={menuItemClass(link.href)}>{link.label}</a>
-            </li>
+        <div id="learn-menu" class="dropdown hidden absolute right-0 top-full mt-2 w-[34rem] card p-3 grid grid-cols-2 gap-1">
+          {learnLinks.map((l) => (
+            <a href={l.href} class:list={['block rounded-lg px-3 py-2.5 hover:bg-parchment transition-colors', isActive(l.href) && 'bg-navy-soft']}>
+              <span class="block font-semibold text-navy text-[0.95rem]">{l.label}</span>
+              <span class="block text-muted text-xs mt-0.5">{l.desc}</span>
+            </a>
           ))}
+        </div>
+      </li>
+      {mainLinks.map((l) => (
+        <li><a href={l.href} class:list={['nav-link', isActive(l.href) && 'is-active']} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+      <li class="mr-2"><a href={contact} class="btn btn-primary btn-sm !px-4 !py-2">הצטרפו אלינו</a></li>
+    </ul>
 
-          <!-- Divider shown only when overflow items are present (mobile/sm/md) -->
-          <li class="lg:hidden" role="none" aria-hidden="true">
-            <hr class="my-1 border-[#dde3ed]" />
-          </li>
+    <!-- Mobile toggle -->
+    <button
+      id="menu-toggle"
+      type="button"
+      class="lg:hidden inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-navy font-medium text-sm"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="w-5 h-5 icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg class="w-5 h-5 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
+      תפריט
+    </button>
+  </nav>
 
-          <!-- Always-in-dropdown links -->
-          {alwaysMore.map(link => (
-            <li role="none">
-              <a href={link.href} role="menuitem" class={menuItemClass(link.href)}>{link.label}</a>
-            </li>
+  <!-- Mobile panel -->
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-line bg-white max-h-[calc(100vh-4.25rem)] overflow-y-auto">
+    <div class="container-wide py-4 space-y-5">
+      <ul class="grid gap-1 list-none m-0 p-0">
+        <li><a href={BASE} class:list={['m-link', isActive(BASE) && 'is-active']}>ראשי</a></li>
+        {mainLinks.map((l) => (
+          <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
+        ))}
+      </ul>
+      <div>
+        <p class="text-xs font-semibold text-gold mb-2 px-3">על הסנהדרין</p>
+        <ul class="grid gap-1 list-none m-0 p-0">
+          {learnLinks.map((l) => (
+            <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
           ))}
         </ul>
-      </li>
-
-      <!-- צור קשר — always last -->
-      <li class="shrink-0">
-        <a href={`${base}contact`} class={linkClass(`${base}contact`)}>צור קשר</a>
-      </li>
-
-    </ul>
-  </nav>
+      </div>
+      <a href={contact} class="btn btn-primary w-full">הצטרפו אלינו / צור קשר</a>
+    </div>
+  </div>
 </header>
 
+<style>
+  .nav-link {
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #3a4152;
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .nav-link:hover { color: var(--color-navy); background: var(--color-parchment); }
+  .nav-link.is-active { color: var(--color-navy); font-weight: 700; box-shadow: inset 0 -2px 0 var(--color-gold); border-radius: 0.5rem 0.5rem 0 0; }
+  [aria-expanded='true'] > .chevron { transform: rotate(180deg); }
+  .m-link {
+    display: block;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .m-link:hover { background: var(--color-parchment); }
+  .m-link.is-active { background: var(--color-navy-soft); color: var(--color-navy); font-weight: 700; }
+</style>
+
 <script>
-  const btn = document.getElementById('more-btn');
-  const menu = document.getElementById('more-menu');
-  const chevron = document.getElementById('more-chevron');
-
-  function open() {
-    menu!.classList.remove('hidden');
-    btn!.setAttribute('aria-expanded', 'true');
-    chevron!.style.transform = 'rotate(180deg)';
-  }
-  function close() {
-    menu!.classList.add('hidden');
-    btn!.setAttribute('aria-expanded', 'false');
-    chevron!.style.transform = '';
-  }
-
-  btn!.addEventListener('click', (e) => {
-    e.stopPropagation();
-    menu!.classList.contains('hidden') ? open() : close();
+  // Desktop dropdowns
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((item) => {
+    const btn = item.querySelector('button')!;
+    const panel = item.querySelector<HTMLElement>('.dropdown')!;
+    const set = (open: boolean) => {
+      panel.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      set(panel.classList.contains('hidden'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!item.contains(e.target as Node)) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') set(false);
+    });
   });
 
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // Mobile menu
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.icon-open')!.classList.toggle('hidden', open);
+    toggle.querySelector('.icon-close')!.classList.toggle('hidden', !open);
+  };
+  toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 </script>

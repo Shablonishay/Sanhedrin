@@ -1,58 +1,66 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import JoinCta from '../components/JoinCta.astro';
 ---
 
 <Layout
-  title="חידוש הסמיכה"
-  description='חידוש הסמיכה — כיצד הוחדשה הסמיכה הרבנית בדורנו על פי שיטת הרמב"ם כתנאי הכרחי להקמת הסנהדרין'
+  title={"חידוש הסמיכה על פי הרמב\"ם"}
+  crumb="חידוש הסמיכה"
+  description={"חידוש הסמיכה בדורנו על פי שיטת הרמב\"ם, השלב הראשון והתנאי ההכרחי לחידוש הסנהדרין: מה היא הסמיכה, איך נקטעה, ואיך הוחדשה."}
 >
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    <h1 class="text-3xl font-bold text-[#003f87] mb-2">חידוש הסמיכה</h1>
-    <div class="w-16 h-1 bg-[#003f87] mb-8"></div>
+  <PageHeader
+    title="חידוש הסמיכה"
+    crumb="חידוש הסמיכה"
+    eyebrow="על הסנהדרין"
+    lead={"המתווה של הרמב\"ם לחידוש הסנהדרין הוא דו שלבי: תחילה חידוש הסמיכה, ואחריו חידוש הסנהדרין עצמה."}
+  />
+  <div class="container-page py-12 md:py-14">
 
     <div class="space-y-6">
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">רקע — נפסקה הסמיכה</h2>
-        <p class="text-gray-700 leading-relaxed">
+      <div class="card card-pad">
+        <h2 class="card-title">רקע — נפסקה הסמיכה</h2>
+        <p class="body-text">
           כידוע, בכדי שתוכל להתקיים מערכת משפטית תורנית מלאה, על הדיינים להיות 'סמוכים' איש מפי איש עד משה רבנו. בפועל, החכמים הסמוכים דנו את ישראל מאז מתן תורה ועד כמה מאות שנים לאחר חורבן הבית השני (ישנם ויכוחים על התיארוך המדויק). לאחר מכן, בעקבות הגלות וחמת המציק נפסקה הסמיכה, ופסו הסמוכים מישראל. מאז אין לנו אפשרות לדון דיני נפשות ועונשים בכלל, וישנן מגבלות לא מעטות על אפשרותם של בתי הדין של ישראל לדון על פי דין תורה.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">חידוש הרמב"ם — ניסיון צפת</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">חידוש הרמב"ם — ניסיון צפת</h2>
+        <p class="body-text mb-4">
           והנה, הרמב"ם בדעתו הרחבה חידש חידוש הלכתי גדול, לפיו ניתן לחדש את הסמיכה יש מאין בהסכמת כל חכמי ארץ ישראל. כידוע, בימי מרן המחבר (של השולחן ערוך, המאה ה-16 למניינם, בצפת), ר' יוסף קארו, היה ניסיון לחדש את הסמיכה תוך הסתמכות על חידושו של הרמב"ם. הנסמך הראשון היה ר' יעקב בירב, רבו של המחבר הנחשב על ידי רבים כגדול הדור ההוא, והוא סמך כמה מתלמידיו, כולל את המחבר עצמו. הסמיכה המשיכה לאורך כמה דורות, אולם כבר בימי המחבר עצמו היה ברור כי הניסיון הזה נכשל.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           עדות לכך היא דבריו שלו עצמו בספרו בית יוסף, שם הוא כותב ש"אין בימינו סמוכים", זאת על אף שהוא עצמו היה מן הסמוכים על ידי המהר"י בירב.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">ניסיון חידוש הסנהדרין לאחר הקמת המדינה</h2>
-        <p class="text-gray-700 leading-relaxed">
+      <div class="card card-pad">
+        <h2 class="card-title">ניסיון חידוש הסנהדרין לאחר הקמת המדינה</h2>
+        <p class="body-text">
           גם לאחר הקמת המדינה התעוררה השאלה בדבר חידוש הסנהדרין, אולם היה ברור כי ללא הסכמה רחבה לא ניתן לעשות זאת. הסכמה כזו לא הושגה, והעניין דעך.
         </p>
       </div>
 
-      <div class="bg-white rounded-lg border border-[#dde3ed] p-8 shadow-sm">
-        <h2 class="text-xl font-bold text-[#003f87] mb-4">חידוש הסמיכה בדורנו</h2>
-        <p class="text-gray-700 leading-relaxed mb-4">
+      <div class="card card-pad">
+        <h2 class="card-title">חידוש הסמיכה בדורנו</h2>
+        <p class="body-text mb-4">
           בשנת תשס"ד–תשס"ה, על בסיס מתווה הרמב"ם, יצאה קבוצת רבנים ביוזמה לחידוש הסמיכה. את מהלך איסוף הסכמת חכמי ישראל ליווה הגאון הרב זלמן נחמיה גולדברג שליט"א, שאף ניסח את מכתב הבקשה להתייחסות לכך. נערכה פנייה לכלל הרבנים במדינה, ובהתאם הוסמכו שני סמוכים ראשונים — מהם הרב משה הלברשטאם זצ"ל, חבר בית הדין של העדה החרדית בירושלים, והרב ברנדסדורפר זצ"ל.
         </p>
-        <p class="text-gray-700 leading-relaxed">
+        <p class="body-text">
           מרגע שקיים סמוך ולו גם יחיד, יש בכוחו לסמוך אחרים. כך גם נעשה, וכיום יש יותר ממאתיים סמוכים. שבעים ואחד מן הסמוכים התכנסו בטבריה — מקום שהמסורת קובעת כי בו תתחדש הסנהדרין — וחידשו את הסנהדרין בכ"ח בתשרי תשס"ה (13 באוקטובר 2004).
         </p>
       </div>
 
-      <div class="bg-[#003f87] text-white rounded-lg p-8">
-        <blockquote class="text-blue-100 leading-relaxed text-base italic mb-3">
+      <div class="band-navy rounded-2xl p-8 md:p-10">
+        <blockquote class="text-white/85 leading-relaxed text-base italic mb-3">
           "הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"
         </blockquote>
-        <footer class="text-blue-300 text-sm font-medium">מתפילת שמונה עשרה</footer>
+        <footer class="text-white/60 text-sm font-medium">מתפילת שמונה עשרה</footer>
       </div>
 
     </div>
   </div>
+  <JoinCta />
 </Layout>
