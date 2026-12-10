@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinCta from '../../components/JoinCta.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, hrefL } from '../../data/site';
+
+const work = [
+  { title: 'Publishing the rulings of the court', text: 'The rulings, calls and proposals of the court, in full, with a direct link to every document and an English summary.', link: hrefL('en', 'rulings'), label: 'To the rulings' },
+  { title: 'A Torah thought every week', text: 'Every Friday, a Torah thought on the weekly parasha and the place of the Sanhedrin in it.', link: hrefL('en', 'parshiot'), label: 'To the weekly parashot' },
+  { title: 'Explaining and teaching', text: 'Articles on the Sanhedrin, the renewal of semicha and the method of the Rambam, and answers to common questions.', link: hrefL('en', 'sanhedrin'), label: 'What is the Sanhedrin' },
+  { title: 'The voice of the rabbis of Israel', text: 'The words of the great rabbis of Israel and of rabbis of our time who supported and support the renewal of the Sanhedrin.', link: hrefL('en', 'articles'), label: 'To the supporting rabbis' },
+];
+---
+
+<Layout
+  title="About the Sanhedrin LeIsrael Initiative"
+  crumb="About"
+  description="Sanhedrin LeIsrael is an outreach initiative advancing the renewal of the Sanhedrin: publishing the court's rulings, a weekly Torah thought, articles and an updates group, for one Torah and one law for all the people of Israel."
+  lang="en"
+>
+  <PageHeader
+    title="About the Initiative"
+    crumb="About"
+    eyebrow="Sanhedrin LeIsrael"
+    lead="An outreach initiative that brings the renewal of the Sanhedrin in our generation to the public. We publish the court's rulings, explain its halachic foundations, and connect those who want to take part."
+    lang="en"
+  />
+  <div class="container-page py-12 md:py-14">
+  <div class="doc">
+
+    <div class="card card-pad">
+      <h2 class="card-title">Who We Are</h2>
+      <p class="body-text mb-4">
+        "Sanhedrin LeIsrael" is an initiative founded so that every Jew can know that the Sanhedrin has been renewed, understand why it matters to him, and read for himself what the court rules.
+      </p>
+      <p class="body-text">
+        The initiative works alongside the court of the Sanhedrin that was renewed in Tiberias in 5765 (2004), and publishes its documents as they were issued by the court.
+      </p>
+      <a href={SITE.officialSite} target="_blank" rel="noopener" class="action-link mt-5">
+        The official Sanhedrin website
+        <Icon name="external" class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">What We Do</h2>
+      <ol class="list-none m-0 p-0 border-t border-line">
+        {work.map((w, i) => (
+          <li class="border-b border-line py-5 flex gap-4">
+            <span class="font-serif font-bold text-gold-ink w-5 shrink-0">{i + 1}.</span>
+            <div>
+              <h3 class="font-serif font-bold text-xl">{w.title}</h3>
+              <p class="body-text mt-1">{w.text}</p>
+              <a href={w.link} class="action-link mt-2">{w.label}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">Why It Matters to Us</h2>
+      <p class="body-text mb-4">
+        Three times a day we all pray "Restore our judges as at the first." Yet in practice, halacha in Israel is split among communities, courts and streams, and the wider public sees the disputes and drifts away.
+      </p>
+      <p class="body-text mb-4">
+        The Torah gave one answer to this: a great court of seventy-one sages, which decides by majority and issues one ruling for the whole people. We believe the way to it passes through knowledge. The more people come to know the court, read its rulings and understand its sources, the stronger it will grow.
+      </p>
+      <a href={hrefL('en', 'relevance')} class="action-link">Why now of all times</a>
+    </div>
+
+  </div>
+  </div>
+  <JoinCta lang="en" />
+</Layout>

@@ -1,24 +1,37 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpg';
-import { BASE, SITE, href, learnLinks, studyLinks, mainLinks } from '../data/site';
+import { UI, hrefL, linksFor, alternates, asset, type Lang } from '../data/site';
+
+interface Props { lang?: Lang }
+const { lang = 'he' } = Astro.props;
+const t = UI[lang];
+const { learn, study, main } = linksFor(lang);
+const home = hrefL(lang);
 
 const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
 const current = norm(Astro.url.pathname);
 const isActive = (link: string) => norm(link.split('#')[0]) === current;
-const learnActive = [...learnLinks, ...studyLinks].some((l) => isActive(l.href));
+const learnActive = [...learn, ...study].some((l) => isActive(l.href));
 const groups = [
-  { title: 'יסודות', links: learnLinks },
-  { title: 'עיון ודבר תורה', links: studyLinks },
+  { title: t.groupLearn, links: learn },
+  { title: t.groupStudy, links: study },
 ];
-const contact = href('contact');
+const contact = hrefL(lang, 'contact');
+
+// The language button leads to this same page in the other language (or to its home page)
+const other: Lang = lang === 'en' ? 'he' : 'en';
+const alt = alternates(Astro.url.pathname);
+const switchHref = alt ? alt[other] : hrefL(other);
 ---
 
-<header id="site-header" lang="he" dir="rtl" class="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-line">
-  <div class="h-1 bg-gradient-to-l from-navy via-navy-mid to-gold"></div>
-  <nav class="container-wide flex items-center justify-between gap-4 h-16" aria-label="ניווט ראשי">
-    <a href={BASE} class="shrink-0 flex items-center" aria-label={`${SITE.name} – לעמוד הראשי`}>
-      <Image src={logo} alt={SITE.name} height={40} densities={[1, 2]} format="webp" loading="eager" class="h-9 md:h-10 w-auto" />
+<header id="site-header" lang={lang} dir={lang === 'en' ? 'ltr' : 'rtl'} class="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-line">
+  <div class:list={['h-1 from-navy via-navy-mid to-gold', lang === 'en' ? 'bg-gradient-to-r' : 'bg-gradient-to-l']}></div>
+  <nav class="container-wide flex items-center justify-between gap-4 h-16" aria-label={t.mainNav}>
+    <a href={home} class="shrink-0 flex items-center" aria-label={`${t.name} – ${t.toHome}`}>
+      {lang === 'en'
+        ? <img src={asset('images/logo-en.svg')} alt={t.name} width="218" height="40" loading="eager" class="h-9 md:h-10 w-auto" />
+        : <Image src={logo} alt={t.name} height={40} densities={[1, 2]} format="webp" loading="eager" class="h-9 md:h-10 w-auto" />}
     </a>
 
     <!-- Desktop -->
@@ -30,12 +43,12 @@ const contact = href('contact');
           aria-expanded="false"
           aria-controls="learn-menu"
         >
-          על הסנהדרין
+          {t.aboutSanhedrin}
           <svg class="w-3.5 h-3.5 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
         </button>
-        <div id="learn-menu" class="dropdown hidden absolute right-0 top-full mt-2 w-[36rem] card p-4 grid grid-cols-[1.25fr_1fr] gap-4">
+        <div id="learn-menu" class="dropdown hidden absolute start-0 top-full mt-2 w-[36rem] card p-4 grid grid-cols-[1.25fr_1fr] gap-4">
           {groups.map((g, gi) => (
-            <div class:list={[gi > 0 && 'border-r border-line pr-4']}>
+            <div class:list={[gi > 0 && 'border-s border-line ps-4']}>
               <p class="text-xs font-semibold text-gold-ink px-3 mb-1.5">{g.title}</p>
               {g.links.map((l) => (
                 <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined} class:list={['block rounded-lg px-3 py-2 hover:bg-parchment transition-colors', isActive(l.href) && 'bg-navy-soft']}>
@@ -47,32 +60,36 @@ const contact = href('contact');
           ))}
         </div>
       </li>
-      {mainLinks.map((l) => (
+      {main.map((l) => (
         <li><a href={l.href} class:list={['nav-link', isActive(l.href) && 'is-active']} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
       ))}
-      <li class="mr-2"><a href={contact} class="btn btn-primary btn-sm !px-4 !py-2">הצטרפו אלינו</a></li>
+      <li><a href={switchHref} class="lang-link" lang={other} hreflang={other} title={t.switchTitle}>{t.switchLabel}</a></li>
+      <li class="ms-1"><a href={contact} class="btn btn-primary btn-sm !px-4 !py-2">{t.join}</a></li>
     </ul>
 
-    <!-- Mobile toggle -->
-    <button
-      id="menu-toggle"
-      type="button"
-      class="lg:hidden inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-navy font-medium text-sm"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg class="w-5 h-5 icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
-      <svg class="w-5 h-5 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="M6 15l6-6 6 6" /></svg>
-      תפריט
-    </button>
+    <!-- Mobile: language button and menu toggle -->
+    <div class="lg:hidden flex items-center gap-2">
+      <a href={switchHref} class="lang-link" lang={other} hreflang={other} title={t.switchTitle}>{t.switchLabel}</a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-navy font-medium text-sm"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-5 h-5 icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="w-5 h-5 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="M6 15l6-6 6 6" /></svg>
+        {t.menu}
+      </button>
+    </div>
   </nav>
 
   <!-- Mobile panel -->
   <div id="mobile-menu" class="lg:hidden hidden border-t border-line bg-white max-h-[calc(100vh-4.25rem)] overflow-y-auto">
     <div class="container-wide py-4 space-y-5">
       <ul class="grid gap-1 list-none m-0 p-0">
-        <li><a href={BASE} class:list={['m-link', isActive(BASE) && 'is-active']}>ראשי</a></li>
-        {mainLinks.map((l) => (
+        <li><a href={home} class:list={['m-link', isActive(home) && 'is-active']}>{t.home}</a></li>
+        {main.map((l) => (
           <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
         ))}
       </ul>
@@ -86,7 +103,7 @@ const contact = href('contact');
           </ul>
         </div>
       ))}
-      <a href={contact} class="btn btn-primary w-full">הצטרפו אלינו / צור קשר</a>
+      <a href={contact} class="btn btn-primary w-full">{t.joinContact}</a>
     </div>
   </div>
 </header>
@@ -104,6 +121,17 @@ const contact = href('contact');
   .nav-link:hover { color: var(--color-navy); background: var(--color-parchment); }
   .nav-link.is-active { color: var(--color-navy); font-weight: 700; box-shadow: inset 0 -2px 0 var(--color-gold); border-radius: 0.5rem 0.5rem 0 0; }
   [aria-expanded='true'] > .chevron { transform: rotate(180deg); }
+  .lang-link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-navy-mid);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold-light);
+    text-underline-offset: 4px;
+    white-space: nowrap;
+  }
+  .lang-link:hover { color: var(--color-navy); text-decoration-color: currentColor; }
   .m-link {
     display: block;
     padding: 0.7rem 0.75rem;

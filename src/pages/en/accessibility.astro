@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../data/site';
+
+const updated = '11 December 2026 (1 Tevet 5787)';
+---
+
+<Layout
+  title="Accessibility Statement"
+  crumb="Accessibility statement"
+  description="The accessibility statement of the Sanhedrin LeIsrael website: the accessibility adjustments made on the site, known limitations, and how to contact us about accessibility."
+  lang="en"
+>
+  <PageHeader
+    title="Accessibility Statement"
+    lead="We want every person to be able to read and use this site, including people with disabilities. Here we set out what we have done, what is still missing, and how to reach us."
+    lang="en"
+  />
+  <div class="container-page py-12 md:py-14">
+  <div class="doc">
+
+    <div class="card card-pad">
+      <h2 class="card-title">Level of Accessibility</h2>
+      <p class="body-text">
+        The site was built in line with the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the Israeli Standard IS 5568, and the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013.
+      </p>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">Adjustments Made on the Site</h2>
+      <ul class="body-text list-disc ps-5 space-y-2 marker:text-gold">
+        <li>Full keyboard navigation, with a clear mark on the element in focus, and a "Skip to content" link at the top of every page.</li>
+        <li>A hierarchical heading structure and landmark elements (header, navigation, main content, footer) for screen readers.</li>
+        <li>Color contrast of at least 4.5:1 for regular text.</li>
+        <li>Alternative text for meaningful images; decorative images are hidden from screen readers.</li>
+        <li>Form fields have labels, and error messages are announced to screen readers.</li>
+        <li>The site adapts to phones and computers, and allows text to be enlarged up to 200% without loss of content.</li>
+        <li>Animations are turned off for visitors whose device is set to prefer reduced motion.</li>
+        <li>The language of every page is declared, and the text direction suits Hebrew and English.</li>
+      </ul>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">Known Limitations</h2>
+      <p class="body-text mb-3">
+        Some of the court's documents are published as scanned PDF files, in Hebrew, which are not fully accessible to screen readers. Every ruling on the site comes with a summary in plain text, in Hebrew and in English, and we are working to make the documents themselves accessible.
+      </p>
+      <p class="body-text">
+        Videos and content embedded from outside sites (such as YouTube) are subject to the accessibility of those sites.
+      </p>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">Contacting Us About Accessibility</h2>
+      <p class="body-text mb-4">
+        Have you come across an accessibility problem, or do you need a document in an accessible format? We will be glad to hear from you and fix it. Please include the address of the page and a description of the problem.
+      </p>
+      <ul class="body-text space-y-1.5">
+        <li>E-mail: <a href={`mailto:${SITE.email}`} class="text-navy-mid underline underline-offset-2">{SITE.email}</a></li>
+        <li>Phone: <a href={`tel:${SITE.phoneIntl}`} class="text-navy-mid underline underline-offset-2">{SITE.phone} (from abroad: 972-54-398-7273)</a></li>
+      </ul>
+      <p class="text-muted text-sm mt-5">This statement was last updated on {updated}.</p>
+    </div>
+
+  </div>
+  </div>
+</Layout>

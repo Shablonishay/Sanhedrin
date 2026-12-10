@@ -1,0 +1,196 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, SITE_EN, SITE_URL } from '../../data/site';
+
+const ways = [
+  { title: 'Sharing online', text: 'Sharing the articles, rulings and Torah thoughts in groups and on social networks.' },
+  { title: 'Connecting communities and rabbis', text: 'Introducing the initiative to community rabbis, batei midrash and organizations.' },
+  { title: 'Study days and conferences', text: 'Taking part in, organizing or hosting a class, a study day or a conference.' },
+  { title: 'The supporters list', text: 'Registering as a supporter; Torah scholars and ordained rabbis can join the work.' },
+];
+
+const subjects = ['Sharing online', 'Connecting communities and rabbis', 'Taking part in conferences', 'Joining the supporters list', 'Donation', 'Question', 'Other'];
+
+const schema = {
+  '@type': 'ContactPage',
+  name: 'Contact Sanhedrin LeIsrael',
+  url: `${SITE_URL}en/contact/`,
+  inLanguage: 'en',
+  about: { '@id': `${SITE_URL}#organization` },
+};
+---
+
+<Layout
+  title="Contact and Join"
+  crumb="Contact"
+  description="Contact Sanhedrin LeIsrael by phone, WhatsApp or e-mail, join the updates group, and find ways to help and to donate toward the renewal of the Sanhedrin."
+  schema={schema}
+  lang="en"
+>
+  <PageHeader
+    title="Contact and Join"
+    crumb="Contact"
+    eyebrow="We would be glad to hear from you"
+    lead="Moved by the importance of the cause and want to help? Have a question? Write to us, call, or join the updates group. We answer in Hebrew and in English."
+    lang="en"
+  />
+
+  <div class="container-wide py-12 md:py-14 grid gap-8 lg:grid-cols-[1fr_1.1fr] items-start">
+    <!-- Direct channels -->
+    <div class="space-y-6">
+      <a href={SITE.whatsappGroup} target="_blank" rel="noopener"
+         class="card-link flex items-center gap-4 rounded-2xl p-6 bg-[#1f8f4e] text-white shadow-sm">
+        <Icon name="whatsapp" class="w-11 h-11 shrink-0" />
+        <span class="flex-1">
+          <span class="block font-bold text-lg text-balance">Join the updates group</span>
+          <span class="block text-white/85 text-sm mt-0.5">A Torah thought every Friday, new rulings and articles (in Hebrew)</span>
+        </span>
+        <Icon name="arrow" class="w-5 h-5 shrink-0 -scale-x-100" />
+      </a>
+
+      <div class="card p-6">
+        <h2 class="card-title !text-xl">Direct contact</h2>
+        <ul class="grid sm:grid-cols-2 gap-3 list-none m-0 p-0">
+          <li><a href={`tel:${SITE.phoneIntl}`} class="contact-tile"><Icon name="phone" class="w-5 h-5 text-gold" /><span><span class="block text-xs text-muted">Phone</span><span class="font-semibold">{SITE.phone}</span><span class="block text-xs text-muted">From abroad: 972-54-398-7273</span></span></a></li>
+          <li><a href={SITE.whatsappEn} target="_blank" rel="noopener" class="contact-tile"><Icon name="whatsapp" class="w-5 h-5 text-gold" /><span><span class="block text-xs text-muted">WhatsApp</span><span class="font-semibold">Direct message</span></span></a></li>
+          <li class="sm:col-span-2"><a href={`mailto:${SITE.email}`} class="contact-tile"><Icon name="mail" class="w-5 h-5 text-gold" /><span><span class="block text-xs text-muted">E-mail</span><span class="font-semibold">{SITE.email}</span></span></a></li>
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <a href={SITE.facebook} target="_blank" rel="noopener" class="btn btn-sm btn-outline"><Icon name="facebook" class="w-4 h-4" />Facebook</a>
+          <a href={SITE.youtube} target="_blank" rel="noopener" class="btn btn-sm btn-outline"><Icon name="youtube" class="w-4 h-4" />YouTube</a>
+          <a href={SITE.messenger} target="_blank" rel="noopener" class="btn btn-sm btn-outline"><Icon name="messenger" class="w-4 h-4" />Messenger</a>
+          <button id="share-site" type="button" class="btn btn-sm btn-outline"><Icon name="share" class="w-4 h-4" /><span>Share the site</span></button>
+        </div>
+      </div>
+
+      <div id="support" class="card p-6 scroll-mt-24">
+        <h2 class="card-title !text-xl">How you can help</h2>
+        <ul class="grid sm:grid-cols-2 gap-4 list-none m-0 p-0">
+          {ways.map((w) => (
+            <li>
+              <p class="font-semibold text-navy">{w.title}</p>
+              <p class="text-muted text-sm leading-relaxed mt-0.5">{w.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="callout mt-6">
+          <p class="font-semibold text-navy">Donating to the initiative</p>
+          <p class="text-sm mt-1 leading-relaxed">
+            In Israel you can donate with Bit to <span class="font-semibold">{SITE.phone}</span>, noting "for the Sanhedrin's work." Ma'aser (tithe) money may be given. From abroad, please contact us and we will arrange it.
+          </p>
+          <a href={SITE.bit} target="_blank" rel="noopener" class="btn btn-gold btn-sm mt-3"><Icon name="heart" class="w-4 h-4" />Donate with Bit</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message form: composes a WhatsApp or e-mail message (the site has no server) -->
+    <div class="card card-pad lg:sticky lg:top-24">
+      <h2 class="card-title">Send a message</h2>
+      <p class="text-muted text-sm -mt-2 mb-6">Fill in the form, choose how to send it, and the message opens ready in WhatsApp or in your e-mail program.</p>
+      <form id="contact-form" class="space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="name" class="field-label">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required class="field" />
+          </div>
+          <div>
+            <label for="phone" class="field-label">Phone <span class="text-muted font-normal">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" class="field" />
+          </div>
+        </div>
+        <div>
+          <label for="subject" class="field-label">Subject</label>
+          <select id="subject" name="subject" class="field bg-white">
+            {subjects.map((s) => <option>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="message" class="field-label">Message</label>
+          <textarea id="message" name="message" rows="6" required class="field resize-y" placeholder="Write your message here"></textarea>
+        </div>
+        <p id="form-error" class="hidden text-sm text-red-700" role="alert">Please fill in your name and a message.</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="submit" data-via="whatsapp" class="btn btn-primary"><Icon name="whatsapp" class="w-5 h-5" />Send by WhatsApp</button>
+          <button type="submit" data-via="email" class="btn btn-outline"><Icon name="mail" class="w-5 h-5" />Send by e-mail</button>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">
+          The message is sent directly from your own device, by WhatsApp or e-mail. The site does not store the details you fill in.
+        </p>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .contact-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--color-parchment);
+    border: 1px solid var(--color-line);
+    color: var(--color-navy);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .contact-tile:hover { border-color: var(--color-gold-light); background: var(--color-gold-soft); }
+  .field-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.35rem; }
+  .field {
+    width: 100%;
+    border: 1px solid #a39b89;
+    border-radius: 0.625rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus { outline: 2px solid var(--color-navy-mid); outline-offset: 1px; border-color: var(--color-navy-mid); box-shadow: 0 0 0 4px rgb(31 58 134 / 0.12); }
+</style>
+
+<script>
+  import { SITE, SITE_EN, SITE_URL } from '../../data/site';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const error = document.getElementById('form-error')!;
+  let via = 'whatsapp';
+  form.querySelectorAll<HTMLButtonElement>('button[data-via]').forEach((b) =>
+    b.addEventListener('click', () => { via = b.dataset.via!; }),
+  );
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const subject = String(data.get('subject') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    if (!name || !message) {
+      error.classList.remove('hidden');
+      return;
+    }
+    error.classList.add('hidden');
+    const body = `Hello, my name is ${name}.${phone ? `\nPhone: ${phone}` : ''}\nSubject: ${subject}\n\n${message}`;
+    if (via === 'email') {
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Message from the website: ' + subject)}&body=${encodeURIComponent(body)}`;
+    } else {
+      window.open(`https://wa.me/${SITE.phoneIntl.replace('+', '')}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    }
+  });
+
+  document.getElementById('share-site')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const label = btn.querySelector('span')!;
+    const url = SITE_URL + 'en/';
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: SITE_EN.name, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Link copied';
+        setTimeout(() => (label.textContent = 'Share the site'), 2000);
+      }
+    } catch (_) {}
+  });
+</script>

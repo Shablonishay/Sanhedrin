@@ -1,51 +1,56 @@
 ---
-import { BASE, SITE, href, learnLinks, studyLinks, mainLinks } from '../data/site';
+import { SITE, UI, hrefL, href, linksFor, type Lang } from '../data/site';
+
+interface Props { lang?: Lang }
+const { lang = 'he' } = Astro.props;
+const t = UI[lang];
+const { learn, study, main } = linksFor(lang);
 
 const year = new Date().getFullYear();
 const siteLinks = [
-  { href: BASE, label: 'ראשי' },
-  ...mainLinks,
-  { href: href('contact'), label: 'צור קשר' },
+  { href: hrefL(lang), label: t.home },
+  ...main,
+  { href: hrefL(lang, 'contact'), label: t.contact },
 ];
 const contact = [
   { href: `mailto:${SITE.email}`, label: SITE.email, ltr: true },
   { href: `tel:${SITE.phoneIntl}`, label: SITE.phone, ltr: true },
-  { href: SITE.whatsapp, label: 'הודעה בווטסאפ', external: true },
-  { href: SITE.whatsappGroup, label: 'קבוצת העדכונים', external: true },
-  { href: SITE.facebook, label: 'פייסבוק', external: true },
-  { href: SITE.youtube, label: 'יוטיוב', external: true },
+  { href: lang === 'en' ? SITE.whatsappEn : SITE.whatsapp, label: t.whatsappMsg, external: true },
+  { href: SITE.whatsappGroup, label: t.updatesGroup, external: true },
+  { href: SITE.facebook, label: t.facebook, external: true },
+  { href: SITE.youtube, label: t.youtube, external: true },
 ];
 ---
 
 <!-- Set like a book's colophon: centered and quiet, links in lines separated by a dot -->
-<footer class="band-navy mt-16" lang="he" dir="rtl">
+<footer class="band-navy mt-16" lang={lang} dir={lang === 'en' ? 'ltr' : 'rtl'}>
   <div class="container-wide pt-16 pb-8 text-center">
-    <p class="font-serif font-bold text-3xl text-white">{SITE.name}</p>
-    <p class="font-serif text-gold-light mt-1">{SITE.tagline}</p>
+    <p class="font-serif font-bold text-3xl text-white">{t.name}</p>
+    <p class="font-serif text-gold-light mt-1">{t.tagline}</p>
     <p class="text-white/70 text-sm leading-relaxed mt-4 max-w-md mx-auto text-balance">
-      מיזם הסברה לקידום חידוש הסנהדרין בדורנו, בית הדין הגדול של שבעים ואחד חכמים, לאיחוד פסיקת ההלכה בעם ישראל.
+      {t.footerAbout}
     </p>
 
     <p class="text-gold-light text-xs tracking-[0.6em] my-10" aria-hidden="true">◆ ◆ ◆</p>
 
-    <nav aria-label="על הסנהדרין" class="footer-line">
-      {[...learnLinks, ...studyLinks].map((l) => <a href={l.href}>{l.label}</a>)}
+    <nav aria-label={t.footerNavLearn} class="footer-line">
+      {[...learn, ...study].map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
-    <nav aria-label="באתר" class="footer-line mt-3">
+    <nav aria-label={t.footerNavSite} class="footer-line mt-3">
       {siteLinks.map((l) => <a href={l.href}>{l.label}</a>)}
       <a href={href('letter')} lang="en">Letter to the British People</a>
-      <a href={SITE.officialSite} target="_blank" rel="noopener">האתר הרשמי של הסנהדרין</a>
+      <a href={SITE.officialSite} target="_blank" rel="noopener">{t.officialSite}</a>
     </nav>
     <div class="footer-line mt-3">
       {contact.map((c) => (
         <a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>{c.ltr ? <bdi dir="ltr">{c.label}</bdi> : c.label}</a>
       ))}
-      <a href={href('contact#support')} class="footer-support">תמיכה במיזם</a>
+      <a href={hrefL(lang, 'contact#support')} class="footer-support">{t.support}</a>
     </div>
 
     <div class="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row gap-2 justify-between text-white/55 text-xs">
-      <p>© {year} {SITE.name}. כל הזכויות שמורות. <span aria-hidden="true">·</span> <a href={href('accessibility')} class="underline underline-offset-2 hover:text-white">הצהרת נגישות</a></p>
-      <p class="font-serif">"וְאָשִׁיבָה שֹׁפְטַיִךְ כְּבָרִאשֹׁנָה" (ישעיהו א, כו)</p>
+      <p>© {year} {t.name}. {t.rights} <span aria-hidden="true">·</span> <a href={hrefL(lang, 'accessibility')} class="underline underline-offset-2 hover:text-white">{t.accessibility}</a></p>
+      <p class="font-serif">{t.verse} {t.verseRef}</p>
     </div>
   </div>
 </footer>

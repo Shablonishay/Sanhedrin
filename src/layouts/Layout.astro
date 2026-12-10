@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, SITE_URL, ORIGIN, BASE, absolute } from '../data/site';
+import { SITE, SITE_EN, UI, SITE_URL, ORIGIN, BASE, absolute, alternates, hrefL } from '../data/site';
 
 interface Props {
-  /** Short page name; becomes "<title> | סנהדרין לישראל" */
+  /** Short page name; becomes "<title> | סנהדרין לישראל" (or "| Sanhedrin LeIsrael" in English) */
   title: string;
   /** Full <title> override (the home page uses it) */
   fullTitle?: string;
@@ -27,7 +27,7 @@ const {
   fullTitle,
   description,
   image = SITE.ogImage,
-  imageAlt = 'ישיבת בית הדין של הסנהדרין',
+  imageAlt,
   type = 'website',
   crumb,
   schema,
@@ -37,8 +37,13 @@ const {
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const canonicalURL = new URL(path, ORIGIN).href;
-const isHome = path === BASE;
-const pageTitle = fullTitle ?? `${title} | ${SITE.name}`;
+const t = UI[lang];
+const siteName = lang === 'en' ? SITE_EN.name : SITE.name;
+const homeURL = new URL(hrefL(lang), ORIGIN).href;
+const isHome = path === hrefL(lang);
+const pageTitle = fullTitle ?? `${title} | ${siteName}`;
+const alt = alternates(path);
+const altURL = (p: string) => new URL(p, ORIGIN).href;
 const ogImageURL = absolute(image);
 const isDefaultImage = image === SITE.ogImage;
 
@@ -73,7 +78,7 @@ const graph: Record<string, unknown>[] = [
     name: SITE.name,
     alternateName: SITE.alternateName,
     url: SITE_URL,
-    inLanguage: 'he',
+    inLanguage: ['he', 'en'],
     publisher: { '@id': orgId },
   },
   {
@@ -92,7 +97,7 @@ if (!isHome) {
   graph.push({
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'ראשי', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: t.home, item: homeURL },
       { '@type': 'ListItem', position: 2, name: crumb ?? title, item: canonicalURL },
     ],
   });
@@ -109,9 +114,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {!noindex && alt && <link rel="alternate" hreflang="he" href={altURL(alt.he)} />}
+    {!noindex && alt && <link rel="alternate" hreflang="en" href={altURL(alt.en)} />}
+    {!noindex && alt && <link rel="alternate" hreflang="x-default" href={altURL(alt.he)} />}
     {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
-    <meta name="author" content={SITE.name} />
+    <meta name="author" content={siteName} />
     <meta name="theme-color" content="#13265f" />
     <meta name="generator" content={Astro.generator} />
 
@@ -122,7 +130,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <link rel="sitemap" type="application/xml" href={`${SITE_URL}sitemap.xml`} />
 
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'he_IL'} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
@@ -130,12 +138,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:image" content={ogImageURL} />
     {isDefaultImage && <meta property="og:image:width" content="1200" />}
     {isDefaultImage && <meta property="og:image:height" content="630" />}
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:alt" content={imageAlt ?? t.imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={imageAlt ?? t.imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -147,12 +155,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] btn btn-primary">דילוג לתוכן</a>
-    <Navbar />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] btn btn-primary">{t.skip}</a>
+    <Navbar lang={lang} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <script is:inline>
       // Typography: a sentence's first word never hangs alone at the end of a
       // line (glued to the next word), and a block never ends with a lone word.
@@ -175,6 +183,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
             if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
             var s = tn.data;
             if (!/["'—]/.test(s)) continue;
+            var host = tn.parentElement && tn.parentElement.closest('[lang]');
+            if (host && host.getAttribute('lang') === 'en') {
+              // English: curly apostrophes and quotation marks
+              s = s.replace(/(\w)'(?=\w)/g, '$1\u2019').replace(/(^|[\s(\[\u2014\u2013-])"/g, '$1\u201C').replace(/"/g, '\u201D')
+                   .replace(/(^|[\s(\[])'/g, '$1\u2018').replace(/'/g, '\u2019');
+              if (s !== tn.data) tn.data = s;
+              continue;
+            }
             s = s.replace(gersh, '$1״').replace(geresh1, '$1$2׳').replace(geresh2, '$1$2׳').replace(/ — /g, ' – ');
             if (s !== tn.data) tn.data = s;
           }

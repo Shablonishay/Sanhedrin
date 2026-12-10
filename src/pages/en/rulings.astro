@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RulingsView from '../../components/RulingsView.astro';
+import { rulingsSchema } from '../../data/schema';
+---
+
+<Layout
+  title="Rulings and Documents of the Sanhedrin Court"
+  crumb="Rulings & Documents"
+  description="The rulings, calls and proposals of the renewed Sanhedrin court, with English summaries, and official letters to the Jewish people, Israel's leaders and the nations. View, download and share."
+  schema={rulingsSchema('en')}
+  lang="en"
+>
+  <RulingsView lang="en" />
+</Layout>

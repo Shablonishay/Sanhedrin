@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinCta from '../../components/JoinCta.astro';
+import { hrefL } from '../../data/site';
+
+const members = [
+  { name: 'Rabbi Gilad Chala', role: 'Elected head: rosh yeshiva of the Orot Moshe hesder yeshiva' },
+  { name: 'Rabbi Amram Atari', role: 'Head of the Nachalat Yeshurun kollel' },
+  { name: 'Rabbi Tomer Chala', role: 'Teacher at a hesder yeshiva' },
+  { name: 'Rabbi Shlomo Tam', role: 'Torah scholar' },
+  { name: 'Rabbi Shaul Asri', role: 'Synagogue rabbi' },
+  { name: 'Rabbi Yair Bushari', role: 'Head of the Or Zarua institutions' },
+  { name: 'Rabbi Levi Tzubara', role: 'Rabbi of the Nachalat Amram synagogue and a member of the Nachalat Yeshurun kollel' },
+  { name: 'Rabbi David Uzani', role: 'Rabbi of the Yeriot Shlomo synagogue and head of the Chesed Avraham kollel' },
+];
+---
+
+<Layout
+  title="Sanhedrei Ketana: a Court of 23 in Every City"
+  crumb="A Court of 23 in Every City"
+  description="The Sanhedrei Ketana, a court of twenty-three judges in every city: the three kinds of rabbinic court, their roles, and how a local court is set up in every community."
+  lang="en"
+>
+  <PageHeader
+    title="A Court of 23 in Every City"
+    eyebrow="The Sanhedrin"
+    lead="Besides the Great Court, the Torah commanded that every city establish a Sanhedrei Ketana, a court of twenty-three judges. This is how a Torah legal system will be built for the whole people."
+    lang="en"
+  />
+  <div class="container-page py-12 md:py-14">
+
+    <div class="doc space-y-6">
+
+      <div class="card card-pad">
+        <h2 class="card-title">What Is a Sanhedrei Ketana?</h2>
+        <p class="body-text mb-4">
+          Besides the Great Sanhedrin (a court of 71 judges), the Torah commanded that every city establish a "Sanhedrei Ketana," a lesser Sanhedrin: a court of twenty-three judges. Such a court may judge even capital cases.
+        </p>
+        <p class="body-text mb-4">
+          By halacha, such a court is set up in every Jewish community in the Land of Israel with more than 120 men, and one more for each tribe.
+        </p>
+        <p class="body-text">
+          The Sanhedrin established today is also working to set up a nationwide legal system in which, by its very nature, there will be none of the delay of justice common today. The judges will number many thousands, and a matter too hard for a court of twenty-three will be referred to the Great Sanhedrin for a decision.
+        </p>
+      </div>
+
+      <div class="card card-pad">
+        <h2 class="card-title">The Three Kinds of Court</h2>
+        <div class="space-y-4">
+          <div class="flex gap-4 items-start">
+            <span class="shrink-0 w-7 font-serif font-bold text-2xl leading-none text-gold-ink pt-0.5">1</span>
+            <div>
+              <p class="font-semibold text-navy mb-1">A court of three judges</p>
+              <p class="body-text !text-base">May judge monetary cases (loans, theft, injuries and the like). This kind of court functions outside the Land of Israel as well.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <span class="shrink-0 w-7 font-serif font-bold text-2xl leading-none text-gold-ink pt-0.5">2</span>
+            <div>
+              <p class="font-semibold text-navy mb-1">The Sanhedrei Ketana: a court of twenty-three judges</p>
+              <p class="body-text !text-base">May judge even capital cases. It is set up in every Jewish community in the Land of Israel with more than 120 men.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <span class="shrink-0 w-7 font-serif font-bold text-2xl leading-none text-gold-ink pt-0.5">3</span>
+            <div>
+              <p class="font-semibold text-navy mb-1">The Great Sanhedrin: a court of seventy-one judges</p>
+              <p class="body-text !text-base">Authorized to judge especially grave capital cases, and rules on halacha for all of Israel. This is the "Sanhedrei Gedolah."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h2 class="card-title">Roshei Yeshiva Joining the Initiative</h2>
+        <p class="body-text mb-4">
+          Among the rabbis who have joined the initiative of semicha and of establishing local courts:
+        </p>
+        <div class="grid md:grid-cols-2 gap-x-8">
+          {members.map((m) => (
+            <div class="border-t border-line py-3">
+              <p class="font-semibold text-navy">{m.name}</p>
+              <p class="text-muted text-sm mt-1">{m.role}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm mt-4 border-t border-line pt-4">
+          The goal: to complete twenty-three ordained rabbis, the number of a Sanhedrei Ketana. May God continue to add to them.
+        </p>
+      </div>
+
+      <div class="border-t-2 border-navy pt-6">
+        <p class="text-navy font-semibold mb-2">Would you like to join?</p>
+        <p class="text-sm mb-4 leading-relaxed">If you are a Torah scholar or hold rabbinic ordination, you are invited to be part of the initiative and to help set up a court in your city.</p>
+        <a href={hrefL('en', 'contact')} class="btn btn-primary btn-sm mt-1">Contact us</a>
+      </div>
+
+    </div>
+  </div>
+  <JoinCta lang="en" />
+</Layout>

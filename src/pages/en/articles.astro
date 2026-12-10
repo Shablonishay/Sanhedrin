@@ -1,0 +1,241 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinCta from '../../components/JoinCta.astro';
+import { asset, sentences } from '../../data/site';
+
+const NB = '\u00A0';
+const rabbis = [
+  {
+    id: 'stavsky',
+    name: `Rabbi Daniel HaKohen Stavsky${NB}shlit"a`,
+    role: 'Rabbi and halachic decisor of a Biala Chassidic community in Beit Shemesh, a kabbalist and head of Beit HaBaal Shem Tov.',
+    stance: 'Supports and is active in the renewal of the Sanhedrin.',
+    photo: asset('images/rabbis/rabbi-stavsky.jpg'),
+  },
+  {
+    id: 'sabato',
+    name: `Rabbi Shabtai HaKohen Sabato${NB}shlit"a`,
+    role: 'Head of the Netivot Yosef yeshiva high school, president of the Meor Tuvia yeshiva in Mitzpe Yericho, president of the Mitzpe Rechovot yeshiva high school in Rechovot, and rabbi of the Heichal Gavriel synagogue in Beit El. Founder of the "Recorded Talmud" project.',
+    stance: 'Encourages and calls for the renewal of the Sanhedrin in our generation.',
+    photo: asset('images/rabbis/rabbi-sabato.jpg'),
+  },
+  {
+    id: 'eliyahu',
+    name: `Rabbi Shmuel Eliyahu${NB}shlit"a`,
+    role: 'Chief Rabbi of Safed and son of the former Sephardi Chief Rabbi of Israel, Rabbi Mordechai Eliyahu. Ordained by the court of the Sanhedrin.',
+    stance: 'Supports advancing and strengthening the institution of the Sanhedrin.',
+    photo: asset('images/rabbis/rabbi-eliyahu.jpg'),
+  },
+  {
+    id: 'kook',
+    name: `Rav Avraham Yitzchak HaKohen Kook${NB}zt"l`,
+    role: 'The first Chief Rabbi of the Land of Israel.',
+    stance: 'In 5658 (1898) he wrote the essay "On Zionism," in which he enthusiastically supported the idea of renewing the Sanhedrin. Later he tried to establish a Sanhedrin, and even composed the Council of the Chief Rabbinate of 23 sages, corresponding to a Sanhedrei Ketana.',
+    photo: asset('images/rabbis/rabbi-kook.jpg'),
+    expandLabel: 'Read the full quotation from Rav Kook',
+    expandContent: [
+      `<span class="text-xs text-muted block mb-2">From the essay "On Zionism," 5658 (Otzarot HaRe'iyah, p. 928 ff.):</span>`,
+      `"For the main complaint of the reformers was always that they thought the enactments and laws spoken hundreds and thousands of years ago ought to change with the spirit of the times. But when God returns our captivity, the Sanhedrin will sit in the Chamber of Hewn Stone. They will examine every matter, every enactment and every custom, and act according to the Torah... We must believe that without doubt those who sit in the Great Court will be very great in Torah and truly righteous, and also wise of heart, lacking nothing in knowledge of the world, so that they will know the time for every matter..."`,
+      `"We must know that when God returns us to our land, as free people standing on their own, our first duty will be to establish the center of religion. By Torah law we will be obligated in the greatest of mitzvot, the appointment of judges, and at the head of them all a Great Sanhedrin, from which Torah and instruction will go forth to all of Israel."`,
+      `"We are confident that no harm, God forbid, will come to Israel from any of the commandments of God, and all the more so from the greatest of the commandments, which is the restoration of the Great Court to the place that God will choose."`,
+      `When he came to the Land, the Rav tried to advance the renewal of the Sanhedrin, but because of the mood of the British Mandate authorities, who feared a body that would challenge their authority, he proposed a temporary interim initiative. Rav Kook composed the Council of the Chief Rabbinate of 23 sages, corresponding to a Sanhedrei Ketana.`,
+      `<span class="text-xs text-muted block mt-2">From his letters (Igrot HaRe'iyah, letter 20):</span>`,
+      `"And the lack of ability is for us a testimony to the will of God... When there are such obstacles, we are content with it, because we recognize that this is the will of Divine Providence in such times." Even when he met delays, the Rav knew that the time would come for the renewal of the Sanhedrin.`,
+      `Rabbi Y. L. Maimon testified, from his personal conversations with Rav Kook, that even after the Chief Rabbinate of Israel was founded, Rav Kook still hoped that in time this institution would develop into a Sanhedrin. In the book "Chiddush HaSanhedrin" (p. 57) he declared: "I call heaven and earth to witness that this is why Rav Kook composed the Council of the Chief Rabbinate of twenty-three rabbis, so that it would be a basis for a Sanhedrei Ketana."`,
+    ],
+  },
+  {
+    id: 'sharki',
+    name: `Rabbi Uri Sherki${NB}shlit"a`,
+    role: 'A well-known rabbi and lecturer.',
+    stance: 'Supports the initiative to renew the Sanhedrin.',
+    photo: asset('images/rabbis/rabbi-sharki.jpg'),
+    expandLabel: "Read Rabbi Sherki's words on the renewal of the Sanhedrin",
+    expandContent: [
+      `<strong class="text-navy">The renewal of the Sanhedrin in our day</strong>`,
+      `The attempt to renew the Sanhedrin returned with the rise of Zionism. Rav Kook wanted to establish the Sanhedrin, but as a first stage he founded the Chief Rabbinate. When the Chief Rabbinate was founded, Rav Kook proposed that it have seventy members, but for budgetary reasons this was put off, and they settled for twenty-three members. Rav Kook said that perhaps the time had not yet come. For to renew the Sanhedrin we need great Torah scholars, and of course all the sages of Israel must agree to appoint one rabbi over them.`,
+      `Rabbi Yehuda Leib HaKohen Fishman (known as Maimon) also wanted to establish the Sanhedrin, and even wrote a book on the subject called "Chiddush HaSanhedrin." After a wide discussion in the Chief Rabbinate, it was decided that the matter would come up again after a worldwide rabbinate was established. As long as there is no single spiritual authority representing the whole nation, there is a desecration of God's name in the world. There is no single voice; each says something different.`,
+      `Instead of establishing the Sanhedrin, Rabbi Maimon built two synagogues in Jerusalem. One is the Yeshurun synagogue, built in the shape of a semicircular threshing floor, as the Sanhedrin used to sit. The other is the "Beit Yehuda" synagogue in Mossad HaRav Kook, also built in the shape of a semicircle. Rabbi Goren, too, built a semicircular room in the Idra kollel in the Old City, in preparation for the seat of the Sanhedrin.`,
+      `We can see that the idea of renewing the Sanhedrin is still alive among the people of Israel, and with God's help we will merit to see the fulfillment of the verse (Isaiah 1:26): "I will restore your judges as at the first, and your counselors as at the beginning; afterward you shall be called the city of righteousness, the faithful city."`,
+    ],
+  },
+  {
+    id: 'idan',
+    name: `Rabbi Zvi Idan${NB}shlit"a`,
+    role: 'Av Beit Din and rabbi of the Maalot Dafna neighborhood, one of the senior students of the Gaon Rabbi Ben Zion Abba Shaul zt"l. He has written many books.',
+    stance: 'Heads those renewing the Sanhedrin in our generation.',
+    photo: asset('images/rabbis/rabbi-idan.jpg'),
+  },
+  {
+    id: 'maazuz',
+    name: `Rabbi Meir Mazuz${NB}zt"l`,
+    role: 'A Gaon and a leading halachic authority of the Sephardi communities.',
+    stance: 'Took an active part in the ceremony renewing the Sanhedrin in Tiberias (5765).',
+    photo: asset('images/rabbis/rabbi-maazuz.jpg'),
+    expandLabel: 'About the ceremony renewing the Sanhedrin in Tiberias',
+    expandContent: [
+      `In 5765 (2004) a great gathering was held in Tiberias to renew the Sanhedrin. Seventy-one sages took part, as the seat of the Sanhedrin requires, and with them dozens more rabbis who came to support the return of the Sanhedrin.`,
+      `Our sages hold a received tradition that the Sanhedrin is destined to be renewed in Tiberias. So it is brought in tractate Rosh Hashana 31b, where the Gemara counts ten exiles of the Sanhedrin from Jerusalem to Tiberias, and the sages add: "and from there they are destined to be redeemed."`,
+      `The Rambam, too, writes in the Laws of the Sanhedrin 14:12: "At first, when the Temple was built, the Great Court sat in the Chamber of Hewn Stone... When the order was corrupted, they were exiled from place to place, to ten places, and they ended in Tiberias... And there is a tradition that they will return to Tiberias first, and from there move to the Temple."`,
+      `The Gaon Rabbi Meir Mazuz and many other sages took an active part in the ceremony of renewal.`,
+    ],
+  },
+  {
+    id: 'stein',
+    name: `Rabbi Dov Meir Stein${NB}zt"l`,
+    role: 'Av Beit Din of Machzikei Torah, a retired officer and rabbi of an armored brigade, and an expert in statistics, economics and computers.',
+    stance: 'Was among the initiators of the renewal of the Sanhedrin in our generation, and served as secretary of the Sanhedrin.',
+    photo: asset('images/rabbis/rabbi-stein.jpg'),
+  },
+  {
+    id: 'steinsaltz',
+    name: `Rabbi Adin Even-Israel Steinsaltz${NB}zt"l`,
+    role: 'Author of works of Jewish thought and of commentaries on the Talmud. Israel Prize laureate in Jewish studies (1988). Served as head of the Sanhedrin.',
+    stance: '"It is no wonder these things frighten people... We will act with a view of generations, not with a stopwatch. I would be glad if in a few years these seats were taken by people greater than us, and we could say: we warmed the seats for you."',
+    photo: asset('images/rabbis/rabbi-steinsaltz.jpg'),
+    expandLabel: 'Biography and further words',
+    expandContent: [
+      `Rabbi Adin Even-Israel (known by his former surname, Steinsaltz; 3 Av 5697, 11 July 1937 – 17 Av 5780, 7 August 2020) was the author of works of Jewish thought and of commentaries, above all on the Talmud and on Chassidut. He was best known for his commentary on the Talmud and for his broad knowledge in many fields. He was rabbi of the Tzemach Tzedek synagogue in Jerusalem, an Israel Prize laureate in Jewish studies (1988), a recipient of the Israeli Presidential Medal of Honor (2012) and an honorary citizen of Jerusalem (2017). He served as president of the Mekor Chaim and Shefa Mekor Chaim yeshiva high schools and of the Tekoa yeshiva. He belonged to Chabad Chassidut.`,
+      `"It is no wonder these things frighten people," the Rav said. "There are those who worry: what has been born here? Where is it going? After we finished our first year and no catastrophes happened, though there was some mockery and ridicule, we will deepen and strengthen our work. We will act with a view of generations, not with a stopwatch and a calendar. The Jewish calendar is a calendar of thousands of years. It takes a great deal of patience and a great deal of work. I would be glad if in a few years these seats were taken by people greater than us, and we could say: 'We warmed the seats for you'..."`,
+      `"I am not afraid of the High Court, the police or the Attorney General. A rabbi may also deal with public affairs, but for that he must have all the proper material before him, whether he is dealing with the kashrut of a chicken or with the disengagement... If I do not want to become a laughingstock, I will not voice an opinion on everything. These words of truth need to be said."`,
+      `For a long time those working to renew the Sanhedrin would gather in his office every Friday. Rabbi Steinsaltz also headed the special court set up to receive non-Jews who chose to take upon themselves the seven Noahide laws.`,
+      `<span class="text-muted">May the memory of the righteous be a blessing.</span>`,
+    ],
+  },
+  {
+    id: 'rubin',
+    name: `Rabbi Dov Yehuda Rubin${NB}shlit"a`,
+    role: 'A rabbi and halachic decisor who supports the initiative to renew the Sanhedrin.',
+    stance: 'Supports and is active in the renewal of the Sanhedrin in our generation.',
+    photo: asset('images/rabbis/rabbi-rubin.jpg'),
+    expandLabel: "Rabbi Rubin's words on the Chief Rabbinate and the Sanhedrin",
+    expandContent: [
+      `<strong class="text-navy">The Chief Rabbinate cannot be the body that brings forth the Sanhedrin!</strong>`,
+      `Rav Kook was forced to establish a Chief Rabbinate in place of the Sanhedrin he had written about, which must return with our return to Zion. But the complex reality of British Mandate rule, which limited the independence of the Jewish community, and the rift with the Old Yishuv led Rav Kook to a temporary solution, the Chief Rabbinate, from which, when the time came, we could establish the Sanhedrin.`,
+      `Today, to our great sorrow, the Rav's vision has grown very distant. The Chief Rabbinate by its very nature perpetuates the halachic and cultural divide between Sephardim and Ashkenazim through its fixed appointments of Sephardi and Ashkenazi chief rabbis. The Rabbinate is controlled by political interests that use it as a spade to dig with. More than 80% of its appointments in the last 20 years came from a single party.`,
+      `The appointed rabbis themselves do not rely on the Rabbinate's kashrut, do not use it, and instruct their followers to do the same. The decisions of the Chief Rabbinate are trampled, and all those connected to the special days for which the Rabbinate instituted festive prayers act as though compelled by a demon, and as soon as their term ends they explain that they took part only because of the office.`,
+      `The judges appointed to the rabbinical courts are chosen by party quotas and by justice ministers who do not keep Torah and mitzvot and who consult neo-Reform organizations and radical feminists. Today all the members of the Knesset and ministers who promise changes in the legal system are busy putting out fires, and do not uproot the gentile laws of the state.`,
+    ],
+  },
+  {
+    id: 'maimon',
+    name: `Rabbi Yehuda Leib HaKohen Fishman Maimon${NB}zt"l`,
+    role: 'Author of the book "Chiddush HaSanhedrin" (The Renewal of the Sanhedrin).',
+    stance: 'Sought to establish the Sanhedrin, and even wrote a detailed book on the subject.',
+    photo: asset('images/rabbis/rabbi-maimon.jpg'),
+    expandLabel: 'More about Rabbi Maimon',
+    expandContent: [
+      `Rabbi Yehuda Leib HaKohen Fishman Maimon was among the founders of the Mizrachi movement, a member of the People's Administration, a signatory of the Declaration of Independence, the first Minister of Religions of the State of Israel and an Israel Prize laureate for Torah literature.`,
+      `He wrote the book "Chiddush HaSanhedrin BiMedinatenu HaMechudeshet" (The Renewal of the Sanhedrin in Our Renewed State, 5711/1951), on his vision of renewing the Sanhedrin.`,
+      `As soon as the state was founded and Mandate rule ended, the Rav tried to act and to rouse all the rabbis to renew the Sanhedrin, stressing that it is a halachic obligation in our generation, now that the conditions have ripened, once we have returned to our land and are no longer under the rule of the nations.`,
+      `In his writings, Rabbi Y. L. Maimon testified, from his personal conversations with Rav Kook, that even after the Chief Rabbinate of Israel was founded, Rav Kook still hoped that in time this institution would develop into a Sanhedrin. In his book "Midei Chodesh BeChodsho" (vol. 2, p. 18) he declared: "I call heaven and earth to witness that this is why Rav Kook composed the Council of the Chief Rabbinate of twenty-three rabbis, so that it would be a basis for a Sanhedrei Ketana."`,
+    ],
+  },
+  {
+    id: 'ariel',
+    name: `Rabbi Yisrael Ariel${NB}shlit"a`,
+    role: 'Head of the Temple Institute and of the Temple yeshiva in the Old City of Jerusalem. One of the senior students of Rabbi Zvi Yehuda Kook, head of Yeshivat Mercaz HaRav.',
+    stance: 'Active in the initiative to renew the Sanhedrin. Wrote a foundational book on the Sanhedrin.',
+    photo: asset('images/rabbis/rabbi-ariel.jpg'),
+    expandLabel: "Read Rabbi Ariel's article: The Renewal of the Sanhedrin in Our Generation",
+    expandContent: [
+      `<strong class="block text-navy text-base">The renewal of the Sanhedrin in our generation: a halachic question or an emotional one?</strong>`,
+      `At the head of the Hebrew legal system stands the institution of the Sanhedrin. Rabbi Yisrael Ariel on the standing obligation to establish it, and on removing the delays and obstacles.`,
+      `<strong class="text-navy">Semicha is no reason to hold back the establishment of the Sanhedrin</strong>`,
+      `Sages have dealt at length with the halacha that the Rambam set out on renewing semicha in Israel. One of the questions to consider is the continuity of semicha. Since the Rambam writes in the Laws of the Sanhedrin 4:1 that semicha requires an unbroken chain from Moses our teacher, it would follow from his words that if the chain was broken by the destruction and the long exile, there is seemingly no way at all to renew semicha!`,
+      `Yet the Rambam writes later in the same chapter, in halacha 11: "It seems to me that if all the sages in the Land of Israel agreed to appoint judges and ordain them, these are ordained, and they may judge cases of fines and may ordain others. If so, why did the sages grieve over semicha? Because Israel are scattered, and it is impossible for all of them to agree."`,
+      `<strong class="text-navy">The commandment to appoint the Sanhedrin is binding for all generations</strong>`,
+      `See the Rambam's Sefer HaMitzvot (positive commandment 176): "That He commanded us to appoint judges and officers who will compel the keeping of the Torah's commandments... and that a Great Court of seventy judges be appointed in Jerusalem... that is, it is a permanent matter and not a commandment for the hour, but proper and obligatory for all generations."`,
+      `The Rambam states as an absolute that the Sanhedrin must be renewed, and that nothing holds back the commandment: "for if you do not say so, it would be impossible ever to find a Great Court." With this the Rambam places on every individual in the Land of Israel the responsibility to renew the commandment, so that it is not abandoned.`,
+      `<strong class="text-navy">Three ways to renew semicha according to the Rambam</strong>`,
+      `<strong>The first way: a gathering of all the sages of Israel in the Land of Israel.</strong> In the words of the Meiri (Sanhedrin 14a): "We have already explained that Rabbi Yehuda ben Bava ordained five elders at once... In any case, the great authors wrote that if all the judges and sages of the Land of Israel were assembled together and agreed to appoint judges and ordain them, they may do so."`,
+      `<strong>The second way: the ordained is appointed by students and sages of a yeshiva in the Land of Israel.</strong> From the Rambam's words in his commentary on the Mishna, tractate Sanhedrin (1:3), it emerges that there is another way to renew semicha: it is enough that the members of a certain yeshiva in the Land of Israel appoint one of their number as head and ordain him, and then "the yeshiva will be established for him!"`,
+      `<strong>The third way: "the people of the Land of Israel," even if they are not Torah scholars.</strong> The Rambam in his commentary on the Mishna (Bechorot 4:4): "It is not called a 'court' in the absolute sense unless it is ordained in the Land of Israel... for the people of the Land of Israel are those called 'the congregation'... even if they were ten men." The Rambam calls them "the people of the Land of Israel" and does not mention "sages": after the fact, even if ten residents of the Land of Israel set up a court, it is an ordained court.`,
+      `<strong class="text-navy">There is no halachic obstacle to renewing semicha, only an emotional one</strong>`,
+      `The Rambam's words stirred a controversy among Torah scholars in the time of the author of the Shulchan Aruch, Rabbi Yosef Karo. Rabbi Yaakov Beirav of Safed acted in accordance with the Rambam's words and renewed semicha. But the effort did not continue, because of the opposition of the sages of Jerusalem.`,
+      `If there is any problem in renewing semicha, it is not a halachic obstacle but an emotional one. It turns out that the halachic debate is rooted in an inner reluctance that is the legacy of the generations of exile. The reluctance has three parts: <strong>envy and rivalry</strong> among sages; <strong>the commandment "you shall not be afraid"</strong>, the difficulty of voicing an opinion that contradicts the establishment; and <strong>fear of change</strong>, like the Hebrew servant who declared "I love my master... I will not go out free."`,
+      `This, then, is the question that stands before our generation: do we go on clinging to the arrangements of the divided rabbinate of the exile, or do we wish to break its yoke and take upon ourselves the kingship of God, the law of God and His Torah as they were given at Sinai?`,
+    ],
+  },
+];
+
+const shortName = (n: string) => n.replace(/\u00A0(shlit"a|zt"l)$/, '');
+---
+
+<Layout
+  title="Rabbis Who Support the Renewal of the Sanhedrin"
+  crumb="Supporting Rabbis"
+  description="Rabbis and Torah scholars who support the renewal of the Sanhedrin: Rav Kook, Rabbi Adin Even-Israel Steinsaltz, Rabbi Meir Mazuz, Rabbi Shabtai Sabato, Rabbi Shmuel Eliyahu, Rabbi Yisrael Ariel and others, with their words and articles."
+  lang="en"
+>
+  <PageHeader
+    title="Supporting Rabbis and Articles"
+    crumb="Supporting Rabbis"
+    eyebrow="The great rabbis of Israel"
+    lead="Torah scholars from every stream, Sephardim and Ashkenazim, Chareidim, Chassidim and Religious Zionists, who supported and called for the renewal of the Sanhedrin in our generation, and their words on the matter."
+    lang="en"
+  />
+
+  <div class="container-page py-12 md:py-14">
+    <div class="max-w-[44rem]">
+      <h2 class="card-title">The Obligation of the Sanhedrin in Our Generation</h2>
+      <div class="prose-he">
+        <p>One looks at another with suspicion; some look down on, and some belittle, those who are not like them; and the division in the camp of Torah observers is a division of hearts.</p>
+        <p class="font-serif text-xl !text-navy font-bold">No more Sephardi / Ashkenazi / Chareidi / Religious / Chassidic!</p>
+        <p>By God's instruction there is no place for this: there is a supreme institution that unites halacha and issues one ruling only. The Sanhedrin seated seventy-one sages who represented the full range of halachic opinion.</p>
+      </div>
+    </div>
+
+    <nav class="mt-12 border-y border-line py-5" aria-label="Jump to a rabbi">
+      <p class="tag mb-2">The rabbis on this page</p>
+      <ul class="flex flex-wrap gap-x-1 gap-y-1.5 list-none m-0 p-0 leading-relaxed">
+        {rabbis.map((rabbi, i) => (
+          <li class="text-navy">
+            {i > 0 && <span class="text-gold mx-1.5" aria-hidden="true">·</span>}
+            <a href={`#${rabbi.id}`} class="hover:underline underline-offset-4 decoration-gold-light">{shortName(rabbi.name)}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <h2 class="section-title mt-14 mb-6">Rabbis and Torah Scholars in Support</h2>
+    <div class="border-b border-line">
+      {rabbis.map((rabbi, i) => (
+        <article id={rabbi.id} class:list={['scroll-mt-24 py-8 md:py-10 border-t', i === 0 ? 'border-navy' : 'border-line']}>
+          <div class="flex gap-5 md:gap-8 items-start">
+            {rabbi.photo && (
+              <img src={rabbi.photo} alt={shortName(rabbi.name)} width="112" height="148" loading="lazy" class="portrait shrink-0 max-md:!w-20 max-md:!h-[6.6rem]" />
+            )}
+            <div class="flex-1 min-w-0 max-w-[44rem]">
+              <h3 class="font-serif font-bold text-2xl md:text-[1.75rem] leading-snug">{rabbi.name}</h3>
+              <p class="text-muted mt-1 leading-relaxed text-balance">{sentences(rabbi.role).map((s) => <span class="block">{s}</span>)}</p>
+              <p class="callout mt-5 text-balance">{rabbi.stance}</p>
+              {rabbi.expandContent && (
+                <details class="mt-5">
+                  <summary class="action-link select-none">
+                    <span class="qa-mark !text-lg !w-4" aria-hidden="true"></span>
+                    {rabbi.expandLabel}
+                  </summary>
+                  <div class="prose-he mt-4">
+                    {rabbi.expandContent.map((para: string) => <p set:html={para} />)}
+                  </div>
+                </details>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="mt-14 text-center max-w-2xl mx-auto">
+      <p class="text-gold text-xs tracking-[0.6em] mb-6" aria-hidden="true">◆ ◆ ◆</p>
+      <h2 class="font-serif font-bold text-2xl md:text-3xl">Already Today: <span class="inline-block">a Moving Display of Unity</span></h2>
+      <p class="body-text mt-3 text-balance">
+        Torah scholars from different streams, Sephardim, Ashkenazim, Chareidim, Religious Zionists and Chassidim, sit together, honor one another and work side by side for the renewal of the Sanhedrin.
+      </p>
+    </section>
+  </div>
+
+  <JoinCta lang="en" />
+</Layout>

@@ -1,5 +1,5 @@
 ---
-import { BASE, sentences as split } from '../data/site';
+import { UI, hrefL, sentences as split, type Lang } from '../data/site';
 
 interface Props {
   title: string;
@@ -7,19 +7,23 @@ interface Props {
   eyebrow?: string;
   /** Breadcrumb label; defaults to title */
   crumb?: string;
+  lang?: Lang;
+  /** Older pages pass dir="ltr" for English */
   dir?: 'rtl' | 'ltr';
 }
-const { title, lead, eyebrow, crumb, dir = 'rtl' } = Astro.props;
+const { title, lead, eyebrow, crumb, dir } = Astro.props;
+const lang: Lang = Astro.props.lang ?? (dir === 'ltr' ? 'en' : 'he');
+const t = UI[lang];
 // Every sentence of the lead starts on its own line, so a new sentence
 // never begins as a lone word at the end of a line.
 const sentences = lead ? split(lead) : [];
 ---
 
-<section class="band-navy" dir={dir}>
+<section class="band-navy" dir={lang === 'en' ? 'ltr' : 'rtl'} lang={lang}>
   <div class="container-page pt-8 pb-12 md:pt-10 md:pb-16">
-    <nav aria-label={dir === 'ltr' ? 'Breadcrumb' : 'פירורי לחם'} class="text-sm text-white/60 mb-6">
+    <nav aria-label={t.breadcrumb} class="text-sm text-white/60 mb-6">
       <ol class="flex items-center gap-2 list-none m-0 p-0">
-        <li><a href={BASE} class="hover:text-white transition-colors">{dir === 'ltr' ? 'Home' : 'ראשי'}</a></li>
+        <li><a href={hrefL(lang)} class="hover:text-white transition-colors">{t.home}</a></li>
         <li aria-hidden="true">/</li>
         <li aria-current="page" class="text-white/85 truncate">{crumb ?? title}</li>
       </ol>

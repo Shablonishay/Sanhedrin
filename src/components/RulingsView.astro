@@ -1,0 +1,383 @@
+---
+// The rulings register, shared by the Hebrew page (/rulings/) and the English one (/en/rulings/).
+import PageHeader from './PageHeader.astro';
+import JoinCta from './JoinCta.astro';
+import Icon from './Icon.astro';
+import { sentences, type Lang } from '../data/site';
+import { rulings, letters, displayTitle, typeEn, hebrewDateEn, civilDateEn } from '../data/documents';
+
+interface Props { lang?: Lang }
+const { lang = 'he' } = Astro.props;
+const en = lang === 'en';
+
+function youTubeId(url: string) {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]+)/);
+  return match ? match[1] : '';
+}
+const embed = (url: string) => `https://www.youtube-nocookie.com/embed/${youTubeId(url)}`;
+
+const T = en
+  ? {
+      title: 'Rulings & Documents',
+      eyebrow: 'From the Sanhedrin court',
+      lead: 'The rulings, calls and proposals of the court, and official letters to the people of Israel and to the nations. Each document can be viewed here, downloaded or shared with a direct link. The documents themselves are in Hebrew; each one has an English summary and an automatic English translation.',
+      onPage: 'On this page',
+      rulings: 'Rulings of the Court',
+      letters: 'Letters',
+      newest: 'Newest first.',
+      lettersTitle: 'Letters and Other Documents',
+      article: 'Read the ruling in the article',
+      video: 'Watch on YouTube',
+      open: 'Open the document',
+      download: 'Download',
+      articleDefault: 'Article',
+      share: 'Share',
+      play: 'Play the video: ',
+      viewHere: 'View the document here',
+      letter: 'Letter',
+      hebrew: '(Hebrew)',
+      readEn: 'Read in English',
+      auto: 'Automatic translation',
+      original: 'Hebrew original',
+      autoNote: 'The English version is an automatic translation. In any discrepancy, the Hebrew original prevails.',
+      copied: 'Copied',
+      linkCopied: 'Link copied',
+      ctaTitle: 'Updates from the court',
+      ctaText: 'New rulings, Torah thoughts and articles go first to the WhatsApp updates group (in Hebrew).',
+    }
+  : {
+      title: 'פסיקות ומסמכים',
+      eyebrow: 'מבית הדין של הסנהדרין',
+      lead: 'פסקי הדין, הקריאות וההצעות של בית הדין, ומכתבים רשמיים לעם ישראל ולעמים. אפשר לצפות בכל מסמך כאן, להוריד אותו או לשתף קישור ישיר.',
+      onPage: 'בעמוד זה',
+      rulings: 'פסיקות בית הדין',
+      letters: 'מכתבים',
+      newest: 'מהחדש אל הישן.',
+      lettersTitle: 'מכתבים ומסמכים נוספים',
+      article: 'לנוסח הפסיקה בכתבה',
+      video: 'צפייה ביוטיוב',
+      open: 'פתיחת המסמך',
+      download: 'הורדה',
+      articleDefault: 'כתבה',
+      share: 'שיתוף',
+      play: 'ניגון הסרטון: ',
+      viewHere: 'צפייה במסמך כאן',
+      letter: 'מכתב',
+      hebrew: '',
+      readEn: '',
+      auto: '',
+      original: '',
+      autoNote: '',
+      copied: 'הועתק',
+      linkCopied: 'הקישור הועתק',
+      ctaTitle: 'לעדכונים מבית הדין',
+      ctaText: 'פסיקות חדשות, דברי תורה ומאמרים נשלחים קודם כול לקבוצת העדכונים בווטסאפ.',
+    };
+
+const items = rulings.map((r) => ({
+  ...r,
+  shownTitle: en ? r.en.title : displayTitle(r.title),
+  shownSummary: en ? r.en.summary : r.summary,
+  shownNote: en ? r.en.note : r.note,
+  shownArticle: en ? r.en.articleLabel : r.articleLabel,
+  shownType: en ? typeEn[r.type] : r.type,
+  shownDate: en ? hebrewDateEn(r.isoDate) : r.date,
+}));
+---
+
+<PageHeader title={T.title} eyebrow={T.eyebrow} lead={T.lead} lang={lang}>
+  <nav class="flex flex-wrap gap-2 mt-7" aria-label={T.onPage}>
+    <a href="#rulings" class="btn btn-sm btn-light">{T.rulings} ({rulings.length})</a>
+    <a href="#letters" class="btn btn-sm btn-ghost-light">{T.letters} ({letters.length})</a>
+  </nav>
+</PageHeader>
+
+<div class="container-page py-12 md:py-14">
+  <h2 id="rulings" class="section-title mb-2 scroll-mt-24">{T.rulings}</h2>
+  <p class="text-muted mb-8">{T.newest}{en && <span class="block text-sm mt-1">{T.autoNote}</span>}</p>
+  <div class="register mb-16">
+    {items.map((ruling) => {
+      const cardId = `ruling-${ruling.id}`;
+      const isFile = !!ruling.file && !ruling.link && !ruling.video;
+      const translated = en && isFile && !!ruling.fileEn;   // English site: the automatic translation leads, the Hebrew original follows
+      const shownFile = translated ? ruling.fileEn : ruling.file;
+      const primaryHref = ruling.link || ruling.video || shownFile;
+      const primaryLabel = ruling.link ? T.article : ruling.video ? T.video : translated ? T.readEn : T.open;
+      return (
+      <article id={cardId} class="register-row scroll-mt-24">
+        <div class="register-meta">
+          <time datetime={ruling.isoDate} class="register-date">{ruling.shownDate}</time>
+          {en && <span class="text-muted text-xs">{civilDateEn(ruling.isoDate)}</span>}
+          <span class="tag">{ruling.shownType}</span>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-2xl leading-snug">{ruling.shownTitle}</h3>
+          {ruling.shownSummary && <p class="body-text mt-3">{sentences(ruling.shownSummary).map((s) => <span class="block">{s}</span>)}</p>}
+          {ruling.shownNote && <p class="text-muted text-sm mt-2">{ruling.shownNote}</p>}
+
+          <p class="register-actions">
+            <a href={primaryHref} target="_blank" rel="noopener" class="action-link">
+              <Icon name={ruling.video ? 'play' : ruling.link ? 'external' : 'pdf'} class="w-4 h-4" />{primaryLabel}{en && !translated && ruling.file && !ruling.link && !ruling.video && <span class="font-normal text-muted">&nbsp;{T.hebrew}</span>}
+            </a>
+            {translated && <span class="auto-badge" title={T.autoNote}>{T.auto}</span>}
+            {translated && <a href={ruling.file} target="_blank" rel="noopener" class="action-link" hreflang="he"><Icon name="pdf" class="w-4 h-4" />{T.original}</a>}
+            {isFile && <a href={shownFile} download class="action-link">{T.download}</a>}
+            {ruling.article && (
+              <a href={ruling.article} target="_blank" rel="noopener" class="action-link">
+                <Icon name="external" class="w-4 h-4" />{ruling.shownArticle || T.articleDefault}
+              </a>
+            )}
+            <button type="button" class="action-link share-btn" data-share-id={cardId} data-share-title={ruling.shownTitle} data-copied={T.copied}>
+              <Icon name="share" class="w-4 h-4" />{T.share}
+            </button>
+          </p>
+
+          {ruling.video && (
+            <div class="aspect-video w-full max-w-2xl mt-6">
+              <!-- Lightweight preview: YouTube loads only when the visitor presses play -->
+              <button type="button" class="yt-facade group relative w-full h-full overflow-hidden bg-navy-deep"
+                data-embed={`${embed(ruling.video)}?autoplay=1&rel=0`} data-title={ruling.shownTitle}
+                aria-label={T.play + ruling.shownTitle}>
+                <img src={`https://i.ytimg.com/vi/${youTubeId(ruling.video)}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360"
+                  class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity" />
+                <span class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-16 h-16 rounded-full bg-white text-navy flex items-center justify-center">
+                    <Icon name="play" class="w-7 h-7 ms-1" />
+                  </span>
+                </span>
+              </button>
+            </div>
+          )}
+          {isFile && (
+            <details class="max-md:hidden mt-5">
+              <summary class="inline-flex items-center gap-2 text-sm text-navy font-semibold cursor-pointer select-none hover:underline underline-offset-4">
+                <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                {T.viewHere}
+              </summary>
+              <div class="mt-3 border border-line bg-white">
+                <iframe data-src={shownFile} class="w-full border-0 pdf-frame bg-white" style="height: 75vh; max-height: 760px;" title={ruling.shownTitle}></iframe>
+              </div>
+            </details>
+          )}
+        </div>
+      </article>
+      );
+    })}
+  </div>
+
+  <h2 id="letters" class="section-title mb-8 scroll-mt-24">{T.lettersTitle}</h2>
+  <div class="register">
+    {letters.map((letter) => {
+      const cardId = `letter-${letter.id}`;
+      const inEn = letter.lang === 'en';
+      const lt = en ? letter.en : letter;
+      const lTranslated = en && !inEn && !!letter.fileEn;
+      const lFile = lTranslated ? letter.fileEn : letter.file;
+      return (
+      <article id={cardId} class="register-row scroll-mt-24" lang={inEn || en ? 'en' : 'he'} dir={inEn || en ? 'ltr' : 'rtl'}>
+        <div class="register-meta">
+          <span class="tag">{inEn ? 'Letter' : T.letter}</span>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-xl leading-snug">{lt.title}</h3>
+          <p class="text-muted mt-1">{lt.desc}{en && !inEn && !lTranslated && ` ${T.hebrew}`}</p>
+          <p class="register-actions">
+            <a href={lFile} target="_blank" rel="noopener" class="action-link">
+              <Icon name="pdf" class="w-4 h-4" />{inEn ? 'Open' : lTranslated ? T.readEn : T.open}
+            </a>
+            {lTranslated && <span class="auto-badge" title={T.autoNote}>{T.auto}</span>}
+            {lTranslated && <a href={letter.file} target="_blank" rel="noopener" class="action-link" hreflang="he"><Icon name="pdf" class="w-4 h-4" />{T.original}</a>}
+            <a href={lFile} download class="action-link">{inEn ? 'Download' : T.download}</a>
+            <button type="button" class="action-link share-btn" data-share-id={cardId} data-share-title={lt.title} data-copied={inEn ? 'Copied' : T.copied}>
+              <Icon name="share" class="w-4 h-4" />{inEn ? 'Share' : T.share}
+            </button>
+          </p>
+          <details class="max-md:hidden mt-5">
+            <summary class="inline-flex items-center gap-2 text-sm text-navy font-semibold cursor-pointer select-none hover:underline underline-offset-4">
+              <svg class="w-4 h-4 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              {inEn ? 'View here' : T.viewHere}
+            </summary>
+            <div class="mt-3 border border-line bg-white">
+              <iframe data-src={lFile} class="w-full border-0 pdf-frame bg-white" style="height: 75vh; max-height: 760px;" title={lt.title}></iframe>
+            </div>
+          </details>
+        </div>
+      </article>
+      );
+    })}
+  </div>
+</div>
+
+<p id="share-status" class="sr-only" aria-live="polite" data-copied={T.linkCopied}></p>
+<JoinCta title={T.ctaTitle} text={T.ctaText} lang={lang} />
+
+<style>
+  /* "Automatic translation" marker next to the English link: a quiet ruled label, not a button */
+  .auto-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-gold-ink);
+    border: 1px solid var(--color-gold-light);
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  @keyframes share-target-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0.45);
+      border-color: #13265f;
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(19, 38, 95, 0);
+      border-color: #13265f;
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0);
+      border-color: #e4dfd3;
+    }
+  }
+
+  .share-target-highlight {
+    animation: share-target-pulse 2s ease-out 1;
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .share-target-highlight {
+      animation: none;
+      box-shadow: 0 0 0 3px rgba(19, 38, 95, 0.45);
+      border-color: #13265f;
+      transition: box-shadow 1.4s ease-out, border-color 1.4s ease-out;
+    }
+    .share-target-highlight.share-target-fade {
+      box-shadow: 0 0 0 0 rgba(19, 38, 95, 0);
+      border-color: #e4dfd3;
+    }
+  }
+
+</style>
+
+<script>
+  // Load the PDF iframe only when the <details> is opened to avoid
+  // the loading="lazy" / hidden-element problem.
+  document.querySelectorAll('details').forEach(function (details) {
+    details.addEventListener('toggle', function () {
+      if (details.open) {
+        var iframe = details.querySelector('iframe.pdf-frame[data-src]');
+        if (iframe) {
+          iframe.src = iframe.getAttribute('data-src');
+          iframe.removeAttribute('data-src');
+        }
+      }
+    });
+  });
+
+  // YouTube: swap the preview for the real player on click
+  document.querySelectorAll('.yt-facade').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = btn.getAttribute('data-embed');
+      f.title = btn.getAttribute('data-title') || '';
+      f.className = 'w-full h-full border-0 rounded-lg';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+      f.focus();
+    });
+  });
+
+  // Share button: build a per-item deep link, share/copy it, give feedback.
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.share-btn');
+    if (!btn) return;
+
+    var id = btn.getAttribute('data-share-id');
+    var title = btn.getAttribute('data-share-title') || document.title;
+    if (!id) return;
+
+    var url = new URL(location.href);
+    url.hash = id;
+    var shareUrl = url.toString();
+
+    function showCopied() {
+      if (!btn.dataset.originalLabel) btn.dataset.originalLabel = btn.textContent;
+      btn.textContent = btn.getAttribute('data-copied') || 'הועתק';
+      var status = document.getElementById('share-status');
+      if (status) { status.textContent = ''; setTimeout(function () { status.textContent = status.getAttribute('data-copied') || 'הקישור הועתק'; }, 50); }
+      btn.classList.add('pointer-events-none');
+      window.clearTimeout(btn._shareResetTimer);
+      btn._shareResetTimer = window.setTimeout(function () {
+        btn.textContent = btn.dataset.originalLabel;
+        btn.classList.remove('pointer-events-none');
+      }, 1600);
+    }
+
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+      else window.prompt(document.documentElement.lang === 'en' ? 'Copy the link:' : 'העתיקו את הקישור:', shareUrl);
+    }
+
+    function copyViaClipboardApi() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(showCopied, legacyCopy);
+      } else {
+        legacyCopy();
+      }
+    }
+
+    if (navigator.share) {
+      navigator.share({ title: title, url: shareUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyViaClipboardApi();
+      });
+    } else {
+      copyViaClipboardApi();
+    }
+  });
+
+  // On load: if the URL hash points at a card, highlight it.
+  // Scrolling is not done here — it's the browser's native #id anchor-jump,
+  // which already ran before this script executes and respects each card's
+  // scroll-mt-20 so it clears the sticky navbar correctly.
+  (function () {
+    if (!location.hash || location.hash.length < 2) return;
+    var id = location.hash.slice(1);
+    var target = document.getElementById(id);
+    if (!target || !/^(ruling|letter)-/.test(id)) return;
+
+    target.classList.add('share-target-highlight');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.classList.add('share-target-fade');
+      });
+    });
+
+    var cleanup = function () {
+      target.classList.remove('share-target-highlight', 'share-target-fade');
+    };
+    target.addEventListener('animationend', cleanup, { once: true });
+    window.setTimeout(cleanup, 2200);
+
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.addEventListener('blur', function () {
+      target.removeAttribute('tabindex');
+    }, { once: true });
+  })();
+</script>

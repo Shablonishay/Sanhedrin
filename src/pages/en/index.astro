@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import JoinCta from '../../components/JoinCta.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, SITE_EN, asset, hrefL, learnLinksEn, studyLinksEn, sentences } from '../../data/site';
+import { rulings, typeEn, hebrewDateEn } from '../../data/documents';
+import heroImg from '../../assets/beit-din-session.jpg';
+import tiberiasImg from '../../assets/tiberias.jpg';
+import renewalImg from '../../assets/renewal-tiberias.jpg';
+
+const latest = rulings.slice(0, 3);
+
+const facts = ['Seventy-one sages', 'Renewed in Tiberias, 5765 (2004)', 'More than two hundred ordained rabbis', 'Voluntary, as the Rambam requires'];
+
+const topics = [...learnLinksEn, ...studyLinksEn, { href: hrefL('en', 'faq'), label: 'Frequently Asked Questions', desc: 'Answers to the questions we hear most' }];
+
+const supporters = [
+  { id: 'eliyahu', name: 'Rabbi Shmuel Eliyahu', role: 'Chief Rabbi of Safed', photo: 'images/rabbis/rabbi-eliyahu.jpg' },
+  { id: 'sabato', name: 'Rabbi Shabtai HaKohen Sabato', role: 'Head of Yeshivat Netivot Yosef', photo: 'images/rabbis/rabbi-sabato.jpg' },
+  { id: 'idan', name: 'Rabbi Zvi Idan', role: 'Av Beit Din and rabbi of the Maalot Dafna neighborhood', photo: 'images/rabbis/rabbi-idan.jpg' },
+  { id: 'kook', name: 'Rav Avraham Yitzchak HaKohen Kook', role: 'The first Chief Rabbi of the Land of Israel', photo: 'images/rabbis/rabbi-kook.jpg' },
+];
+---
+
+<Layout
+  title="The Renewal of the Sanhedrin in Our Generation"
+  fullTitle="Sanhedrin LeIsrael | The Renewal of the Sanhedrin – the Great Court of 71 Sages"
+  description="Sanhedrin LeIsrael: the renewal of the Sanhedrin in our generation according to the Rambam. The Great Court of 71 sages, the renewal of semicha, recent rulings of the court, supporting rabbis and answers to common questions."
+  lang="en"
+>
+  <!-- Hero: the photograph of the court fades into solid navy from the right -->
+  <section class="relative overflow-hidden bg-navy-deep text-white">
+    <Image
+      src={heroImg}
+      alt="A session of the Sanhedrin court"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-right opacity-50"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/20" aria-hidden="true"></div>
+    <div class="relative container-wide py-20 md:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow !text-gold-light mb-5">{SITE_EN.name}</p>
+        <h1 class="font-serif font-medium text-[clamp(2.4rem,4.8vw,3.8rem)] leading-[1.08] !text-white">
+          The Renewal of the Sanhedrin <span class="block text-gold-light">in Our Generation</span>
+        </h1>
+        <p class="font-serif text-xl md:text-2xl leading-relaxed text-white/90 mt-6 text-balance">
+          "I will restore your judges as at the first, and your counselors as at the beginning"
+          <span class="block font-sans text-sm text-white/60 mt-1">Isaiah 1:26</span>
+        </p>
+        <p class="mt-6 text-lg text-white/85 leading-relaxed text-balance">
+          <span class="block">A great court of seventy-one sages, to unite halachic ruling for the entire Jewish people.</span>
+          <span class="block">Here you will find the court's rulings, its halachic foundations and the way to take part.</span>
+        </p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mt-9">
+          <a href={SITE.whatsappGroup} target="_blank" rel="noopener" class="btn btn-light max-sm:w-full"><Icon name="whatsapp" class="w-5 h-5" />Join the updates group</a>
+          <a href={hrefL('en', 'sanhedrin')} class="text-white font-semibold underline underline-offset-[6px] decoration-gold-light hover:decoration-white">What is the Sanhedrin?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts, set as one printed line -->
+  <section class="border-b border-line bg-white" aria-label="Facts">
+    <p class="container-wide py-5 text-center font-serif text-lg md:text-xl text-navy leading-loose max-md:leading-relaxed max-md:py-6">
+      {facts.map((f, i) => (
+        <>
+          {i > 0 && <span class="text-gold mx-3 md:mx-4 max-md:hidden" aria-hidden="true">◆</span>}
+          <span class="inline-block max-md:block">{f}</span>
+        </>
+      ))}
+    </p>
+  </section>
+
+  <!-- Latest from the court -->
+  <section class="container-wide mt-16 md:mt-20">
+    <div class="flex items-baseline justify-between gap-4 mb-6">
+      <h2 class="section-title">From the Court: Latest Rulings and Calls</h2>
+      <a href={hrefL('en', 'rulings')} class="action-link shrink-0 max-sm:hidden">All rulings</a>
+    </div>
+    <div class="register">
+      {latest.map((r) => (
+        <article class="register-row">
+          <div class="register-meta">
+            <time datetime={r.isoDate} class="register-date">{hebrewDateEn(r.isoDate)}</time>
+            <span class="tag">{typeEn[r.type]}</span>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-xl md:text-2xl leading-snug">
+              <a href={hrefL('en', `rulings#ruling-${r.id}`)} class="hover:underline underline-offset-4 decoration-gold-light">{r.en.title}</a>
+            </h3>
+            {r.en.summary && <p class="body-text mt-2">{sentences(r.en.summary)[0]}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <a href={hrefL('en', 'rulings')} class="action-link mt-5 sm:hidden">All rulings</a>
+  </section>
+
+  <!-- Why -->
+  <section class="container-wide mt-20 md:mt-24 grid gap-10 lg:gap-14 lg:grid-cols-[1.15fr_1fr] items-start">
+    <div>
+      <h2 class="section-title">"One Torah and one law shall be for you"</h2>
+      <div class="prose-he mt-5">
+        <p>
+          Nearly two thousand years have passed since the destruction of our Temple and our going out into the long exile. We were scattered to the four corners of the earth, and each community placed at its head a sage who had to contend with local decrees and with life in the shadow of a ruling culture. And so, from one settled halacha in Israel there came to be, to our sorrow, many Torahs.
+        </p>
+        <p>
+          Now that we have returned to the Land of Israel, a hard reality has taken shape among Torah scholars: one permits and another forbids. Each looks at the other with suspicion, and the public is confused and drifts away.
+        </p>
+        <p>
+          <strong>The Sanhedrin is the institution the Torah established to unite halacha:</strong> seventy-one sages from every stream, who decide together and issue one ruling for the whole people.
+        </p>
+      </div>
+      <a href={hrefL('en', 'relevance')} class="action-link mt-6">Why now of all times</a>
+    </div>
+    <figure>
+      <Image src={tiberiasImg} alt="A painting of Tiberias and the Sea of Galilee" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 34rem, 100vw" class="w-full h-72 md:h-96 object-cover" />
+      <figcaption class="pt-3 border-b border-line pb-3 text-sm">
+        <span class="block font-semibold text-navy">Tiberias, city of the Sanhedrin's renewal</span>
+        <span class="block text-muted">According to tradition, the Sanhedrin will be renewed first in Tiberias.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Tiberias -->
+  <section class="mt-20 md:mt-24 bg-white border-y border-line">
+    <div class="container-wide py-16 md:py-20 grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.15fr] items-start">
+      <figure class="lg:sticky lg:top-24">
+        <Image src={renewalImg} alt="The renewal of the Sanhedrin in Tiberias, 5765" widths={[480, 646]} sizes="(min-width: 1024px) 30rem, 100vw" class="w-full aspect-square object-cover" />
+        <figcaption class="pt-3 border-b border-line pb-3 text-sm">
+          <span class="block font-semibold text-navy">The renewal of the Sanhedrin in Tiberias (5765)</span>
+          <span class="block text-muted">Seventy-one ordained rabbis gathered and declared the renewal of the Sanhedrin.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h2 class="section-title">"And from there they will be redeemed"</h2>
+        <div class="prose-he mt-5">
+          <p>
+            Our sages hold a received tradition that the Sanhedrin is destined to be renewed in Tiberias. In tractate Rosh Hashana (31b) the Gemara counts ten exiles of the Sanhedrin, from Jerusalem to Tiberias, and the sages add: <strong>and from there they are destined to be redeemed.</strong>
+          </p>
+          <blockquote class="callout">
+            "When the order was corrupted, they were exiled from place to place, to ten places, and they ended in Tiberias... And there is a tradition that they will return to Tiberias first, and from there move to the Temple."
+            <footer>Rambam, Laws of the Sanhedrin 14:12</footer>
+          </blockquote>
+          <h3 class="font-serif font-bold text-2xl !mt-10">Rabbi Meir Baal HaNes</h3>
+          <p>
+            Rabbi Meir Baal HaNes is known as one who sought to renew the Sanhedrin out of his longing for the redemption, which he knew would follow its renewal. He was among the sages who re-established the Sanhedrin in Usha, after it was uprooted from Yavne in the wake of the Bar Kochba revolt (3892–3896, 132–136 CE).
+          </p>
+          <p>
+            The Babylonian Talmud (Horayot 13b) relates that he served in the Sanhedrin in the role of the "Chacham." During the Sanhedrin's move to Usha, Rabbi Meir lived in the villages of Tivon and Ardaskus, near Haifa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="band-navy">
+    <div class="container-page py-16 md:py-24 text-center">
+      <p class="text-gold-light text-sm tracking-[0.6em] mb-6" aria-hidden="true">◆ ◆ ◆</p>
+      <p class="font-serif text-[clamp(1.4rem,1.05rem+1.5vw,2rem)] leading-[1.55] max-w-3xl mx-auto text-balance">
+        It is time to unite the people of Israel in Torah and mitzvot, to shake off the exile, and to seek the kingdom of the House of David and the restoration of our judges as at the first: the Sanhedrin.
+      </p>
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="container-wide mt-16 md:mt-20 grid gap-12 lg:gap-0 lg:grid-cols-2">
+    <article class="lg:pe-12 flex flex-col">
+      <p class="tag mb-2">Halachic background</p>
+      <h2 class="section-title">An Obligation for All Generations</h2>
+      <p class="body-text mt-4">
+        The greatest of the halachic authorities to address the matter is the Rambam. In his code, the Mishneh Torah (the "Yad HaChazakah"), he rules on the obligation to build up the people of Israel in its land, and sets out at length the duty to establish the Sanhedrin and its roles upon our return to our land.
+      </p>
+      <blockquote class="callout mt-5">
+        "Israel were commanded three mitzvot upon entering the Land: to appoint a king... to blot out the seed of Amalek, and to build the Temple."
+        <footer>Rambam, Laws of Kings and Their Wars 1:1</footer>
+      </blockquote>
+      <a href={hrefL('en', 'relevance')} class="action-link mt-6">More of the halachic background</a>
+    </article>
+    <article class="lg:ps-12 lg:border-s border-line flex flex-col">
+      <p class="tag mb-2">Historical background</p>
+      <h2 class="section-title">A Court of Seventy-One</h2>
+      <p class="body-text mt-4">
+        The Sanhedrin (the Great Sanhedrin, the Great Court) is a court of seventy-one judges that served as the supreme authority for halacha and law among the Jewish people. It functioned until about the year 4185 (425 CE).
+      </p>
+      <p class="body-text mt-3">
+        In the Babylonian Talmud, Rabbi Yochanan set out the qualities required of the members of the Sanhedrin: "Only men of wisdom, of dignified appearance, of stature and of age are seated on the Sanhedrin..."
+      </p>
+      <a href={hrefL('en', 'sanhedrin')} class="action-link mt-6">The Sanhedrin and its meaning</a>
+    </article>
+  </section>
+
+  <!-- Supporters -->
+  <section class="container-wide mt-20 md:mt-24">
+    <div class="flex items-baseline justify-between gap-4 mb-8">
+      <h2 class="section-title">Rabbis Who Support the Renewal of the Sanhedrin</h2>
+      <a href={hrefL('en', 'articles')} class="action-link shrink-0 max-sm:hidden">All rabbis</a>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+      {supporters.map((s) => (
+        <a href={hrefL('en', `articles#${s.id}`)} class="group text-center">
+          <img src={asset(s.photo)} alt={s.name} width="112" height="150" loading="lazy" class="portrait mx-auto" />
+          <p class="font-serif font-bold text-lg text-navy mt-4 leading-snug text-balance group-hover:underline underline-offset-4 decoration-gold-light">{s.name}</p>
+          <p class="text-muted text-sm mt-1 text-balance">{s.role}</p>
+        </a>
+      ))}
+    </div>
+    <a href={hrefL('en', 'articles')} class="action-link mt-8 sm:hidden">All rabbis</a>
+  </section>
+
+  <!-- Topics, as a book's table of contents -->
+  <section class="container-wide mt-20 md:mt-24">
+    <h2 class="section-title mb-6">Contents</h2>
+    <ol class="grid md:grid-cols-2 gap-x-12 list-none m-0 p-0 border-t border-navy">
+      {topics.map((t, i) => (
+        <li class="border-b border-dotted border-[#cfc6b3]">
+          <a href={t.href} class="group flex items-baseline gap-4 py-4">
+            <span class="font-serif font-bold text-gold-ink w-5 shrink-0">{i + 1}.</span>
+            <span>
+              <span class="block font-serif font-bold text-xl text-navy group-hover:underline underline-offset-4 decoration-gold-light">{t.label}</span>
+              <span class="block text-muted text-sm mt-0.5">{t.desc}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <JoinCta lang="en" />
+</Layout>

@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinCta from '../../components/JoinCta.astro';
+import { SITE, hrefL, sentences } from '../../data/site';
+
+const faqs: { q: string; a: string | string[] }[] = [
+  {
+    q: `Why do we need a Sanhedrin in our generation?`,
+    a: `The Sanhedrin is the key to restoring the Torah of Israel and the people of Israel. Without a Sanhedrin the Torah becomes many Torahs, full of disputes that no one can decide. This is the main cause of division among the faithful of Israel. If the faithful of Israel accept the Sanhedrin, it is reasonable to expect that they will easily come to form the next government. More on this on the "Why Now" page of this site.`,
+  },
+  {
+    q: `Do the members of the Sanhedrin have to know 70 languages? And what are the criteria at all?`,
+    a: [
+      `Clearly the Sanhedrin should include the greatest Torah scholars of the generation. It is also desirable that they know many languages. But that requirement appears only in the aggadot of the sages; anyone who knew 70 languages would be a true wonder. What actually matters is that among the members of the Sanhedrin there are speakers of a variety of languages, so that varied matters can be brought before it even when they call for knowledge of languages.`,
+      `According to the Kesef Mishneh on the Laws of the Sanhedrin, the members of the Sanhedrin need not all be masters of every depth of the Torah. What is needed is someone who knows the whole Torah well, though not necessarily at instant command. One such person in the Sanhedrin is enough to make it fit. Beside him there must sit at least one person who can be asked about the entire Torah. The other members may be people who studied in yeshiva for some years and are able to open the books and develop an understanding of the questions.`,
+    ],
+  },
+  {
+    q: `Who is responsible for appointing a Sanhedrin? Who appointed it in the past?`,
+    a: `In the past, the Sanhedrin was appointed by the people who came out of Egypt, under the supervision of Moses our teacher. From then on, whenever a member died, fell ill or the like and left the Sanhedrin, the Sanhedrin appointed a distinguished Torah scholar in his place. This method lasted until the Roman period, when the Romans persecuted the members of the Sanhedrin and the ordained rabbis and put them to death, to deny the Jewish people its spiritual leadership. The spiritual damage of the Sanhedrin's abolition was immense.`,
+  },
+  {
+    q: `What is the authority of the Sanhedrin in our generation?`,
+    a: [
+      `According to the Rambam, the Sanhedrin can be renewed by renewing semicha in various ways, such as the agreement of the sages of Israel on one person as ordained, from whom semicha will then spread onward.`,
+      `Its formal authority is that of any Sanhedrin, for the rule is "Yiftach in his generation is like Samuel in his generation." However, the wider public has not yet taken in the meaning of the renewal, and many great Torah scholars also express reservations, which deters large parts of the public from embracing the fact that the Sanhedrin has been re-established.`,
+    ],
+  },
+  {
+    q: `Which rabbis support the matter?`,
+    a: `The most prominent rabbis who supported and accompanied the renewal of semicha were Rabbi Moshe Halberstam zt"l (who was the first to be ordained) and Rabbi Brandsdorfer zt"l (both judges of the Edah HaChareidit). The gathering of the agreement of the sages of Israel to the renewal of semicha was overseen by Rabbi Zalman Nechemia Goldberg zt"l, who also drafted the letter asking for their response. At the head of those who renewed the Sanhedrin stood Rabbi Adin Even-Israel Steinsaltz zt"l, and today the Sanhedrin is headed by Rabbi Zvi Idan shlit"a, the author of several books.`,
+  },
+  {
+    q: `What will the Sanhedrin deal with today?`,
+    a: [
+      `A court of rabbis will convene every week, discuss the problems of the hour and publish decisions that will be heard in heaven and on earth.`,
+      `It will work to unite the halacha in Israel into one Torah for the whole people, without differences and without the addition of local stringencies.`,
+      `It will issue important decisions on matters that rabbis appointed by the establishment avoid or are prevented from addressing, such as the death penalty for terrorists, LGBT issues, surrogacy, missionary activity, changing the system of government, settling the Land, questions of shmita and the redemption of Israel in our generation, and more.`,
+    ],
+  },
+  {
+    q: `How can I help?`,
+    a: `There are many ways to help: taking part in conversations, discussions and lectures, and expressing support for the institution and its importance. If you are a Torah scholar (not necessarily a master of its secrets) or hold rabbinic ordination, you are invited to join. You can also help with donations, or by taking charge of matters that need someone to move them forward.`,
+  },
+  {
+    q: `Why do parts of the rabbinic establishment oppose it?`,
+    a: [
+      `The rabbinic establishment, as in every generation, is by its very nature, out of the experience of generations, conservative in its approach to innovations, and so the idea of renewal is hard to establish within it.`,
+      `The leading rabbis usually belong to some rabbinic establishment and earn their living from it. Such an establishment will be seen as superfluous if the public embraces the idea that there is a Sanhedrin. The development of the Sanhedrin, even against its own wishes, threatens every rabbinic establishment with being made unnecessary, and so threatens the livelihood of the rabbis who belong to them.`,
+      `Opposition to establishing the Sanhedrin was already seen about a hundred years ago, when an attempt was made to renew it; the man behind that attempt foresaw that there would be opposition. Another serious problem is that there are key figures in the Judaism of our generation whose standing is close to that of the Sanhedrin. With the Sanhedrin established, even if they join it, their standing would be diminished, since their halachic decisions would not always be accepted and might even face criticism.`,
+      `The problem of the standing of the great men of the generation was already known in the days of the sages, as seen in the attitude of the Bnei Beteira to Hillel's appointment as Nasi, and as told in Avot DeRabbi Natan (version A, chapter 10): "He used to say: whoever would have told me, before I entered this high office, 'Enter,' I would have wanted to bring him down to his death. Now that I have entered it, whoever tells me 'Step down from it,' I would want to pour a kettle of boiling water over him. For high office is hard to rise to, and just as it is hard to rise to, so it is hard to step down from."`,
+    ],
+  },
+  {
+    q: `Isn't it the Messiah's role to appoint the Sanhedrin?`,
+    a: `The opposite. From tractate Eruvin we know that Elijah the Prophet will come to the Sanhedrin before he reveals himself (to receive confirmation that he is Elijah the Prophet), and he will precede the Messiah. The Rambam wrote so as well, at the opening of his commentary on tractate Sanhedrin.`,
+  },
+];
+
+const asList = (a: string | string[]) => (Array.isArray(a) ? a : [a]);
+const schema = {
+  '@type': 'FAQPage',
+  inLanguage: 'en',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: asList(f.a).join('\n\n') },
+  })),
+};
+---
+
+<Layout
+  title="Frequently Asked Questions About the Renewal of the Sanhedrin"
+  crumb="FAQ"
+  description="Why do we need a Sanhedrin in our generation? What is its authority, who appoints it, which rabbis support it, and why do some oppose it? Answers to common questions about the renewal of the Sanhedrin."
+  schema={schema}
+  lang="en"
+>
+  <PageHeader
+    title="Frequently Asked Questions"
+    eyebrow="The renewal of the Sanhedrin"
+    lead="Short answers to the questions we hear again and again: why a Sanhedrin is needed today, what its authority is, who heads it and how you can help."
+    lang="en"
+  />
+
+  <div class="container-page py-12 md:py-14">
+    <div class="qa-list max-w-[48rem]">
+      {faqs.map((faq, i) => (
+        <details class="qa-row" id={`q${i + 1}`} open={i === 0}>
+          <summary>
+            <h2 class="font-serif font-bold text-xl md:text-2xl leading-snug">{sentences(faq.q).map((s) => <span class="block">{s}</span>)}</h2>
+            <span class="qa-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="qa-body prose-he">
+            {asList(faq.a).map((para) => <p>{para}</p>)}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-12 max-w-[48rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-serif font-bold text-xl text-navy">Have another question?</p>
+        <p class="text-muted mt-1">Write to us and we will be glad to answer: <a href={`mailto:${SITE.email}`} class="text-navy-mid underline underline-offset-4">{SITE.email}</a></p>
+      </div>
+      <a href={hrefL('en', 'contact')} class="action-link shrink-0">Send a question</a>
+    </div>
+  </div>
+
+  <JoinCta lang="en" />
+</Layout>

@@ -25,6 +25,24 @@
 - [Letter to the British People](https://shablonishay.github.io/Sanhedrin/letter/) (English)
 - [הצהרת נגישות](https://shablonishay.github.io/Sanhedrin/accessibility/)
 
+## English
+
+The whole site is also available in English, page by page (the court's documents themselves are in Hebrew, with English summaries):
+
+- [Home](https://shablonishay.github.io/Sanhedrin/en/)
+- [Rulings & Documents](https://shablonishay.github.io/Sanhedrin/en/rulings/): the court's rulings, calls and proposals, with English summaries, the Hebrew PDFs, and automatic English translations of them (PDF, under /pdfs/en/; the Hebrew original prevails).
+- [The Sanhedrin and Its Meaning](https://shablonishay.github.io/Sanhedrin/en/sanhedrin/)
+- [Why Now](https://shablonishay.github.io/Sanhedrin/en/relevance/)
+- [The Renewal of Semicha](https://shablonishay.github.io/Sanhedrin/en/smicha/)
+- [A Court of 23 in Every City](https://shablonishay.github.io/Sanhedrin/en/small-bet-din/)
+- [Supporting Rabbis](https://shablonishay.github.io/Sanhedrin/en/articles/)
+- [The Sanhedrin in the Weekly Parasha](https://shablonishay.github.io/Sanhedrin/en/parshiot/)
+- [He Who Laughs Last](https://shablonishay.github.io/Sanhedrin/en/tzochek/)
+- [FAQ](https://shablonishay.github.io/Sanhedrin/en/faq/)
+- [About](https://shablonishay.github.io/Sanhedrin/en/about/)
+- [Contact](https://shablonishay.github.io/Sanhedrin/en/contact/)
+- [Accessibility Statement](https://shablonishay.github.io/Sanhedrin/en/accessibility/)
+
 ## עובדות
 
 - הסנהדרין: בית דין של 71 חכמים, שפעל בעם ישראל עד שנת ד'קפ"ה (425 לספירה) לערך, ובוטל בעקבות רדיפות הרומאים.

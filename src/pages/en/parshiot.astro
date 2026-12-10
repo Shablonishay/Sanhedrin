@@ -1,0 +1,559 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinCta from '../../components/JoinCta.astro';
+
+// A paragraph ending in [R] closes with a link to the Rambam quoted once at the top of the page (#rambam),
+// as on the Hebrew page, instead of repeating the same quotation in every parasha.
+const R = 'To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]';
+
+const entries = [
+  {
+    parasha: 'Bereishit',
+    title: 'A small failure for man, a great repair for mankind!',
+    content: [
+      `The first man was forbidden only one thing, and still he failed, and to this day we pay for that mistake... When man is caught in his wrongdoing he does not take responsibility, but shifts it all onto the woman... The question is whether we, as a society, shift responsibility onto our surroundings, or seek to repair at the root the counsel of the primordial serpent, whose aim is that each person sees only his own righteousness, and from that comes division among us.`,
+      `Repairing the division: to repair this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Noach',
+    title: 'Noah: building vessels for the redemption!',
+    content: [
+      `"Noah was a righteous man, perfect in his generations." Noah was chosen to carry on a humanity that had strayed, stumbled and declined. From him were to come descendants who would add light to the world. God promised him that He would bring no more floods on the world, so that Noah and his sons would not despair and hold back from developing the world. Knowing of a future destruction brings despair, paralyzes and prevents growth. A positive outlook has the power to advance and to create; a negative, pessimistic one paralyzes and prevents growth and progress. Do we hold a clear, positive awareness that the redemption is at hand, and that we must therefore build fitting "vessels" for it?`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Lech Lecha',
+    title: 'The deeds of the fathers are a sign for the children!',
+    content: [
+      `"Arise, walk through the land in its length and its breadth, for I will give it to you." Abraham our father is commanded to walk through the Land to teach his descendants after him their bond to the Land in its borders. He did this even though he was still childless, and his descendants entered the Land only hundreds of years later. This teaches you that even for something that seems far off, we must act and make every effort we can to advance it! Today our task is to repair the building of the nation in its land by uniting it, and first and foremost to unite the commands of the Torah, so that they are not contradictory because of the curse of the exile...`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayera',
+    title: 'Sodom: human law without morality!',
+    content: [
+      `Sodom and Gomorrah were a cluster of modern cities, economically established, with material plenty and all the latest developments. They even had an advanced legal system, with laws passed by majority vote. There was a prosecution, a court and law enforcement. Yet the injustice in them cried out to heaven. They tormented orphans and widows and were cruel to the weak and the poor. They lived for pleasure and did abominable deeds, and for this their sentence was to be wiped from the world! Human laws that put the right to pleasure at the top of the order of priorities, that do not take into account the good of society and of all humanity and its continuity, that show mercy to the cruel, end by being cruel to the merciful. We long for the day when justice returns to the seat of judgment, and all the wrongs and abominations that are our lot under the current legal system disappear from the land. Restore our judges as at the first!`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Chayei Sarah',
+    title: 'Neither right nor left, but exalt God!',
+    content: [
+      `"Come, you who are blessed of God, why do you stand outside? I have prepared the house and a place for the camels." Laban speaks of Heaven and presents himself as keeping the mitzva of hospitality in the finest way, but all in order to murder Eliezer and take his money!!! That is this world! The evil inclination comes to a person with all kinds of pretexts that look positive, only to bring him down to the pit!`,
+      `In the political struggles over the leadership of the state, too, the heads of the camps speak of Heaven and cry that all they want is to care for the public. And every time we fall into the trap of the promises, and see that their main concern is their own honor, their own pockets and those close to them. The legal system, too, has lost the public's trust through its corrupt conduct.`,
+      `It is time that we, as believers, return to the only form of government God commanded!! The kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Toldot',
+    title: 'Who is the heir, and who is the next leader?',
+    content: [
+      `"And Isaac trembled with a very great trembling, and said: Who then is he that hunted game..." The meeting between the truth and the error that guided a person all his life opens before him a bottomless pit under ground that until then looked solid. Isaac our father thought that his son Esau was the worthy heir to the blessings, and suddenly discovers that he was wrong, and greatly so! In our day too there is a constant argument over who deserves control and dominance. A day will come when all will understand that dominion belongs to the One who lives forever!`,
+      `In days of eclipse, when right and left fight over the government, it is time that we, as believers, return to the only form of government God commanded!! The kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayetzei',
+    title: 'Reaching goals under fire!',
+    content: [
+      `Jacob our father, despite his complicated and challenging life (a brother who tries to kill him, a deceitful uncle who exploits him, four wives, twelve sons and more), was still called the choicest of the fathers, founded the nation of Israel, and kept his integrity and his bond to the Torah: "Jacob was a simple man, dwelling in tents." A person's greatness is measured by striving toward the goal despite the great challenges in the way! In our day too there are many challenges, and the main goal of our whole generation is to advance the redemption toward a kingdom of priests and a holy nation.`,
+      `In days of eclipse, when right and left fight over the government, it is time that we, as believers, return to the only form of government God commanded!! The kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayishlach',
+    title: 'The way from a dream to reality!',
+    content: [
+      `Following the prophetic dream, Jacob our father returns from Haran to the Land of Israel, equipped with the promise of the Creator: "And You said: I will surely do you good, and make your seed as the sand of the sea, which cannot be counted for multitude."`,
+      `But the meeting with Esau raises fears. Jacob, wholly a simple man dwelling in tents, knows how to act practically for the success of the tense meeting ahead. He prepares for war, divides his children and four wives into two camps, and sees to a respectable gift, besides prayer, which is his craft: "the voice is the voice of Jacob"... Today too, in the generation of redemption, we must act wisely and practically to advance the redemption toward a kingdom of priests and a holy nation. In days of eclipse, when right and left fight over the government, it is time that we, as believers, return to the only form of government God commanded!! The kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayeshev',
+    title: 'Reuben: responsibility for every Jew',
+    content: [
+      `"And he returned to his brothers and said: The child is not there, and I, where shall I go?" Reuben comes back and sees that Joseph is not in the pit, and understands that he has nowhere to return to without his brother. This must be our attitude to every Jew we see, God forbid, far from the way of God and His mitzvot. Like the value of comradeship on the battlefield, which includes carrying a wounded soldier under fire at personal risk, so exactly is our spiritual duty to connect every Jew, pleasantly, to holiness.`,
+      `In days of eclipse, when right and left fight over the government, it is time that we, as believers, take responsibility for leading the return of the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Miketz',
+    title: 'Learning a lesson from a dream!',
+    content: [
+      `The brothers understand the signs and admit that all their entanglement in Egypt comes from the sale of Joseph. At the start of the parasha, Pharaoh too does not ignore a dream that comes twice, and sees it as a sign: "And as for the dream being repeated to Pharaoh twice, it is because the thing is established by God, and God will shortly bring it to pass." Learn a lesson from a dream! The strange reality of our day, with unstable government, elections raised again and again, and a legal system most of the public does not trust, is a clear sign that this is not the way to connect, unite and lead the people of Israel.`,
+      `In days of eclipse, when right and left fight over the government, it is time that we, as believers, take responsibility for leading the return of the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayigash',
+    title: 'I am Joseph: the truth comes to light',
+    content: [
+      `"And Joseph said to his brothers: I am Joseph; is my father still alive? And his brothers could not answer him, for they were terrified before him." The whole conception crumbles in one moment. Everything they thought badly of Joseph turned out to be a terrible mistake! As a nation, too, we have made errors and taken wrong turns, and in one moment the day will come when the sad mistake becomes clear. In the haftara Ezekiel prophesies the future redemption, which is the return to Zion, the ingathering of the exiles and the crowning of the Messiah king from the House of David: "And they shall dwell in the land that I gave to your fathers, they and their children and their children's children forever, and David My servant shall be prince over them."`,
+      `In days of eclipse, when right and left fight over the government, it is time that we, as believers, take responsibility for leading the return of the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Vayechi',
+    title: 'Returning to spiritual sight',
+    content: [
+      `Joseph brings his sons to Jacob our father, whose eyes have grown dim with age, so that he will lay his hands on them and bless them in the order of their birth. But Jacob crosses his hands and places his right hand on the younger and his left on the firstborn. Joseph, seeing things from the side of worldly leadership, tries to correct his father, but Jacob explains that he does this out of a spiritual vision of the future.`,
+      `In days of eclipse, when right and left fight over the government, we understand that we must return to spiritual sight, and not the sight of worldly leadership. The time has come for the return of the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Shemot',
+    title: "Miriam prophesies: redemption in God's ways",
+    content: [
+      `Young Miriam prophesies that a son will be born who will redeem Israel. And then the son is placed in the Nile, to the grief of the father who had hoped for redemption. Later in the parasha Moses comes to redeem, and from the time of his mission the work on the children of Israel only grows heavier... At times one can fall into despair, God forbid, seeing no progress in the process of redemption and everything getting worse. It is precisely out of the delay that salvation comes: out of the Nile Moses rises to royalty. Out of the great suffering and the hard labor, the decree of bondage was shortened and we merited to be redeemed before the time.`,
+      `In days of eclipse, when right and left fight over the government, we understand that we must return to spiritual sight, and not the sight of worldly leadership. The time has come for the return of the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: "Va'era",
+    title: 'Supernatural miracles: a sign for our generation',
+    content: [
+      `In the parasha God brings supernatural plagues on Pharaoh and Egypt, not so that Pharaoh will learn and change his approach, but mainly so that Israel will take to heart that God is above nature and rules over all, and will be ready for the redemption at hand. In the present generation of redemption we have merited to see many supernatural miracles in the revival of the people of Israel in its land, in the return to Zion, the ingathering of the exiles and the building of the Land. On the other hand we see how, incomprehensibly, we go again and again to more elections. None of this is for nothing: it comes to teach us that God returned us to our land not so that we live in it by Greek or Western Christian systems of government and law, but only so that we be a kingdom of priests and a holy nation.`,
+      `This is the time to grow strong in faith and trust, and to act to advance the process of redemption and the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Bo',
+    title: 'The final sorting of good from evil',
+    content: [
+      `"And a mixed multitude also went up with them, and flocks and herds, very much cattle." At the start of the redemption of Israel, a mixed multitude of gentiles joined and went up, whose whole aim was to use the opportunity to better their conditions, and also "very much cattle," the animal soul that craves the material. In time the true face of the mixed multitude is revealed, pushing toward the making of the calf and all the other trials and failures. We are in the generation of redemption, in which there is a final sorting between good and evil, between the animal soul and the spirit of Israel. Hence the bitter disputes against Judaism under slogans of "exclusion," "religious coercion" and the like, so that, God forbid, we will not be a kingdom of priests and a holy nation.`,
+      `This is the time to grow strong in faith and trust, and to act to advance the process of redemption and the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Beshalach',
+    title: 'Not in a maze: leaving the Egypt of the spirit!',
+    content: [
+      `The people of Israel leave Egypt, an ordered and organized kingdom with clear laws and a hierarchy of slaves and taskmasters, for the great desert: dry, wild and open to every wind. Pharaoh sees the opportunity and sets out in pursuit to bring Israel back to the bondage of matter.`,
+      `In our generation the people of Israel left the exile, old established countries, for a new state. Until the one leadership of God becomes clear to us, we are in a maze, trapped between left and right, unable to find our way, changing our opinions with the prevailing wind. And Pharaoh, the evil inclination, is pleased with the confusion and seeks to drive us from the world, from our historic task of being a light to the nations.`,
+      `This is the time to grow strong and act to advance the process of redemption and the only form of government God commanded!! A government with responsibility and mutual guarantee for every Jew: the kingdom of the House of David and the Sanhedrin.`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Yitro',
+    title: 'Criteria for appointing judges',
+    content: [
+      `"And you shall seek out from all the people men of valor, who fear God, men of truth, who hate unjust gain."`,
+      `Today, to our sorrow, the appointment of judges and dayanim in Israel is not made by the criteria Jethro set out...`,
+      `Since the Sanhedrin was dispersed, disputes have multiplied and truth is missing. We have become sects, and each is sure that his way is the truth and the other is simply mistaken...`,
+    ],
+  },
+  {
+    parasha: 'Mishpatim',
+    title: 'Before them, and not before gentile courts',
+    content: [
+      `"And these are the laws that you shall set before them": before them, and not before gentile courts (Gittin 88). God says: these very laws you shall set before them, and not other laws that came from the nations. To our sorrow, the legal system in the State of Israel is based on Ottoman and British laws, Western culture and more... Today some favor solving the wrongs and corruption of the anti-Jewish legal system by appointing new judges with values and national loyalty. But we have learned guidance from the two adjacent parashot. In Parashat Yitro we learned the criteria for appointing worthy judges: God-fearing, hating unjust gain and so on. And in Parashat Mishpatim, the laws of the Torah by which alone they must judge!!! This is the only repair for our sad condition.`,
+      `The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin! To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Terumah',
+    title: 'Will you choose a Sanctuary, or a plague, God forbid?',
+    content: [
+      `"And let them make Me a Sanctuary, that I may dwell among them."`,
+      `The Radak writes on the verse "And God was entreated for the land, and the plague was stayed from Israel": "And in the midrash: all those thousands who fell in the days of David fell only because they did not demand the Temple. And the matter follows all the more: if those in whose days it had not stood, and in whose days it was not destroyed, fell for not demanding it, we, in whose days it stood and in whose days it was destroyed, all the more so..." (Radak on the book of Samuel)`,
+      `The coronavirus plague is spreading and we are again before elections, and even in the camp of Torah observers there is no clear statement and demand to establish the Temple. Meanwhile the other camp speaks freely of its aspiration to build a liberal state like all the nations, without Shabbat and without the sanctity of the family, ruled by the "enlightened" High Court and so on...`,
+      `The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin! To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Tetzaveh',
+    title: 'The breastplate of judgment: love of Israel through justice',
+    content: [
+      `"And Aaron shall bear the names of the children of Israel in the breastplate of judgment upon his heart when he goes into the holy place, for a memorial before God continually." (Exodus 28:29)`,
+      `The names of the children of Israel are set specifically on a garment called the breastplate of judgment: a special name with deep and binding meaning!! On one hand, love of Israel is engraved on the heart of the High Priest; on the other, it comes through a garment of judgment. To this day the whole world speaks of Jewish morality and holds it up as a model of the aspiration to repair the world.`,
+      `Only, to our sorrow, our morality is not yet repaired, as long as the rules of morality are set today in courts that work by the laws of the nations. And the rabbinical courts too, sadly, draw their essence and power from the distant establishment... The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin! To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Ki Tisa',
+    title: 'No leader in Israel? No problem! Choose a golden calf...',
+    content: [
+      `The people of Israel fail with the golden calf on the advice of the mixed multitude. They feel they must have a leader at their side, and for that they are ready to betray the commands they were given in the Ten Commandments, and appoint a golden calf that is indeed beautiful, impressive and costly, but is an empty vessel, without Torah and mitzvot...`,
+      `"And God plagued the people, because they made the calf, which Aaron made."`,
+      `In the haftara too, Elijah the prophet, the herald of the redemption, rebukes the people: how long will you limp between two opinions...`,
+      `When will we understand all the signs? The repeated elections that decide nothing, and the plague that came in the form of a crown, show that there is none besides Him, and that our one leadership is the kingdom of the House of David with the Sanhedrin beside it.`,
+      `The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin. To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Vayakhel-Pekudei',
+    title: 'The Mishkan is complete: preparing for permanence',
+    content: [
+      `In a good hour, the work of building the Mishkan is completed in the parasha. It is the temporary holy place until Israel merits a permanent place.`,
+      `As it says in the Song at the Sea: "Until Your people pass over, God, until the people You have acquired pass over. You will bring them in and plant them on the mountain of Your inheritance, the place You have made for Your dwelling, God, the Sanctuary that Your hands have established."`,
+      `Thank God, we have merited to reach the promised Land. But is the matter on the public agenda???`,
+      `Is there a public and religious rallying around it, placing this command in its vision and at the top of its concerns and on the agenda, or are we sunk in a constant struggle for survival against all who hold it back...`,
+      `Our generation, the generation of redemption, must be focused on the goal of advancing the process of redemption.`,
+      `The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin. To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Vayikra',
+    title: 'I admit that I was wrong!',
+    content: [
+      `This Shabbat we read about the offerings brought by a community that erred in halacha, by sages who did not rule correctly, and the crowning example: a prince who sinned!!!`,
+      `The sages expound the change of wording and the added word "asher" in the case of the prince: fortunate (ashrei) is the generation whose prince admits his mistake and brings an offering for it!`,
+      `It is not to be taken for granted, when one is in a position of influence, to admit failure, to admit a mistake...`,
+      `On one hand we are in the generation of redemption, and thank God there is much progress for the good! On the other, we have reached a hard situation in our generation: loss of values, adopting the abominations of the nations, harm to the sanctity of the family, to kashrut, to Shabbat, and other mistakes...`,
+      `In our generation, the generation of redemption, we must be focused on the goal of advancing the process of redemption. The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin!`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Tzav / Pesach',
+    title: 'A Haggada, not a legend!',
+    content: [
+      `On Saturday night we will recline around set tables in the Holy Land and celebrate our freedom. Is that enough for us?! We still have no Temple and no kingdom of the House of David... For 2,000 years Jews celebrated the Seder night in exile and sang "Next year in Jerusalem rebuilt!"`,
+      `Until about 120 years ago this looked to many like a mere cliché, with no hold on reality. The Turks ruled the Land and Jews were not allowed to buy and build in it. We merited it: the "madmen" and dreamers of a Hebrew state succeeded, and it is no legend!`,
+      `Have we finished our part in the redemption with that?!`,
+      `Our generation, the generation of redemption, must be focused on the goal of advancing the process of redemption. The only form of law and government God commanded is the kingdom of the House of David and the Sanhedrin!`,
+    ],
+  },
+  {
+    parasha: 'Shemini',
+    title: 'The Temple service: a return to Zion',
+    content: [
+      `"And Moses said to Aaron: Draw near to the altar and offer your sin offering and your burnt offering, and make atonement for yourself and for the people..."`,
+      `The role of the altar is to atone, to remove wrath from Israel and to increase peace in all the worlds. While we were in exile under the yoke of the nations, the altar service was withheld from us, and out of the needs of the hour we kept "let our lips stand in place of the bulls." Today, with our return to the Holy Land, the command returns to restore the service of the Temple and the altar for atonement.`,
+    ],
+  },
+  {
+    parasha: 'Tazria-Metzora',
+    title: 'Out of the straits: uncovering the treasure',
+    content: [
+      `In the parasha we read of a house in which signs of affliction appear again and again, until there is a command to tear it down to its foundation. The sages say this was a kindness God did with us, so that we would find the treasures the Canaanites had hidden in their houses. Even when the situation looks hard and the house is already in ruins, this is the time to uncover the treasure. In our day, out of the world crisis and the grave fear for the peace of the people and the world, let us turn inward to solve the matter at its root: a Temple that protects the whole world, atones and brings blessing to all. Out of the straits and the disruption of order, let us call in the name of God, connect to the Divine will, and not settle for temporary substitutes created in the cursed exile.`,
+      `The only service of God we were commanded is the service of the Temple. The only law and government God commanded are the kingdom of the House of David and the Sanhedrin! To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Acharei Mot-Kedoshim',
+    title: 'Take off the mask!',
+    content: [
+      `"Molten gods (elohei masecha) you shall not make for yourselves!"`,
+      `Two parashot that deal with the holiness of Israel in practice: the holiness of life, of the family and of the bond between husband and wife. And in summary, the Torah warns of our duty to keep the laws of God and to avoid the abominations for which the Land vomited out its gentile inhabitants.`,
+      `Every judgment made in Israel today rests on a person's freedom to do as he pleases, even to commit grave abominations.`,
+      `Supporting this system, and looking only for ways to improve it from a national angle or by appointing people with values, is as far as east from west from the command of the Creator and from His will that all the laws and judgments of the Torah be applied!! Take off the mask! Believing Jews must demand and advance only the Sanhedrin! As long as we give our approval to this legal system, we are partners in the abominations it permits!`,
+      R,
+    ],
+  },
+  {
+    parasha: 'Emor',
+    title: 'The hidden things belong to the Lord our God!',
+    content: [
+      `At the start of the parasha we learn of the duty of the kohanim to guard themselves from becoming impure through the dead.`,
+      `As is well known, the whole matter of impurity and purity is a decree we have no understanding or explanation of; its reason is hidden from us. This is the point of difference between a Divine Torah, which has commands we do not understand, and human laws, which are logical and expected.`,
+      `As the Rebbe of Kotzk said: "In no way would I want to serve a God whose ways I could understand with the mind of one born of woman..."`,
+      `Today, when every attempt to lead runs into difficulty, our eyes are lifted to the leadership of God as He commanded in His Torah. To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Behar-Bechukotai',
+    title: 'The miracles of our generation are not for nothing!',
+    content: [
+      `"And if you shall say: What shall we eat in the seventh year...?"`,
+      `In our parasha the Torah deals with the obvious question that follows the command of shemitta: what will we eat in the shemitta year??? And the Torah answers: open your eyes! Already in the year before shemitta the crop was tripled. Take note: there is success beyond nature!!!`,
+      `The Torah strengthens our trust in keeping this hard mitzva by having us see reality clearly! This is the way to face all the difficulties of keeping the mitzvot of the Torah: to see the successes and the Divine providence, and draw from them the strength to keep the mitzva.`,
+      `After two thousand years of exile we returned to our land. We faced many armies of enemies, long established and organized, and by God's kindness we prevailed. All this comes to teach us that the Creator is with us in the process of redemption.`,
+      `To advance this process in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Bamidbar',
+    title: 'An ordered system: a role for every tribe',
+    content: [
+      `In this parasha we see the importance of the ordered system of the people of Israel. The tribes are counted and placed by their banners in fixed places, and there are the Levites and the kohanim, who come in place of every firstborn of Israel. The whole nation is built in exact order and planning, to succeed in the great goal: "This people I formed for Myself; they shall tell My praise."`,
+      `And when everyone wants to lead and changes the arrangements, confusion and disorder, material and spiritual, follow of themselves. To return to our role and to the right order, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Naso',
+    title: 'The priestly blessing: Divine light in human life',
+    content: [
+      `In our parasha comes the priestly blessing, which brings the Divine light into human life and brings it to wholeness and peace!`,
+      `The Vilna Gaon said again and again all his days that for two things he would set aside his Torah study and prayer and travel through the cities of Israel to rouse and repair them: the priestly blessing, that the kohanim should lift their hands every day, and the second, the annulment of the ban of Rabbeinu Gershom, unlike the practice in his country. And through both of them the redemption would come.`,
+      `And today, thank God, we have merited to be in the Holy Land, where the priestly blessing is said every day. To return to our role and to the right order, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: "Beha'alotcha",
+    title: 'I cannot bear it alone: establishing the Sanhedrin!',
+    content: [
+      `In the parasha the rabble crave meat and are not content with the tasty manna. Moses our teacher despairs of the situation and no longer wants to lead the people. Before God sends the quail, He gives a root solution to the situation: to losing the way, to the people's cravings and to the despair of the leadership.`,
+      `"I cannot bear all this people alone, for it is too heavy for me... And God said to Moses: Gather to Me seventy men..."`,
+      `Establishing the Sanhedrin is the solution to this whole situation. As then, so today, we must act to renew the Sanhedrin as God commanded in our parasha.`,
+      `And from there we will act toward the purpose of our return to Zion: a king from the House of David with the Sanhedrin beside him, judging and guiding the people. To return to our role and to the right order, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Shelach',
+    title: 'Lack of faith: weeping for generations',
+    content: [
+      `"Do not fear the people of the land, for they are bread for us; their shade has departed from them, and God is with us; do not fear them."`,
+      `The spies feared the people of the land: fear of the nations. And in our day, fear of people whose views are far from the Torah.`,
+      `The spies looked with shallow eyes, cut off from the whole Divine process that overturned all the orders of nature to redeem Israel from Egypt.`,
+      `Instead of strengthening Israel in faith, they chose to weaken, to sow fear, to harm the process of redemption toward the promised Land, and to cause weeping for generations on the Ninth of Av!`,
+      `To repair, to connect and to advance the process of redemption, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Korach',
+    title: 'All the congregation are holy, so why do you raise yourselves up?',
+    content: [
+      `Korach tried, on his own, to create a new order in the leadership of Israel. The way he chose was to blur boundaries and use slogans of social equality.`,
+      `From our long experience, from then until our day, a leadership that is not according to the will of God is dangerous and leads to the edge of the abyss.`,
+      `To our sorrow, today there is no united leadership! Even among the Torah sages there is much criticism of one another's leadership and no agreement. The one Torah becomes many Torahs... and instead of uniting and bringing the redeemer, people look for substitute leadership.`,
+    ],
+  },
+  {
+    parasha: 'Chukat',
+    title: 'Shall we bring forth water for you out of this rock??',
+    content: [
+      `The rock, inanimate matter, understands when it is spoken to! And Moses and Aaron, the greatest of the generation, fail and strike it, and are punished for it.`,
+      `"Because you did not believe in Me, to sanctify Me... therefore you shall not bring this congregation into the land that I have given them."`,
+      `To merit entering the promised Land and inheriting it requires strong faith and the sanctification of God's name, and even Moses and Aaron were denied entry because of the weakness they showed.`,
+      `Have we, in the generation of redemption, taken this failure to heart? Are we filled with faith that even the rock will give water when spoken to, that the whole world of nature and matter is made for our needs, and that if there are delays it is because of our lack of faith?...`,
+      `We are at the end of the road to redemption. Are we filled with the understanding that the redemption must be advanced??`,
+    ],
+  },
+  {
+    parasha: 'Balak',
+    title: 'Self-fulfillment or national responsibility?',
+    content: [
+      `The midrash says: "There has not arisen a prophet since in Israel like Moses: in Israel none arose, but among the nations one did arise. And who? Balaam."`,
+      `The wicked Balaam receives great powers from God, but uses his powers for money, honor and the fulfillment of his desires.`,
+      `We have been given mighty powers; the question is what we do with them. Do we understand that power is meant to advance a higher goal, like Moses, who used his powers by God's command and set himself aside for the mission and for giving: to bring Israel out of Egypt and give them the Torah? Balaam, by contrast, put himself at the center and was busy advancing his own standing and desires.`,
+      `Many bodies perpetuate the exile and hold back unity: a Sephardi rabbi and an Ashkenazi rabbi, a Chassidic beit din, a communal beit din and so on... They have lost national responsibility and forgotten that the one will of God is the establishment of the Sanhedrin, and that it is the one solution: a united Torah leadership!`,
+    ],
+  },
+  {
+    parasha: 'Pinchas',
+    title: 'Let God appoint a man over the congregation: a leader for our generation!',
+    content: [
+      `In the parasha Moses is told that his life is ending, and he asks of God:`,
+      `"Let God, the God of the spirits of all flesh, appoint a man over the congregation, who will go out before them and who will come in before them..."`,
+      `And the question is asked: why does Moses use the title "God of the spirits" and not "God of our fathers" and the like?`,
+      `Already then, Moses faced various foreign spirits that "cooled" the people, and saw the need for a leadership with a backbone: a leadership that draws its strength from God and His Torah and does not bend to changing fashions which, in the name of pluralism, liberalism and permissiveness, threaten to destroy the vineyard of Israel. Today, in the complex reality after the exile, what is left for us is to unite around the highest Torah authority, which unites Israel and issues one clear ruling for the people of Israel: an authority that can act freely and draws its standing from halacha, and not from secular institutions...`,
+    ],
+  },
+  {
+    parasha: 'Matot',
+    title: 'Those who handle the Torah did not know Me!',
+    content: [
+      `"And Moses was angry with the officers of the army, the captains of thousands and the captains of hundreds, who came from the campaign of war."`,
+      `Rashi: "And Moses was angry with the officers of the army": those appointed over the army, to teach you that all the corruption of a generation depends on its great men, who have the power to protest.`,
+      `Moses our teacher shows no favor and puts the great and important men of the generation in their place over their sparing the lives of the Midianite women who had made Israel stumble.`,
+      `The one body that can unite halacha and rule truly on the laws of God without fear is the Sanhedrin, which we were commanded to establish!! And all the great men and leaders in Israel must advance this.`,
+      `To repair, to connect and to advance the process of redemption, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Devarim',
+    title: 'Restore our judges!',
+    content: [
+      `"How (eicha) can I alone bear your trouble, your burden and your strife?"`,
+      `Parashat Devarim is always read close to the Ninth of Av. The parasha mentions the word "eicha," which recalls the book of Lamentations (Eicha) and the destruction. The link is no accident: in the secret of the destruction lies the solution. And the solution is in the next verse: "Take for yourselves wise and understanding men, known among your tribes, and I will make them heads over you": a command to establish a Sanhedrin.`,
+      `And the prophet Isaiah reinforces it in the haftara, speaking of the process of redemption:`,
+      `"I will restore your judges as at the first, and your counselors as at the beginning; afterward you shall be called the city of righteousness, the faithful city. Zion shall be redeemed with justice, and her returnees with righteousness!"`,
+    ],
+  },
+  {
+    parasha: "Va'etchanan",
+    title: 'Do not add and do not take away: one Torah!',
+    content: [
+      `"And now, Israel, listen to the statutes and to the laws that I teach you... You shall not add to the word that I command you, nor take away from it..."`,
+      `Throughout the years of exile, different communities had to add local enactments, made under the constraints of life under gentile rule, and often to rule on halacha even without outstanding sages.`,
+      `Today we have gathered from all the exiles and returned to the Land, and now the differences are visible, and the one Torah we received has become many Torahs. Only the Sanhedrin will unite the people and the Torah.`,
+    ],
+  },
+  {
+    parasha: 'Eikev',
+    title: 'Do not fear them: remember well!',
+    content: [
+      `"If you say in your heart: These nations are more than I, how can I dispossess them? You shall not fear them; you shall remember well..."`,
+      `Fears and worries keep a person from changing the existing situation, and reveal his lack of faith and trust in God.`,
+      `Such a person also does not believe in himself, that he can change what exists.`,
+      `Worries and fears make us forget who we are: what we are, and who is always with us.`,
+      `Today we have gathered from all the exiles and returned to the Land, as the prophets promised. To repair, to connect and to advance the process of redemption, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: "Re'eh",
+    title: 'To act, to strive and to advance our longing for the Temple!',
+    content: [
+      `To act, to strive and to advance our longing for the Temple, or to ignore it?!`,
+      `"To His dwelling place you shall seek, and there you shall come."`,
+      `In our parasha comes the command to serve God and bring offerings specifically in the chosen place, which, as is known, is the Temple in Jerusalem!`,
+      `With our return to Zion in our generation, the command returns to build a Temple and to offer sacrifices in it to God, blessed be He!`,
+      `In today's reality it is hard to think about this, when the heads of government and the parties (even the Chareidi ones...) fear the media... Just as with every command of settling the Land we act and do not wait for the complete redemption, so we must act to restore the Temple.`,
+      `To repair, to connect and to advance the process of redemption, we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Shoftim',
+    title: 'Do not turn aside, to the right or to the left!',
+    content: [
+      `"According to the Torah that they shall teach you, and according to the judgment that they shall tell you, you shall do; you shall not turn aside from the word that they declare to you, to the right or to the left."`,
+      `Because of our sins, in the period before the destruction, the Sanhedrin went into exile from its place until it ceased to exist, and we went out to a hard exile.`,
+      `We have merited, after two thousand years of exile, to return to our land, and now all the halachic differences float to the surface, at times creating barriers and even leading to discrimination...`,
+      `We are obligated to listen to the decision of the sages as they instruct us. The Torah is precise in its wording, saying "according to all that they teach you," in the plural, and not as each rabbi teaches you separately...`,
+      `The solution and the repair are found only in one clear Torah! To advance this in our generation we need the guidance and the halacha set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Ki Teitzei',
+    title: 'Do not dig in the past: look to the future!',
+    content: [
+      `"If a man has two wives... then on the day that he gives his sons what he has as an inheritance, he may not make the son of the beloved the firstborn ahead of the son of the hated, who is the firstborn."`,
+      `In our parasha the Torah commands us, at the moment of truth, to leave old quarrels aside: not to dig in the past, but to look to the future, to the next generation, the children!`,
+      `Our generation, the generation of redemption, gathered from all the exiles, has a responsibility to repair baseless hatred and to unite the people around one Torah, and we must not get stuck in the past of the exile.`,
+      `The solution and the repair are found only in one clear Torah! As set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Ki Tavo',
+    title: 'You will go mad from the sight of your eyes!',
+    content: [
+      `"And you shall be driven mad by the sight of your eyes that you shall see."`,
+      `"The stranger who is among you shall rise above you higher and higher, and you shall come down lower and lower... he shall be the head, and you shall be the tail..."`,
+      `After two thousand years of exile, and facing Arab terror from within and without, the establishment and the legal system give our enemies priority. They encourage every possible lewdness and licentiousness. What was once abominable and detestable has become popular.`,
+      `A hard and mad reality in the generation of redemption!`,
+      `In this parasha great blessings are promised! But they depend on keeping the commands and the laws of the Creator.`,
+      `The solution and the repair are found only in one clear Torah! As set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Nitzavim',
+    title: 'The hidden things belong to God, and the revealed to us and our children!',
+    content: [
+      `"The hidden things belong to the Lord our God, and the revealed things belong to us and to our children forever, to do all the words of this Torah!"`,
+      `The sages say that from the time of entering the Land we have mutual responsibility, and a duty that the court of the Sanhedrin judge the revealed wrongdoing and enforce the laws of God!`,
+      `Two thousand years have passed since we left the Land, in which we lost the ability to apply God's commands and to be guarantors and responsible that all of Israel live by them.`,
+      `Now that we have returned to the Land, this obligation, which we read of this Shabbat in our parasha, returns!`,
+      `The solution and the repair are found only in one clear Torah! As set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: 'Vayelech',
+    title: 'Every generation and its tasks: now our turn has come!',
+    content: [
+      `"And he said to them: I am a hundred and twenty years old today; I can no longer go out and come in"...`,
+      `Moses our teacher completes his role and his mission. He stood up to Pharaoh and brought Israel out of Egypt, gave them the Torah and led them in the desert forty years, until the entry into the promised Land.`,
+      `Now he passes the scepter of leadership to the next leader, who will conquer the Land and divide it among the tribes.`,
+      `Every generation has its tasks. Until today our Torah leadership has helped establish our hold on the Holy Land after two thousand years of exile; now the next stage has come in the redemption of Israel, as promised by the prophets.`,
+      `The solution and the repair are found only in one clear Torah! As set out by the Rambam [R]`,
+    ],
+  },
+  {
+    parasha: "Ha'azinu",
+    title: 'The song of Ha\'azinu: a testimony for the generations',
+    content: [
+      `"Give ear, O heavens, and I will speak; and let the earth hear the words of my mouth." Moses sums up the history of the people of Israel in a song: the coming exile, the suffering, and in the end, the redemption.`,
+      `"When He sees that their power is gone, and there is none shut up or left": when God sees that we are helpless and have no leadership, then He will step in. The Sanhedrin is the tool in our hands to walk toward the redemption.`,
+    ],
+  },
+];
+
+const slug = (name: string) => name.toLowerCase().replace(/'/g, '').replace(/[\s/]+/g, '-').replace(/-+/g, '-');
+const bookStarts = [
+  { book: 'Genesis', he: 'Bereishit', first: 'Bereishit' },
+  { book: 'Exodus', he: 'Shemot', first: 'Shemot' },
+  { book: 'Leviticus', he: 'Vayikra', first: 'Vayikra' },
+  { book: 'Numbers', he: 'Bamidbar', first: 'Bamidbar' },
+  { book: 'Deuteronomy', he: 'Devarim', first: 'Devarim' },
+];
+const starts = bookStarts.map((b) => entries.findIndex((e) => e.parasha === b.first));
+const books = bookStarts.map((b, i) => ({
+  ...b,
+  id: `book-${b.book.toLowerCase()}`,
+  items: entries.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : entries.length),
+}));
+---
+
+<Layout
+  title="The Sanhedrin in the Weekly Parasha: a Torah Thought"
+  crumb="The Sanhedrin in the Weekly Parasha"
+  description="A Torah thought for every weekly parasha, from Bereishit to Ha'azinu, connecting the parasha to the renewal of the Sanhedrin and to one Torah leadership for the people of Israel."
+  lang="en"
+>
+  <PageHeader
+    title="The Sanhedrin in the Weekly Parasha"
+    eyebrow="Torah thoughts"
+    lead="Every weekly parasha holds a hint or a lesson about the renewal of the Sanhedrin and one Torah leadership for the people of Israel. A short Torah thought for each parasha."
+    lang="en"
+  >
+    <nav class="flex flex-wrap gap-2 mt-7" aria-label="Books of the Torah">
+      {books.map((b) => <a href={`#${b.id}`} class="btn btn-sm btn-ghost-light">{b.book}</a>)}
+    </nav>
+  </PageHeader>
+
+  <div class="container-page py-12 md:py-14 space-y-12">
+    <section id="rambam" class="scroll-mt-24 border-y border-line py-8">
+      <p class="tag mb-3">The halachic foundation of every parasha</p>
+      <blockquote class="font-serif text-xl md:text-2xl leading-relaxed text-navy">
+        "Israel were commanded three mitzvot when they entered the Land: to appoint a king over them, as it says 'You shall surely set a king over you'; to cut off the seed of Amalek; and to build the Chosen House... A king is not appointed at first except by a court of seventy-one and a prophet."
+      </blockquote>
+      <p class="text-muted text-sm mt-3">Rambam, Laws of Kings and Their Wars 1:1–3</p>
+    </section>
+
+    {books.map((b) => (
+      <section id={b.id} class="scroll-mt-24">
+        <h2 class="section-title mb-5">{b.book} <span class="text-muted font-normal text-xl">({b.he})</span></h2>
+        <div class="qa-list">
+          {b.items.map((entry) => (
+            <details class="qa-row scroll-mt-24" id={slug(entry.parasha)}>
+              <summary>
+                <span class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span class="tag w-36 shrink-0">{entry.parasha}</span>
+                  <h3 class="font-serif font-bold text-lg text-navy leading-snug">{entry.title}</h3>
+                </span>
+                <span class="qa-mark" aria-hidden="true"></span>
+              </summary>
+              <div class="qa-body prose-he max-w-[44rem] sm:ps-[10.25rem]">
+                {entry.content.map((para: string) => {
+                  if (!para.endsWith('[R]')) return <p>{para}</p>;
+                  const before = para.slice(0, -3).trim();
+                  return (
+                    <p>
+                      {before}: <a href="#rambam" class="text-navy-mid font-semibold underline underline-offset-2 decoration-gold-light hover:decoration-navy-mid">"Israel were commanded three mitzvot when they entered the Land..."</a> (Laws of Kings 1).
+                    </p>
+                  );
+                })}
+                <p class="font-serif font-bold !text-navy text-lg">Only a Sanhedrin will unite the halacha and the people!</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="text-center py-4">
+      <p class="text-gold text-xs tracking-[0.6em] mb-6" aria-hidden="true">◆ ◆ ◆</p>
+      <p class="verse text-navy max-w-2xl mx-auto">"Restore our judges as at the first, and our counselors as at the beginning, and reign over us, You alone, speedily."</p>
+      <p class="text-muted text-sm mt-3">From the Amidah prayer</p>
+    </section>
+  </div>
+
+  <JoinCta lang="en" title="A Torah Thought Every Friday" text="Join the updates group and receive the Torah thought on the weekly parasha straight to WhatsApp (in Hebrew)." />
+</Layout>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { BASE, href, learnLinks, studyLinks } from '../data/site';
+import { BASE, href, hrefL, learnLinks, studyLinks } from '../data/site';
 ---
 
 <Layout title="העמוד לא נמצא" description="העמוד שחיפשתם לא נמצא באתר סנהדרין לישראל." noindex>
@@ -13,6 +13,7 @@ import { BASE, href, learnLinks, studyLinks } from '../data/site';
         <a href={BASE} class="btn btn-light">לעמוד הראשי</a>
         <a href={href('rulings')} class="btn btn-ghost-light">פסיקות ומסמכים</a>
       </div>
+      <p lang="en" dir="ltr" class="text-white/70 mt-8">Page not found. <a href={hrefL('en')} class="text-gold-light underline underline-offset-4">Go to the English home page</a></p>
     </div>
   </section>
   <div class="container-page py-12">
