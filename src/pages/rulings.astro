@@ -10,6 +10,15 @@ function getYouTubeEmbedUrl(url) {
 // every entry needs a unique id: field — used for the #hash share links
 const rulings = [
   {
+    id: 'aliyah-call-5787',
+    title: 'קריאת הסנהדרין לעלות מיידית לארץ ישראל',
+    date: 'כ"ז בכסליו ה\'תשפ"ז',
+    file: base + 'pdfs/call-aliyah-5787.pdf',
+    article: 'https://israel365news.com/423318/sanhedrin-calls-on-every-jew-in-exile-to-come-home-now-this-may-be-the-last-chance/',
+    articleLabel: 'כתבה באנגלית ב-Israel365 News ↗',
+    type: 'קריאה',
+  },
+  {
     id: 'shofar-rosh-hashana',
     title: 'פסיקת בית הדין בנושא: תקיעת שופר בראש השנה בשבת ה\'תשפ"ז',
     date: 'ד\' באלול ה\'תשפ"ו',
@@ -130,7 +139,17 @@ const letters = [
               </div>
             </div>
 
-            <div class="flex items-center justify-end gap-2 mt-3">
+            <div class="flex flex-wrap items-center justify-end gap-2 mt-3">
+              {ruling.article && (
+                <a
+                  href={ruling.article}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-xs text-[#003f87] border border-[#003f87] rounded px-2.5 py-1 hover:bg-[#003f87] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  {ruling.articleLabel || 'כתבה ↗'}
+                </a>
+              )}
               <a
                 href={primaryHref}
                 target="_blank"
