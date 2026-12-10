@@ -36,7 +36,7 @@ export const rulings: Ruling[] = [
     date: 'ד\' באלול ה\'תשפ"ו',
     isoDate: '2026-08-17',
     type: 'פסיקה',
-    summary: 'פסיקת בית הדין בשאלת תקיעת השופר כשראש השנה חל בשבת.',
+    summary: 'פסיקת בית הדין, בסרטון, בשאלת תקיעת השופר בראש השנה ה\'תשפ"ז, שחל בשבת.',
     video: 'https://youtu.be/FM1-7lE2wO4',
   },
   {
@@ -45,7 +45,7 @@ export const rulings: Ruling[] = [
     date: 'כ"ח בתמוז ה\'תשפ"ו',
     isoDate: '2026-07-13',
     type: 'פסיקה',
-    summary: 'אזהרת בית הדין בעקבות התעצמות טורקיה וכניסתה לסוריה.',
+    summary: 'על פי הברית "ואברכה מברכיך ומקללך אאור", בית הדין מזהיר שאם העם הטורקי ילך אחר מנהיג שמבקש להשמיד את מדינת ישראל, ישלם מחיר כבד. לאומות העולם: מי שמברך את ישראל מתברך, ומי ששומר שבע מצוות בני נח נמנה עם חסידי אומות העולם.',
     note: 'הפסיקה משולבת בגוף כתבה באנגלית באתר Israel365 News',
     link: 'https://israel365news.com/419611/turkeys-f-35-push-its-march-into-syria-and-the-sanhedrins-warning-whoever-curses-israel-will-be-cursed/#:~:text=The%20full%20ruling%2C%20issued%20by%20the%20Sanhedrin%E2%80%99s%20sitting%20court%2C%20reads%20as%20follows%3A',
   },
@@ -55,6 +55,7 @@ export const rulings: Ruling[] = [
     date: 'ה\' במרחשוון ה\'תשפ"ו',
     isoDate: '2025-10-27',
     type: 'פסיקה',
+    summary: 'בית הדין רואה בשחרור החטופים התגשמות נבואה, וקורא לעצרות שמחה עם החטופים ולעלייה לירושלים בשמחה עם עניים, יתומים ואלמנות. עוד מורה בית הדין לממשלה להחיל ריבונות ישראלית על חבל עזה, ולמערכות השלטון להוציא להורג מחבלים רוצחים.',
     file: asset('pdfs/ruling-hostages.pdf'),
   },
   {
@@ -63,17 +64,24 @@ export const rulings: Ruling[] = [
     date: 'ז\' באייר ה\'תשפ"ה',
     isoDate: '2025-05-05',
     type: 'הצעה',
+    summary: 'הוצאת ילדים ממשפחתם רק כמוצא אחרון, אחרי ליווי וסיוע למשפחה. ההצעה דורשת תסקיר של שלושה עובדים סוציאליים לפחות, ועדת החלטה שבה יושבים גם נציגי המשפחה והקהילה, שמיעת רצון הילדים, ועדיפות למסירתם לקרובי משפחה או למשפחה מהקהילה.',
     file: asset('pdfs/proposal-youth-law.pdf'),
   },
   {
     id: 'aharon-hacohen-day',
-    title: 'פסיקת בית הדין בנושא: יום אהרן הכהן',
+    title: 'פסיקת בית הדין בנושא: בקשת מלכות הקדוש ברוך הוא (לקראת יום פטירת אהרן הכהן)',
     date: 'כ"ה בתמוז ה\'תשפ"ד',
     isoDate: '2024-07-31',
     type: 'פסיקה',
+    summary: 'לקראת ראש חודש אב, יום פטירת אהרן הכהן אוהב השלום, בית הדין מבקש מכל יהודי להודות על קיבוץ הגלויות, לראות את הטוב שבעם ישראל, לברך זה את זה בעין טובה ולבקש את מלכות ה\', מראש חודש אב ועד ט"ו באב.',
     file: asset('pdfs/ruling-aharon-cohen.pdf'),
   },
 ];
+
+/** Title for display: the tag already says it's a ruling, so drop the formal prefix. */
+export function displayTitle(title: string): string {
+  return title.replace(/^פסיקת בית הדין בנושא:\s*/, '');
+}
 
 export type Letter = { id: string; title: string; desc: string; file: string; lang?: 'he' | 'en' };
 

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const updated = `ל' בכסליו ה'תשפ"ז (10 בדצמבר 2026)`;
+---
+
+<Layout
+  title="הצהרת נגישות"
+  crumb="הצהרת נגישות"
+  description="הצהרת הנגישות של אתר סנהדרין לישראל: התאמות הנגישות שבוצעו באתר, מגבלות ידועות ודרכי פנייה בנושאי נגישות."
+>
+  <PageHeader
+    title="הצהרת נגישות"
+    crumb="הצהרת נגישות"
+    lead="אנחנו רוצים שכל אדם יוכל לקרוא את האתר ולהשתמש בו, כולל אנשים עם מוגבלות. כאן מפורט מה עשינו, מה עדיין חסר, ואיך פונים אלינו."
+  />
+  <div class="container-page py-12 md:py-14">
+  <div class="doc">
+
+    <div class="card card-pad">
+      <h2 class="card-title">רמת הנגישות</h2>
+      <p class="body-text">
+        האתר נבנה בהתאם להנחיות הנגישות לתכני אינטרנט WCAG 2.1 ברמה AA, ובהתאם לתקן הישראלי ת"י 5568 ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.
+      </p>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">התאמות שבוצעו באתר</h2>
+      <ul class="body-text list-disc pr-5 space-y-2 marker:text-gold">
+        <li>ניווט מלא במקלדת, עם סימון בולט של הרכיב שבפוקוס, וקישור "דילוג לתוכן" בראש כל עמוד.</li>
+        <li>מבנה כותרות היררכי ותגיות מבנה (כותרת, ניווט, תוכן ראשי, כותרת תחתונה) לקוראי מסך.</li>
+        <li>ניגודיות צבעים העומדת ביחס של 4.5:1 לפחות לטקסט רגיל.</li>
+        <li>טקסט חלופי לתמונות בעלות תוכן, ותמונות קישוטיות מוסתרות מקוראי מסך.</li>
+        <li>שדות הטופס מסומנים בתוויות, והודעות שגיאה מוקראות לקוראי מסך.</li>
+        <li>האתר מותאם לתצוגה בטלפון ובמחשב, ומאפשר הגדלת טקסט עד 200% ללא אובדן תוכן.</li>
+        <li>אנימציות מושבתות אצל מי שהגדיר במכשירו העדפה לתנועה מופחתת.</li>
+        <li>שפת כל עמוד מוגדרת, וכיוון הטקסט מותאם לעברית ולאנגלית.</li>
+      </ul>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">מגבלות ידועות</h2>
+      <p class="body-text mb-3">
+        חלק ממסמכי בית הדין מתפרסמים כקובצי PDF סרוקים, שאינם נגישים במלואם לקוראי מסך. לכל פסיקה מצורף באתר תקציר בטקסט רגיל, ואנחנו פועלים להנגיש את המסמכים עצמם.
+      </p>
+      <p class="body-text">
+        סרטונים ותכנים המוטמעים מאתרים חיצוניים (כגון יוטיוב) כפופים לנגישות של אותם אתרים.
+      </p>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">פנייה בנושא נגישות</h2>
+      <p class="body-text mb-4">
+        נתקלתם בבעיית נגישות, או זקוקים למסמך בפורמט נגיש? נשמח לשמוע ולתקן. נא לציין את כתובת העמוד ואת תיאור הבעיה.
+      </p>
+      <ul class="body-text space-y-1.5">
+        <li>דוא"ל: <a href={`mailto:${SITE.email}`} class="text-navy-mid underline underline-offset-2" dir="ltr">{SITE.email}</a></li>
+        <li>טלפון: <a href={`tel:${SITE.phoneIntl}`} class="text-navy-mid underline underline-offset-2" dir="ltr">{SITE.phone}</a></li>
+      </ul>
+      <p class="text-muted text-sm mt-5">ההצהרה עודכנה לאחרונה: {updated}.</p>
+    </div>
+
+  </div>
+  </div>
+</Layout>

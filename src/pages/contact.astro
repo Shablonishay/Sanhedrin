@@ -41,7 +41,7 @@ const schema = {
          class="card-link flex items-center gap-4 rounded-2xl p-6 bg-[#1f8f4e] text-white shadow-sm">
         <Icon name="whatsapp" class="w-11 h-11 shrink-0" />
         <span class="flex-1">
-          <span class="block font-bold text-lg">הצטרפו לקבוצת העדכונים</span>
+          <span class="block font-bold text-lg text-balance">הצטרפו לקבוצת העדכונים</span>
           <span class="block text-white/85 text-sm mt-0.5">דברי תורה בכל שישי, פסיקות ומאמרים חדשים</span>
         </span>
         <Icon name="arrow" class="w-5 h-5 shrink-0" />
@@ -112,6 +112,9 @@ const schema = {
           <button type="submit" data-via="whatsapp" class="btn btn-primary"><Icon name="whatsapp" class="w-5 h-5" />שליחה בווטסאפ</button>
           <button type="submit" data-via="email" class="btn btn-outline"><Icon name="mail" class="w-5 h-5" />שליחה בדוא"ל</button>
         </div>
+        <p class="text-xs text-muted leading-relaxed">
+          ההודעה נשלחת ישירות מהמכשיר שלכם, בווטסאפ או בדוא"ל. האתר אינו שומר את הפרטים שמילאתם.
+        </p>
       </form>
     </div>
   </div>
@@ -133,14 +136,14 @@ const schema = {
   .field-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.35rem; }
   .field {
     width: 100%;
-    border: 1px solid var(--color-line);
+    border: 1px solid #a39b89;
     border-radius: 0.625rem;
     padding: 0.7rem 0.9rem;
     font-size: 1rem;
     background: #fff;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .field:focus { outline: none; border-color: var(--color-navy-mid); box-shadow: 0 0 0 3px rgb(31 58 134 / 0.15); }
+  .field:focus { outline: 2px solid var(--color-navy-mid); outline-offset: 1px; border-color: var(--color-navy-mid); box-shadow: 0 0 0 4px rgb(31 58 134 / 0.12); }
 </style>
 
 <script>

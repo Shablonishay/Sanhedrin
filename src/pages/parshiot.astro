@@ -471,6 +471,16 @@ const entries = [
   },
 ];
 
+// Each parasha ends by quoting the same Rambam (Melachim 1). The quote is shown once at the
+// top of the page (#rambam); inside each parasha the sentence links to it instead of repeating it.
+const RAMBAM = /\s*(?:הרמב"ם הלכות מלכים:\s*)+שלוש מצוות נצטוו[\s\S]*?ונביא\.?/;
+const splitRambam = (para: string) => {
+  const m = para.match(RAMBAM);
+  if (!m || m.index === undefined) return null;
+  const before = para.slice(0, m.index).replace(/[\s;:.]+$/, '').replace(/\s*הרמב"ם הלכות מלכים$/, '').replace(/(ברמב"ם) הלכות מלכים$/, '$1');
+  return { before, after: para.slice(m.index + m[0].length).trim() };
+};
+
 const slug = (name: string) => name.replace(/^פרש(ת|ות)\s+/, '').replace(/[\s/]+/g, '-');
 const bookStarts = [
   { book: 'בראשית', first: 'פרשת בראשית' },
@@ -502,21 +512,36 @@ const books = bookStarts.map((b, i) => ({
   </PageHeader>
 
   <div class="container-page py-12 md:py-14 space-y-12">
+    <section id="rambam" class="scroll-mt-24 border-y border-line py-8">
+      <p class="tag mb-3">היסוד ההלכתי לכל הפרשות</p>
+      <blockquote class="font-serif text-xl md:text-2xl leading-relaxed text-navy">
+        "שלוש מצוות נצטוו ישראל בשעת כניסתן לארץ: למנות להם מלך, שנאמר 'שום תשים עליך מלך', ולהכרית זרעו של עמלק, ולבנות להם בית הבחירה... אין מעמידין מלך תחילה, אלא על פי בית דין של שבעים ואחד ונביא."
+      </blockquote>
+      <p class="text-muted text-sm mt-3">רמב"ם, הלכות מלכים ומלחמות א, א–ג</p>
+    </section>
+
     {books.map((b) => (
       <section id={`book-${b.book}`} class="scroll-mt-24">
         <h2 class="section-title mb-5">ספר {b.book}</h2>
-        <div class="space-y-3">
+        <div class="qa-list">
           {b.items.map((entry) => (
-            <details class="card overflow-hidden" id={slug(entry.parasha)}>
-              <summary class="flex items-center justify-between gap-4 p-4 md:p-5 cursor-pointer select-none hover:bg-parchment transition-colors">
-                <span class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-                  <span class="tag w-fit">{entry.parasha}</span>
-                  <span class="font-serif font-bold text-lg text-navy leading-snug">{entry.title}</span>
+            <details class="qa-row scroll-mt-24" id={slug(entry.parasha)}>
+              <summary>
+                <span class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span class="tag w-24 shrink-0">{entry.parasha}</span>
+                  <h3 class="font-serif font-bold text-lg text-navy leading-snug">{entry.title}</h3>
                 </span>
-                <svg class="w-4 h-4 text-navy shrink-0 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                <span class="qa-mark" aria-hidden="true"></span>
               </summary>
-              <div class="prose-he px-4 md:px-6 pb-6 pt-4 border-t border-line">
-                {entry.content.map((para: string) => <p>{para}</p>)}
+              <div class="qa-body prose-he max-w-[44rem] sm:pr-[7.25rem]">
+                {entry.content.map((para: string) => {
+                  const r = splitRambam(para);
+                  return r ? (
+                    <p>
+                      {r.before}: <a href="#rambam" class="text-navy-mid font-semibold underline underline-offset-2 decoration-gold-light hover:decoration-navy-mid">"שלוש מצוות נצטוו ישראל בשעת כניסתן לארץ..."</a> (הלכות מלכים א).{r.after && ` ${r.after}`}
+                    </p>
+                  ) : <p>{para}</p>;
+                })}
                 <p class="font-serif font-bold !text-navy text-lg">רק סנהדרין תאחד את ההלכה ואת העם!</p>
               </div>
             </details>
@@ -525,9 +550,10 @@ const books = bookStarts.map((b, i) => ({
       </section>
     ))}
 
-    <section class="band-navy rounded-2xl p-8 md:p-10 text-center">
-      <p class="verse">"הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"</p>
-      <p class="text-white/60 text-sm mt-3">מתפילת שמונה עשרה</p>
+    <section class="text-center py-4">
+      <p class="text-gold text-xs tracking-[0.6em] mb-6" aria-hidden="true">◆ ◆ ◆</p>
+      <p class="verse text-navy max-w-2xl mx-auto">"הָשִׁיבָה שׁוֹפְטֵינוּ כְּבָרִאשׁוֹנָה, וְיוֹעֲצֵינוּ כְּבַתְּחִלָּה, וְתִמְלֹךְ עָלֵינוּ אַתָּה מְהֵרָה"</p>
+      <p class="text-muted text-sm mt-3">מתפילת שמונה עשרה</p>
     </section>
   </div>
 

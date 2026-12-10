@@ -3,29 +3,26 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import JoinCta from '../components/JoinCta.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, asset, href, learnLinks } from '../data/site';
-import { rulings } from '../data/documents';
+import { SITE, asset, href, learnLinks, studyLinks, sentences, glue } from '../data/site';
+import { rulings, displayTitle } from '../data/documents';
 import heroImg from '../assets/beit-din-session.jpg';
 import tiberiasImg from '../assets/tiberias.jpg';
 import renewalImg from '../assets/renewal-tiberias.jpg';
 
 const latest = rulings.slice(0, 3);
 
-const facts = [
-  { big: '71', label: 'חכמים בבית הדין הגדול' },
-  { big: 'תשס"ה', label: 'חידוש הסנהדרין בטבריה' },
-  { big: '200+', label: 'סמוכים בדורנו' },
-  { big: 'בהתנדבות', label: 'ללא שכר, כדרישת הרמב"ם' },
-];
+// One printed line under the hero, instead of a "stats strip"
+const facts = ['שבעים ואחד חכמים', 'חודשה בטבריה, תשס"ה', 'למעלה ממאתיים סמוכים', 'בהתנדבות, כדרישת הרמב"ם'];
+
+const topics = [...learnLinks, ...studyLinks, { href: href('faq'), label: 'שאלות נפוצות', desc: 'תשובות לשאלות הנפוצות ביותר' }];
+const letters = 'אבגדהוזחטי';
 
 const supporters = [
-  { id: 'maazuz', name: 'הרב מאיר מאזוז זצ"ל', photo: 'images/rabbis/rabbi-maazuz.jpg' },
-  { id: 'sabato', name: 'הרב שבתי הכהן סבתו שליט"א', photo: 'images/rabbis/rabbi-sabato.jpg' },
-  { id: 'kook', name: 'הראי"ה קוק זצ"ל', photo: 'images/rabbis/rabbi-kook.jpg' },
-  { id: 'steinsaltz', name: 'הרב עדין אבן ישראל שטיינזלץ זצ"ל', photo: 'images/rabbis/rabbi-steinsaltz.jpg' },
+  { id: 'eliyahu', name: 'הרב שמואל אליהו שליט"א', role: 'רב העיר צפת', photo: 'images/rabbis/rabbi-eliyahu.jpg' },
+  { id: 'sabato', name: 'הרב שבתי הכהן סבתו שליט"א', role: 'ראש ישיבת "נתיבות יוסף"', photo: 'images/rabbis/rabbi-sabato.jpg' },
+  { id: 'idan', name: 'הרב צבי עידאן שליט"א', role: 'אב"ד ורב שכונת מעלות דפנה', photo: 'images/rabbis/rabbi-idan.jpg' },
+  { id: 'kook', name: 'הראי"ה קוק זצ"ל', role: 'הרב הראשי הראשון לארץ ישראל', photo: 'images/rabbis/rabbi-kook.jpg' },
 ];
-
-const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag tag-gold', 'קריאה': 'tag tag-gold' };
 ---
 
 <Layout
@@ -33,89 +30,80 @@ const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag 
   fullTitle="סנהדרין לישראל | חידוש הסנהדרין בדורנו – בית הדין הגדול של 71 חכמים"
   description="סנהדרין לישראל: חידוש הסנהדרין בדורנו על פי הרמב״ם. בית הדין הגדול של 71 חכמים, חידוש הסמיכה, פסקי דין עדכניים של בית הדין, רבנים תומכים ושאלות נפוצות."
 >
-  <!-- Hero -->
+  <!-- Hero: the photograph of the court fades into solid navy from the left -->
   <section class="relative overflow-hidden bg-navy-deep text-white">
     <Image
       src={heroImg}
-      alt=""
+      alt="ישיבת בית הדין של הסנהדרין"
       widths={[640, 1024, 1600]}
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+      class="absolute inset-0 w-full h-full object-cover object-left opacity-50"
     />
-    <div class="absolute inset-0 bg-gradient-to-l from-navy-deep via-navy-deep/85 to-navy-deep/30" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-l from-navy-deep via-navy-deep/85 to-navy-deep/20" aria-hidden="true"></div>
     <div class="relative container-wide py-20 md:py-28">
       <div class="max-w-2xl">
-        <p class="eyebrow !text-gold-light mb-4">{SITE.name}</p>
-        <h1 class="font-serif font-bold text-4xl md:text-6xl leading-[1.1] !text-white">
-          חידוש הסנהדרין <span class="text-gold-light">בדורנו</span>
+        <p class="eyebrow !text-gold-light mb-5">{SITE.name}</p>
+        <h1 class="font-serif font-medium text-[clamp(2.5rem,5vw,4rem)] leading-[1.08] tracking-[-0.01em] !text-white">
+          חידוש הסנהדרין <span class="block text-gold-light">בדורנו</span>
         </h1>
-        <p class="mt-6 text-lg md:text-xl text-white/85 leading-relaxed">
-          לשיקום מוסדות ישראל על יסוד התורה: בית דין גדול של שבעים ואחד חכמים, שיאחד את פסיקת ההלכה לעם ישראל כולו.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <a href={href('sanhedrin')} class="btn btn-light">מהי הסנהדרין</a>
-          <a href={href('rulings')} class="btn btn-ghost-light">פסיקות בית הדין</a>
-        </div>
-        <p class="font-serif text-white/70 mt-10 text-lg">
+        <p class="font-serif text-xl md:text-2xl leading-relaxed text-white/90 mt-6 text-balance">
           "וְאָשִׁיבָה שֹׁפְטַיִךְ כְּבָרִאשֹׁנָה וְיֹעֲצַיִךְ כְּבַתְּחִלָּה"
-          <span class="text-sm text-white/50 font-sans">(ישעיהו א, כו)</span>
+          <span class="block font-sans text-sm text-white/60 mt-1">ישעיהו א, כו</span>
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Facts -->
-  <section class="container-wide relative -mt-10 z-10" aria-label="עובדות">
-    <dl class="card grid grid-cols-2 lg:grid-cols-4">
-      {facts.map((f, i) => (
-        <div class:list={[
-          'p-5 md:p-6 text-center border-line',
-          i > 0 && 'lg:border-r',
-          i % 2 === 1 && 'max-lg:border-r',
-          i < 2 && 'max-lg:border-b',
-        ]}>
-          <dt class="sr-only">{f.label}</dt>
-          <dd class="font-serif font-bold text-3xl md:text-4xl text-navy"><bdi dir={/^\d/.test(f.big) ? 'ltr' : 'rtl'}>{f.big}</bdi></dd>
-          <dd class="text-muted text-sm mt-1">{f.label}</dd>
+        <p class="mt-6 text-lg text-white/85 leading-relaxed text-balance">
+          <span class="block">בית דין גדול של שבעים ואחד חכמים, שיאחד את פסיקת ההלכה לעם ישראל כולו.</span>
+          <span class="block">כאן תמצאו את פסקי בית הדין, את יסודותיו ההלכתיים ואת הדרך להצטרף.</span>
+        </p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mt-9">
+          <a href={SITE.whatsappGroup} target="_blank" rel="noopener" class="btn btn-light max-sm:w-full"><Icon name="whatsapp" class="w-5 h-5" />הצטרפו לקבוצת העדכונים</a>
+          <a href={href('sanhedrin')} class="text-white font-semibold underline underline-offset-[6px] decoration-gold-light hover:decoration-white">מהי הסנהדרין</a>
         </div>
-      ))}
-    </dl>
+      </div>
+    </div>
   </section>
 
-  <!-- Latest from the court -->
+  <!-- Facts, set as one printed line -->
+  <section class="border-b border-line bg-white" aria-label="עובדות">
+    <p class="container-wide py-5 text-center font-serif text-lg md:text-xl text-navy leading-loose max-md:leading-relaxed max-md:py-6">
+      {facts.map((f, i) => (
+        <>
+          {i > 0 && <span class="text-gold mx-3 md:mx-4 max-md:hidden" aria-hidden="true">◆</span>}
+          <span class="inline-block max-md:block">{f}</span>
+        </>
+      ))}
+    </p>
+  </section>
+
+  <!-- Latest from the court, as register entries -->
   <section class="container-wide mt-16 md:mt-20">
-    <div class="flex items-end justify-between gap-4 mb-6">
-      <div>
-        <p class="eyebrow mb-2">מבית הדין</p>
-        <h2 class="section-title">פסיקות וקריאות אחרונות</h2>
-      </div>
-      <a href={href('rulings')} class="hidden sm:inline-flex btn btn-outline btn-sm">לכל הפסיקות</a>
+    <div class="flex items-baseline justify-between gap-4 mb-6">
+      <h2 class="section-title">מבית הדין: פסיקות וקריאות אחרונות</h2>
+      <a href={href('rulings')} class="action-link shrink-0 max-sm:hidden">לכל הפסיקות</a>
     </div>
-    <div class="grid gap-4 md:grid-cols-3">
+    <div class="register">
       {latest.map((r) => (
-        <a href={href(`rulings#ruling-${r.id}`)} class="card p-6 flex flex-col group">
-          <div class="flex items-center justify-between gap-3">
-            <span class={typeTag[r.type]}>{r.type}</span>
-            <span class="text-xs text-muted">{r.date}</span>
+        <article class="register-row">
+          <div class="register-meta">
+            <time datetime={r.isoDate} class="register-date">{r.date}</time>
+            <span class="tag">{r.type}</span>
           </div>
-          <h3 class="font-serif font-bold text-lg leading-snug mt-4">{r.title}</h3>
-          {r.summary && <p class="text-muted text-sm leading-relaxed mt-2 line-clamp-3">{r.summary}</p>}
-          <span class="mt-auto pt-5 text-sm font-semibold text-navy-mid inline-flex items-center gap-1">
-            {r.video ? 'לצפייה בפסיקה' : 'לקריאת המסמך'}
-            <Icon name="arrow" class="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          </span>
-        </a>
+          <div>
+            <h3 class="font-serif font-bold text-xl md:text-2xl leading-snug">
+              <a href={href(`rulings#ruling-${r.id}`)} class="hover:underline underline-offset-4 decoration-gold-light">{displayTitle(r.title)}</a>
+            </h3>
+            {r.summary && <p class="body-text mt-2">{sentences(r.summary)[0]}</p>}
+          </div>
+        </article>
       ))}
     </div>
-    <a href={href('rulings')} class="sm:hidden btn btn-outline w-full mt-4">לכל הפסיקות</a>
+    <a href={href('rulings')} class="action-link mt-5 sm:hidden">לכל הפסיקות</a>
   </section>
 
   <!-- Why -->
-  <section class="container-wide mt-20 grid gap-10 lg:grid-cols-[1.15fr_1fr] items-center">
+  <section class="container-wide mt-20 md:mt-24 grid gap-10 lg:gap-14 lg:grid-cols-[1.15fr_1fr] items-start">
     <div>
-      <p class="eyebrow mb-2">למה עכשיו</p>
       <h2 class="section-title">"תורה אחת ומשפט אחד יהיה לכם"</h2>
       <div class="prose-he mt-5">
         <p>
@@ -128,44 +116,43 @@ const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag 
           <strong>הסנהדרין היא המוסד שהתורה קבעה כדי לאחד את ההלכה:</strong> שבעים ואחד חכמים מכל הזרמים, שמכריעים יחד ומוציאים פסק אחד לכל העם.
         </p>
       </div>
-      <a href={href('relevance')} class="btn btn-primary mt-7">למה דווקא היום</a>
+      <a href={href('relevance')} class="action-link mt-6">למה דווקא היום</a>
     </div>
-    <figure class="card overflow-hidden">
+    <figure>
       <Image src={tiberiasImg} alt="ציור של טבריה והכנרת" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 34rem, 100vw" class="w-full h-72 md:h-96 object-cover" />
-      <figcaption class="p-4 text-sm">
-        <span class="font-semibold text-navy">טבריה, עיר חידוש הסנהדרין.</span>
-        <span class="text-muted"> לפי המסורת, בטבריה תתחדש הסנהדרין תחילה.</span>
+      <figcaption class="pt-3 mt-0 border-b border-line pb-3 text-sm">
+        <span class="block font-semibold text-navy">טבריה, עיר חידוש הסנהדרין</span>
+        <span class="block text-muted">לפי המסורת, בטבריה תתחדש הסנהדרין תחילה.</span>
       </figcaption>
     </figure>
   </section>
 
   <!-- Tiberias -->
-  <section class="mt-20 bg-white border-y border-line">
-    <div class="container-wide py-16 md:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] items-start">
-      <figure class="card overflow-hidden lg:sticky lg:top-24">
+  <section class="mt-20 md:mt-24 bg-white border-y border-line">
+    <div class="container-wide py-16 md:py-20 grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.15fr] items-start">
+      <figure class="lg:sticky lg:top-24">
         <Image src={renewalImg} alt="מעמד חידוש הסנהדרין בטבריה, תשס״ה" widths={[480, 646]} sizes="(min-width: 1024px) 30rem, 100vw" class="w-full aspect-square object-cover" />
-        <figcaption class="p-4 text-sm">
-          <span class="font-semibold text-navy">מעמד חידוש הסנהדרין בטבריה (תשס"ה).</span>
-          <span class="text-muted"> שבעים ואחד סמוכים התכנסו והכריזו על חידוש הסנהדרין.</span>
+        <figcaption class="pt-3 border-b border-line pb-3 text-sm">
+          <span class="block font-semibold text-navy">מעמד חידוש הסנהדרין בטבריה (תשס"ה)</span>
+          <span class="block text-muted">שבעים ואחד סמוכים התכנסו והכריזו על חידוש הסנהדרין.</span>
         </figcaption>
       </figure>
       <div>
-        <p class="eyebrow mb-2">קבלה ומסורת</p>
         <h2 class="section-title">"ומשם עתידין להיגאל"</h2>
         <div class="prose-he mt-5">
           <p>
             קבלה ומסורת ביד חכמינו ז"ל שבטבריה עתידה הסנהדרין להתחדש. במסכת ראש השנה (לא, ב) מונה הגמרא עשר גלויות שגלתה הסנהדרין מירושלים עד טבריה, ומוסיפים חז"ל: <strong>ומשם עתידין להיגאל.</strong>
           </p>
-          <blockquote class="callout font-serif text-lg leading-relaxed">
+          <blockquote class="callout">
             "וכשנתקלקלה השורה גלו ממקום למקום ולעשרה מקומות גלו, וסופן לטבריא... וקבלה היא שבטבריא עתידין לחזור תחילה ומשם נעתקין למקדש."
-            <footer class="font-sans text-sm text-muted mt-2">רמב"ם, הלכות סנהדרין יד, יב</footer>
+            <footer>רמב"ם, הלכות סנהדרין יד, יב</footer>
           </blockquote>
-          <h3 class="font-serif font-bold text-xl !mt-8">רבי מאיר בעל הנס</h3>
+          <h3 class="font-serif font-bold text-2xl !mt-10">רבי מאיר בעל הנס</h3>
           <p>
             רבי מאיר בעל הנס ידוע כמי שביקש לחדש את הסנהדרין מתוך כמיהתו לגאולה, שידע שתבוא לאחר חידושה. הוא היה בין החכמים שייסדו מחדש את הסנהדרין באושא, לאחר שנעקרה מיבנה בעקבות מרד בר כוכבא (ג'תתצ"ב–ג'תתצ"ו, 132–136 למניינם).
           </p>
           <p>
-            בתלמוד הבבלי מתואר שם כי מונה להיות ה"חכם". בתקופת מעבר הסנהדרין לאושא ישב רבי מאיר בעיירות טבעין וערדסקוס הסמוכות לחיפה.
+            בתלמוד הבבלי (הוריות יג, ב) מסופר שכיהן בסנהדרין בתפקיד ה"חכם". בתקופת מעבר הסנהדרין לאושא ישב רבי מאיר בעיירות טבעין וערדסקוס הסמוכות לחיפה.
           </p>
         </div>
       </div>
@@ -174,75 +161,75 @@ const typeTag: Record<string, string> = { 'פסיקה': 'tag', 'הצעה': 'tag 
 
   <!-- Statement -->
   <section class="band-navy">
-    <div class="container-page py-16 md:py-20 text-center">
-      <p class="verse max-w-3xl mx-auto">
-        הגיע הזמן לאחד את עם ישראל בתורה ומצוות, לנער את עצמנו מהגלות, לבקש את מלכות בית דוד ואת השבת שופטינו כבראשונה: <span class="text-gold-light">הסנהדרין!</span>
+    <div class="container-page py-16 md:py-24 text-center">
+      <p class="text-gold-light text-sm tracking-[0.6em] mb-6" aria-hidden="true">◆ ◆ ◆</p>
+      <p class="font-serif text-[clamp(1.5rem,1.1rem+1.6vw,2.1rem)] leading-[1.6] max-w-3xl mx-auto text-balance">
+        הגיע הזמן לאחד את עם ישראל בתורה ומצוות, לנער את עצמנו מהגלות, לבקש את מלכות בית דוד ואת השבת שופטינו כבראשונה: הסנהדרין.
       </p>
     </div>
   </section>
 
-  <!-- Background -->
-  <section class="container-wide mt-16 md:mt-20 grid gap-6 lg:grid-cols-2">
-    <article class="card card-pad flex flex-col">
-      <p class="eyebrow mb-2">רקע הלכתי</p>
-      <h2 class="font-serif font-bold text-2xl">חובה לדורות</h2>
+  <!-- Background: two columns of text divided by a rule, like facing pages -->
+  <section class="container-wide mt-16 md:mt-20 grid gap-12 lg:gap-0 lg:grid-cols-2">
+    <article class="lg:pl-12 flex flex-col">
+      <p class="tag mb-2">רקע הלכתי</p>
+      <h2 class="section-title">חובה לדורות</h2>
       <p class="body-text mt-4">
         גדול הפוסקים שעסק בעניין הוא הרמב"ם. בספרו "היד החזקה" הוא פוסק את חובת בניין עם ישראל בארצו, ומרחיב בחיוב הקמת הסנהדרין ובתפקידיה עם שיבתנו לארצנו.
       </p>
-      <blockquote class="callout mt-5 text-[0.95rem] leading-relaxed">
+      <blockquote class="callout mt-5">
         "שלש מצות נצטוו ישראל בשעת כניסתן לארץ: למנות להם מלך... ולהכרית זרעו של עמלק, ולבנות בית הבחירה."
-        <footer class="text-sm text-muted mt-2">רמב"ם, הלכות מלכים ומלחמות א, א</footer>
+        <footer>רמב"ם, הלכות מלכים ומלחמות א, א</footer>
       </blockquote>
-      <a href={href('relevance')} class="mt-auto pt-6 text-navy-mid font-semibold inline-flex items-center gap-1 hover:underline">להמשך הרקע ההלכתי <Icon name="arrow" class="w-4 h-4" /></a>
+      <a href={href('relevance')} class="action-link mt-6">להמשך הרקע ההלכתי</a>
     </article>
-    <article class="card card-pad flex flex-col">
-      <p class="eyebrow mb-2">רקע היסטורי</p>
-      <h2 class="font-serif font-bold text-2xl">בית דין של שבעים ואחד</h2>
+    <article class="lg:pr-12 lg:border-r border-line flex flex-col">
+      <p class="tag mb-2">רקע היסטורי</p>
+      <h2 class="section-title">בית דין של שבעים ואחד</h2>
       <p class="body-text mt-4">
         הסנהדרין (סנהדרי גדולה, בית הדין הגדול) היא בית דין של שבעים ואחד דיינים, שהיווה ערכאה עליונה לפסיקת הלכה ומשפט בעם היהודי. הסנהדרין פעלה בעם ישראל עד שנת ד'קפ"ה (425 למניינם) לערך.
       </p>
       <p class="body-text mt-3">
         בתלמוד הבבלי פירט רבי יוחנן את התכונות הנדרשות מחברי הסנהדרין: "אין מושיבים בסנהדרין אלא בעלי חכמה, בעלי מראה, בעלי קומה, בעלי זקנה..."
       </p>
-      <a href={href('sanhedrin')} class="mt-auto pt-6 text-navy-mid font-semibold inline-flex items-center gap-1 hover:underline">על הסנהדרין ומשמעה <Icon name="arrow" class="w-4 h-4" /></a>
+      <a href={href('sanhedrin')} class="action-link mt-6">על הסנהדרין ומשמעה</a>
     </article>
   </section>
 
   <!-- Supporters -->
-  <section class="container-wide mt-16 md:mt-20">
-    <div class="flex items-end justify-between gap-4 mb-6">
-      <div>
-        <p class="eyebrow mb-2">גדולי ישראל</p>
-        <h2 class="section-title">רבנים התומכים בחידוש הסנהדרין</h2>
-      </div>
-      <a href={href('articles')} class="hidden sm:inline-flex btn btn-outline btn-sm">לכל הרבנים</a>
+  <section class="container-wide mt-20 md:mt-24">
+    <div class="flex items-baseline justify-between gap-4 mb-8">
+      <h2 class="section-title">רבנים התומכים בחידוש הסנהדרין</h2>
+      <a href={href('articles')} class="action-link shrink-0 max-sm:hidden">לכל הרבנים</a>
     </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
       {supporters.map((s) => (
-        <a href={href(`articles#${s.id}`)} class="card p-5 text-center group">
-          <img src={asset(s.photo)} alt={s.name} width="96" height="96" loading="lazy" class="w-24 h-24 mx-auto rounded-full object-cover ring-4 ring-gold-soft group-hover:ring-gold-light transition" />
-          <p class="font-serif font-bold text-navy mt-4 leading-snug">{s.name}</p>
+        <a href={href(`articles#${s.id}`)} class="group text-center">
+          <img src={asset(s.photo)} alt={s.name} width="112" height="150" loading="lazy" class="portrait mx-auto" />
+          <p class="font-serif font-bold text-lg text-navy mt-4 leading-snug text-balance group-hover:underline underline-offset-4 decoration-gold-light">{glue(s.name)}</p>
+          <p class="text-muted text-sm mt-1 text-balance">{s.role}</p>
         </a>
       ))}
     </div>
-    <a href={href('articles')} class="sm:hidden btn btn-outline w-full mt-4">לכל הרבנים</a>
+    <a href={href('articles')} class="action-link mt-8 sm:hidden">לכל הרבנים</a>
   </section>
 
-  <!-- Topics -->
-  <section class="container-wide mt-16 md:mt-20">
-    <p class="eyebrow mb-2">להרחבה</p>
-    <h2 class="section-title mb-6">נושאים באתר</h2>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {[...learnLinks, { href: href('faq'), label: 'שאלות נפוצות', desc: 'תשובות לשאלות הנפוצות ביותר' }].map((t) => (
-        <a href={t.href} class="card p-5 flex items-center justify-between gap-4 group">
-          <span>
-            <span class="block font-serif font-bold text-lg text-navy">{t.label}</span>
-            <span class="block text-muted text-sm mt-0.5">{t.desc}</span>
-          </span>
-          <Icon name="arrow" class="w-5 h-5 text-gold shrink-0 transition-transform group-hover:-translate-x-1" />
-        </a>
+  <!-- Topics, as a book's table of contents -->
+  <section class="container-wide mt-20 md:mt-24">
+    <h2 class="section-title mb-6">תוכן העניינים</h2>
+    <ol class="grid md:grid-cols-2 gap-x-12 list-none m-0 p-0 border-t border-navy">
+      {topics.map((t, i) => (
+        <li class="border-b border-dotted border-[#cfc6b3]">
+          <a href={t.href} class="group flex items-baseline gap-4 py-4">
+            <span class="font-serif font-bold text-gold-ink w-5 shrink-0">{letters[i]}.</span>
+            <span>
+              <span class="block font-serif font-bold text-xl text-navy group-hover:underline underline-offset-4 decoration-gold-light">{t.label}</span>
+              <span class="block text-muted text-sm mt-0.5">{t.desc}</span>
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ol>
   </section>
 
   <JoinCta />

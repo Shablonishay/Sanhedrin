@@ -33,9 +33,21 @@ export const SITE = {
   youtube: 'https://www.youtube.com/@%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C',
   bit: 'https://www.bitpay.co.il/app/charge/0543987273',
   officialSite: 'https://www.thesanhedrin.org',
+  /** Bing Webmaster Tools verification code (the content of the msvalidate.01 meta tag). Empty until provided. */
+  bingVerification: '',
   logo: 'images/a9aaac00894460c500a267eba47c2d1b.jpg',
   ogImage: 'og-image.jpg',
 };
+
+/** Split text into sentences, so each one can start on its own line. */
+export function sentences(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+/).filter(Boolean);
+}
+
+/** Keep a rabbi's honorific (זצ"ל, שליט"א…) on the same line as his name. */
+export function glue(name: string): string {
+  return name.replace(/ (?=(זצ"ל|זצוק"ל|שליט"א|זיע"א|ז"ל|הי"ד)$)/, '\u00A0');
+}
 
 export type NavLink = { href: string; label: string; desc?: string };
 
@@ -45,8 +57,12 @@ export const learnLinks: NavLink[] = [
   { href: href('relevance'), label: 'למה דווקא היום', desc: 'מדוע חידוש הסנהדרין דחוף בדורנו' },
   { href: href('smicha'), label: 'חידוש הסמיכה', desc: 'כיצד הוחדשה הסמיכה על פי הרמב"ם' },
   { href: href('small-bet-din'), label: 'סנהדרי קטנה בכל עיר', desc: 'בית דין של 23 בכל קהילה' },
-  { href: href('tzochek'), label: 'צוחק מי שצוחק אחרון', desc: 'הלקח ממתנגדי שיבת ציון' },
+];
+
+/** Essays and weekly Torah, grouped apart from the foundations. */
+export const studyLinks: NavLink[] = [
   { href: href('parshiot'), label: 'הסנהדרין בפרשת השבוע', desc: 'דבר תורה לכל פרשה' },
+  { href: href('tzochek'), label: 'צוחק מי שצוחק אחרון', desc: 'הלקח ממתנגדי שיבת ציון' },
 ];
 
 export const mainLinks: NavLink[] = [

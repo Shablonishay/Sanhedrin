@@ -1,5 +1,5 @@
 ---
-import { BASE } from '../data/site';
+import { BASE, sentences as split } from '../data/site';
 
 interface Props {
   title: string;
@@ -10,6 +10,9 @@ interface Props {
   dir?: 'rtl' | 'ltr';
 }
 const { title, lead, eyebrow, crumb, dir = 'rtl' } = Astro.props;
+// Every sentence of the lead starts on its own line, so a new sentence
+// never begins as a lone word at the end of a line.
+const sentences = lead ? split(lead) : [];
 ---
 
 <section class="band-navy" dir={dir}>
@@ -23,7 +26,11 @@ const { title, lead, eyebrow, crumb, dir = 'rtl' } = Astro.props;
     </nav>
     {eyebrow && <p class="eyebrow !text-gold-light mb-3">{eyebrow}</p>}
     <h1 class="font-serif font-bold text-3xl md:text-5xl leading-tight !text-white">{title}</h1>
-    {lead && <p class="mt-4 text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl">{lead}</p>}
+    {sentences.length > 0 && (
+      <p class="mt-4 text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl text-balance">
+        {sentences.map((s) => <span class="block">{s}</span>)}
+      </p>
+    )}
     <slot />
   </div>
 </section>

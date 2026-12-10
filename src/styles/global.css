@@ -9,6 +9,8 @@
   --color-gold: #b08a3e;
   --color-gold-light: #d9bd7f;
   --color-gold-soft: #f5edda;
+  /* gold for text and buttons: passes WCAG AA on white and parchment */
+  --color-gold-ink: #7d5f22;
   --color-parchment: #faf7f0;
   --color-ink: #1d2230;
   --color-muted: #5b6273;
@@ -38,6 +40,9 @@
     color: var(--color-navy);
     line-height: 1.25;
   }
+  /* Typography: balanced headings, no lone word on a paragraph's last line */
+  h1, h2, h3, h4, summary, figcaption, .tag { text-wrap: balance; }
+  p, li, dd, blockquote { text-wrap: pretty; }
   :focus-visible {
     outline: 3px solid var(--color-gold);
     outline-offset: 2px;
@@ -61,46 +66,31 @@
     .container-page, .container-wide { padding-inline: 2rem; }
   }
 
+  /* A plain panel: used only for interactive things (forms, menus, players). No shadows. */
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 0.875rem;
-    box-shadow: 0 1px 2px rgb(19 38 95 / 0.04), 0 4px 16px -8px rgb(19 38 95 / 0.08);
+    border-radius: 4px;
   }
   .card-pad { padding: 1.5rem; }
   @media (min-width: 768px) { .card-pad { padding: 2.25rem; } }
-  a.card, .card-link { transition: border-color .2s, box-shadow .2s, transform .2s; }
-  a.card:hover, .card-link:hover {
-    border-color: var(--color-gold-light);
-    box-shadow: 0 2px 4px rgb(19 38 95 / 0.05), 0 12px 28px -12px rgb(19 38 95 / 0.22);
-    transform: translateY(-2px);
-  }
+  a.card, .card-link { transition: border-color .2s; }
+  a.card:hover, .card-link:hover { border-color: var(--color-navy); }
 
-  /* Headings inside content cards */
+  /* Section heading inside a page */
   .card-title {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 1.375rem;
+    font-size: 1.625rem;
+    line-height: 1.3;
     color: var(--color-navy);
     margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-  }
-  .card-title::before {
-    content: '';
-    width: .3rem;
-    align-self: stretch;
-    min-height: 1.4em;
-    border-radius: 99px;
-    background: linear-gradient(var(--color-gold), var(--color-gold-light));
-    flex-shrink: 0;
   }
 
-  .body-text { color: #2d3343; line-height: 1.85; font-size: 1.0625rem; }
+  .body-text { color: #2d3343; line-height: 1.8; font-size: 1.0625rem; }
 
   /* Running text */
-  .prose-he { font-size: 1.0625rem; line-height: 1.85; color: #2d3343; }
+  .prose-he { font-size: 1.0625rem; line-height: 1.8; color: #2d3343; }
   .prose-he > * + * { margin-top: 1em; }
   .prose-he strong { color: var(--color-navy); font-weight: 700; }
   .prose-he a { color: var(--color-navy-mid); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-gold-light); }
@@ -118,10 +108,20 @@
     gap: .5rem;
     font-size: .8125rem;
     font-weight: 600;
-    letter-spacing: .04em;
-    color: var(--color-gold);
+    letter-spacing: .06em;
+    color: var(--color-gold-ink);
   }
-  .eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: currentColor; border-radius: 2px; }
+
+  /* Printed section ornament: a small centered mark between rules */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--color-gold);
+    font-size: .75rem;
+  }
+  .ornament::before, .ornament::after { content: ''; width: 4rem; height: 1px; background: var(--color-line); }
 
   .btn {
     display: inline-flex;
@@ -131,15 +131,15 @@
     font-weight: 600;
     font-size: .9375rem;
     padding: .7rem 1.4rem;
-    border-radius: .625rem;
-    transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s;
+    border-radius: 3px;
+    transition: background-color .2s, color .2s, border-color .2s;
     white-space: nowrap;
   }
-  .btn-sm { font-size: .8125rem; padding: .4rem .85rem; border-radius: .5rem; }
+  .btn-sm { font-size: .8125rem; padding: .4rem .85rem; }
   .btn-primary { background: var(--color-navy); color: #fff; }
   .btn-primary:hover { background: var(--color-navy-mid); }
-  .btn-gold { background: var(--color-gold); color: #fff; }
-  .btn-gold:hover { background: #9a7731; }
+  .btn-gold { background: var(--color-gold-ink); color: #fff; }
+  .btn-gold:hover { background: #6a5019; }
   .btn-outline { border: 1.5px solid var(--color-navy); color: var(--color-navy); background: transparent; }
   .btn-outline:hover { background: var(--color-navy); color: #fff; }
   .btn-light { background: #fff; color: var(--color-navy); }
@@ -147,18 +147,17 @@
   .btn-ghost-light { border: 1.5px solid rgb(255 255 255 / .45); color: #fff; }
   .btn-ghost-light:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
 
+  /* Document type / small label: plain spaced text, no pill */
   .tag {
     display: inline-flex;
     align-items: center;
-    font-size: .75rem;
+    font-size: .8125rem;
     font-weight: 600;
-    padding: .15rem .6rem;
-    border-radius: 99px;
-    background: var(--color-navy-soft);
-    color: var(--color-navy);
+    letter-spacing: .06em;
+    color: var(--color-gold-ink);
     white-space: nowrap;
   }
-  .tag-gold { background: var(--color-gold-soft); color: #7d5f22; }
+  .tag-gold { color: var(--color-gold-ink); }
 
   /* Pull quote, e.g. a verse */
   .verse {
@@ -168,24 +167,133 @@
     line-height: 1.6;
   }
 
+  /* Quotation set like a book: indented serif, thin gold rule, no box */
   .callout {
-    border-inline-start: 4px solid var(--color-gold);
-    background: var(--color-gold-soft);
-    border-radius: .5rem;
-    padding: 1rem 1.25rem;
+    border-inline-start: 2px solid var(--color-gold);
+    padding-inline-start: 1.5rem;
+    padding-block: .25rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--color-ink);
   }
+  .callout footer, .callout .src { font-family: var(--font-sans); font-size: .875rem; color: var(--color-muted); margin-top: .5rem; }
 
-  /* Subtle pattern for navy bands */
+  /* Navy frame: page headers and footer */
   .band-navy {
     background-color: var(--color-navy);
-    background-image:
-      radial-gradient(circle at 15% 20%, rgb(255 255 255 / .06), transparent 40%),
-      radial-gradient(circle at 85% 80%, rgb(176 138 62 / .16), transparent 45%);
     color: #fff;
   }
   .band-navy h1, .band-navy h2, .band-navy h3 { color: #fff; }
+
+  /* Register: documents listed like entries in a court's record book */
+  .register { border-bottom: 1px solid var(--color-line); }
+  .register-row {
+    display: grid;
+    gap: .5rem 2.5rem;
+    padding-block: 1.75rem 2rem;
+    border-top: 1px solid var(--color-navy);
+  }
+  .register-row + .register-row { border-top-color: var(--color-line); }
+  @media (min-width: 768px) {
+    .register-row { grid-template-columns: 9.5rem minmax(0, 1fr); padding-block: 2.25rem 2.5rem; }
+  }
+  .register-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+  @media (min-width: 768px) { .register-meta { flex-direction: column; gap: .35rem; padding-top: .3rem; } }
+  .register-date { font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; line-height: 1.35; color: var(--color-gold-ink); }
+  .register-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-top: 1.25rem; }
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--color-navy-mid);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-gold-light);
+    cursor: pointer;
+  }
+  .action-link:hover { color: var(--color-navy); text-decoration-color: currentColor; }
+
+  /* Portraits: a rectangle in grayscale, which unifies photos of uneven quality */
+  .portrait {
+    width: 7rem;
+    height: 9.25rem;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1) contrast(1.05);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 3px;
+    transition: filter .3s;
+  }
+  a:hover .portrait { filter: grayscale(0); }
+
+  /* Question / entry rows that open in place (FAQ, parashot): ruled lines, a thin +/− mark */
+  .qa-list { border-top: 1px solid var(--color-navy); }
+  .qa-row { border-bottom: 1px solid var(--color-line); }
+  .qa-row > summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .qa-row > summary:hover h2, .qa-row > summary:hover h3 { text-decoration: underline; text-decoration-color: var(--color-gold-light); text-underline-offset: 5px; }
+  /* Open/closed mark: a thin chevron that turns over (no plus sign: no cross shapes anywhere on the site) */
+  .qa-mark { flex-shrink: 0; width: 1.25rem; height: 1rem; display: inline-flex; align-items: center; justify-content: center; color: var(--color-gold-ink); }
+  .qa-mark::before {
+    content: '';
+    width: .55rem;
+    height: .55rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform .2s;
+  }
+  details[open] > summary .qa-mark::before { transform: translateY(25%) rotate(-135deg); }
+  .qa-body { padding-bottom: 1.75rem; }
 
   /* Collapsible rows (FAQ, parashot, rabbis) */
   .chevron { transition: transform .2s; }
   details[open] > summary .chevron { transform: rotate(180deg); }
 }
+
+/* Document pages: text runs in one column on the parchment, sections are separated by a
+   printed ornament instead of being boxed. Unlayered on purpose, so it wins over utilities. */
+.doc { max-width: 44rem; margin-inline-end: auto; }
+.doc .card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.doc > * + * { margin-top: 0 !important; }
+.doc > .card + .card,
+.doc > * + .card,
+.doc > .card + * { margin-top: 3.25rem !important; }
+.doc > .card + .card::before {
+  content: '◆   ◆   ◆';
+  white-space: pre;
+  display: block;
+  text-align: center;
+  color: var(--color-gold);
+  font-size: .6rem;
+  margin-bottom: 3rem;
+}
+.doc .card-title { font-size: 1.75rem; }
+/* A closing verse at the end of a document page */
+.doc .band-navy {
+  background: none;
+  color: var(--color-navy);
+  text-align: center;
+  border-block: 1px solid var(--color-line);
+  border-radius: 0;
+  padding: 2.5rem 1rem;
+}
+.doc .band-navy blockquote { color: var(--color-navy); font-size: 1.6rem; line-height: 1.6; }
+.doc .band-navy footer { color: var(--color-muted); }

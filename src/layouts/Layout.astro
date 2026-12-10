@@ -108,12 +108,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="author" content={SITE.name} />
     <meta name="theme-color" content="#13265f" />
     <meta name="generator" content={Astro.generator} />
 
+    <link rel="icon" href={`${BASE}favicon.ico`} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
     <link rel="icon" type="image/png" href={`${BASE}favicon.png`} />
     <link rel="apple-touch-icon" href={`${BASE}favicon.png`} />
@@ -151,5 +153,56 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Typography: a sentence's first word never hangs alone at the end of a
+      // line (glued to the next word), and a block never ends with a lone word.
+      (function () {
+        // Hebrew punctuation: gershayim (״) and geresh (׳) instead of typewriter quotes,
+        // and a spaced en dash instead of an em dash, in every visible text node.
+        var H = 'א-ת';
+        // gershayim stand before the last letter of an acronym (רמב"ם, תשפ"ז), never before a whole word (ה"חכם")
+        var gersh = new RegExp('([' + H + '])"(?=[' + H + '](?![' + H + ']))', 'g');
+        // a geresh after a lone letter only when a Hebrew year follows (ה'תשפ"ז), not before a quoted word (ה'כסף משנה')
+        var geresh1 = new RegExp("(^|[\\s(\\-–—\"״])([" + H + "])'(?=[" + H + "]+[\"״][" + H + "](?![" + H + "]))", 'g');
+        var geresh2 = new RegExp("(^|[\\s(\\-–—\"״])([" + H + "]{1,2})'(?=$|[\\s,.;:)\\-–—])", 'g');
+        ['header', 'main', 'footer'].forEach(function (tag) {
+          var root = document.querySelector(tag);
+          if (!root) return;
+          var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          var tn;
+          while ((tn = w.nextNode())) {
+            var p = tn.parentNode && tn.parentNode.nodeName;
+            if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+            var s = tn.data;
+            if (!/["'—]/.test(s)) continue;
+            s = s.replace(gersh, '$1״').replace(geresh1, '$1$2׳').replace(geresh2, '$1$2׳').replace(/ — /g, ' – ');
+            if (s !== tn.data) tn.data = s;
+          }
+        });
+      })();
+      (function () {
+        var NB =' ';
+        var sel = 'main p, main li, main dd, main blockquote, main figcaption, main h1, main h2, main h3, main h4, main summary span, main span.block, footer p';
+        var els = document.querySelectorAll(sel);
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          var nodes = [], n;
+          while ((n = walker.nextNode())) nodes.push(n);
+          var last = -1;
+          for (var k = nodes.length - 1; k >= 0; k--) { if (/\S/.test(nodes[k].data)) { last = k; break; } }
+          for (var j = 0; j < nodes.length; j++) {
+            var t = nodes[j].data;
+            // after . ! ? (and closing quotes/brackets), glue the next word to the one after it
+            t = t.replace(/([.!?]["'”׳״)\]]*\s+)(\S{1,14})\s+(?=\S)/g, '$1$2' + NB);
+            if (j === last) {
+              // glue the last two words of the block, if the last one is short
+              t = t.replace(/\s+(\S{1,10}\s*)$/, NB + '$1');
+            }
+            if (t !== nodes[j].data) nodes[j].data = t;
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

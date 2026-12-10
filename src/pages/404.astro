@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { BASE, href, learnLinks } from '../data/site';
+import { BASE, href, learnLinks, studyLinks } from '../data/site';
 ---
 
 <Layout title="העמוד לא נמצא" description="העמוד שחיפשתם לא נמצא באתר סנהדרין לישראל." noindex>
@@ -17,7 +17,7 @@ import { BASE, href, learnLinks } from '../data/site';
   </section>
   <div class="container-page py-12">
     <ul class="grid gap-3 sm:grid-cols-2 list-none m-0 p-0">
-      {learnLinks.map((l) => (
+      {[...learnLinks, ...studyLinks].map((l) => (
         <li><a href={l.href} class="card p-4 block"><span class="font-serif font-bold text-navy">{l.label}</span><span class="block text-muted text-sm">{l.desc}</span></a></li>
       ))}
     </ul>

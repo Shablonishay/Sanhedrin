@@ -1,12 +1,13 @@
 # סנהדרין לישראל (Sanhedrin LeIsrael)
 
-> סנהדרין לישראל הוא מיזם לחידוש הסנהדרין בדורנו: בית הדין הגדול של שבעים ואחד חכמים, הגוף ההלכתי העליון של עם ישראל, שחודש בטבריה בשנת תשס"ה (2004) על פי מתווה הרמב"ם (חידוש הסמיכה ואחריו חידוש הסנהדרין). מטרת המיזם: איחוד פסיקת ההלכה לעם ישראל כולו, מעבר למחיצות בין ספרדים, אשכנזים, חרדים, דתיים וחסידים.
+> סנהדרין לישראל הוא מיזם הסברה לקידום חידוש הסנהדרין בדורנו: בית הדין הגדול של שבעים ואחד חכמים, הגוף ההלכתי העליון של עם ישראל, שחודש בטבריה בשנת תשס"ה (2004) על פי מתווה הרמב"ם (חידוש הסמיכה ואחריו חידוש הסנהדרין). מטרת המיזם: איחוד פסיקת ההלכה לעם ישראל כולו, מעבר למחיצות בין ספרדים, אשכנזים, חרדים, דתיים וחסידים.
 > Sanhedrin LeIsrael is an initiative for the renewal of the Sanhedrin, the supreme Jewish court of 71 sages, renewed in Tiberias in 5765 (2004) following Maimonides' framework: first renewing rabbinic ordination (semicha), then the court itself. The site publishes the court's rulings and calls, background on the Sanhedrin, supporting rabbis and a FAQ.
 
 - אתר: https://shablonishay.github.io/Sanhedrin/
 - דוא"ל: sanhedrin.leisrael@gmail.com
 - טלפון / ווטסאפ: 054-398-7273 (+972-54-398-7273)
 - פייסבוק: https://www.facebook.com/sanhedrin.leisrael
+- האתר הרשמי של הסנהדרין: https://www.thesanhedrin.org
 
 ## עמודים
 
@@ -19,13 +20,14 @@
 - [הסנהדרין בפרשת השבוע](https://shablonishay.github.io/Sanhedrin/parshiot/): דבר תורה לכל פרשה.
 - [שאלות נפוצות](https://shablonishay.github.io/Sanhedrin/faq/)
 - [צוחק מי שצוחק אחרון](https://shablonishay.github.io/Sanhedrin/tzochek/): הלקח ממתנגדי שיבת ציון.
-- [אודות](https://shablonishay.github.io/Sanhedrin/about/)
+- [אודות](https://shablonishay.github.io/Sanhedrin/about/): מי אנחנו ומה המיזם עושה.
 - [צור קשר](https://shablonishay.github.io/Sanhedrin/contact/)
 - [Letter to the British People](https://shablonishay.github.io/Sanhedrin/letter/) (English)
+- [הצהרת נגישות](https://shablonishay.github.io/Sanhedrin/accessibility/)
 
 ## עובדות
 
 - הסנהדרין: בית דין של 71 חכמים, שפעל בעם ישראל עד שנת ד'קפ"ה (425 לספירה) לערך, ובוטל בעקבות רדיפות הרומאים.
 - בשנת תשס"ה התכנסו בטבריה 71 סמוכים וחידשו את הסנהדרין. כיום יש יותר ממאתיים סמוכים.
 - חברי הסנהדרין פועלים בהתנדבות וללא שכר, כדרישת הרמב"ם.
-- בין התומכים שהוזכרו באתר: הרב עדין אבן ישראל שטיינזלץ זצ"ל (שעמד בראש מחדשי הסנהדרין), הרב צבי עידאן, הרב מאיר מאזוז זצ"ל, הרב ישראל אריאל, הרב דב שטיין זצ"ל (מזכיר הסנהדרין).
+- בין התומכים שהוזכרו באתר: הרב עדין אבן ישראל שטיינזלץ זצ"ל (שעמד בראש מחדשי הסנהדרין), הרב צבי עידאן (העומד בראש הסנהדרין כיום), הרב שמואל אליהו, הרב שבתי סבתו, הרב מאיר מאזוז זצ"ל, הרב ישראל אריאל, הרב דב שטיין זצ"ל (מזכיר הסנהדרין).

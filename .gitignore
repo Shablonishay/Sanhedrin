@@ -24,4 +24,4 @@ pnpm-debug.log*
 .idea/
 
 # local build checks
-.build-check/
+.build-check*/

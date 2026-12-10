@@ -1,66 +1,71 @@
 ---
-import Icon from './Icon.astro';
-import { BASE, SITE, href, learnLinks, mainLinks } from '../data/site';
+import { BASE, SITE, href, learnLinks, studyLinks, mainLinks } from '../data/site';
 
 const year = new Date().getFullYear();
-const socials = [
-  { name: 'whatsapp', label: 'קבוצת העדכונים בווטסאפ', url: SITE.whatsappGroup },
-  { name: 'facebook', label: 'פייסבוק', url: SITE.facebook },
-  { name: 'youtube', label: 'יוטיוב', url: SITE.youtube },
-  { name: 'messenger', label: 'מסנג׳ר', url: SITE.messenger },
-] as const;
+const siteLinks = [
+  { href: BASE, label: 'ראשי' },
+  ...mainLinks,
+  { href: href('contact'), label: 'צור קשר' },
+];
+const contact = [
+  { href: `mailto:${SITE.email}`, label: SITE.email, ltr: true },
+  { href: `tel:${SITE.phoneIntl}`, label: SITE.phone, ltr: true },
+  { href: SITE.whatsapp, label: 'הודעה בווטסאפ', external: true },
+  { href: SITE.whatsappGroup, label: 'קבוצת העדכונים', external: true },
+  { href: SITE.facebook, label: 'פייסבוק', external: true },
+  { href: SITE.youtube, label: 'יוטיוב', external: true },
+];
 ---
 
-<footer class="band-navy mt-16">
-  <div class="container-wide pt-14 pb-8">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
-      <div>
-        <p class="font-serif font-bold text-2xl text-white">{SITE.name}</p>
-        <p class="font-serif text-gold-light mt-1">{SITE.tagline}</p>
-        <p class="text-white/70 text-sm leading-relaxed mt-4 max-w-sm">
-          מיזם לחידוש הסנהדרין בדורנו, בית הדין הגדול של שבעים ואחד חכמים, לאיחוד פסיקת ההלכה בעם ישראל.
-        </p>
-        <div class="flex gap-2 mt-5">
-          {socials.map((s) => (
-            <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label}
-               class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold flex items-center justify-center transition-colors">
-              <Icon name={s.name} class="w-4 h-4 text-white" />
-            </a>
-          ))}
-        </div>
-      </div>
+<!-- Set like a book's colophon: centered and quiet, links in lines separated by a dot -->
+<footer class="band-navy mt-16" lang="he" dir="rtl">
+  <div class="container-wide pt-16 pb-8 text-center">
+    <p class="font-serif font-bold text-3xl text-white">{SITE.name}</p>
+    <p class="font-serif text-gold-light mt-1">{SITE.tagline}</p>
+    <p class="text-white/70 text-sm leading-relaxed mt-4 max-w-md mx-auto text-balance">
+      מיזם הסברה לקידום חידוש הסנהדרין בדורנו, בית הדין הגדול של שבעים ואחד חכמים, לאיחוד פסיקת ההלכה בעם ישראל.
+    </p>
 
-      <nav aria-label="על הסנהדרין">
-        <p class="text-gold-light text-sm font-semibold mb-3">על הסנהדרין</p>
-        <ul class="space-y-2 text-sm">
-          {learnLinks.map((l) => <li><a href={l.href} class="text-white/75 hover:text-white transition-colors">{l.label}</a></li>)}
-        </ul>
-      </nav>
+    <p class="text-gold-light text-xs tracking-[0.6em] my-10" aria-hidden="true">◆ ◆ ◆</p>
 
-      <nav aria-label="באתר">
-        <p class="text-gold-light text-sm font-semibold mb-3">באתר</p>
-        <ul class="space-y-2 text-sm">
-          <li><a href={BASE} class="text-white/75 hover:text-white transition-colors">ראשי</a></li>
-          {mainLinks.map((l) => <li><a href={l.href} class="text-white/75 hover:text-white transition-colors">{l.label}</a></li>)}
-          <li><a href={href('contact')} class="text-white/75 hover:text-white transition-colors">צור קשר</a></li>
-          <li><a href={href('letter')} class="text-white/75 hover:text-white transition-colors" lang="en">Letter to the British People</a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <p class="text-gold-light text-sm font-semibold mb-3">יצירת קשר</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href={`mailto:${SITE.email}`} class="flex items-center gap-2 text-white/75 hover:text-white transition-colors"><Icon name="mail" class="w-4 h-4 shrink-0" /><span dir="ltr">{SITE.email}</span></a></li>
-          <li><a href={`tel:${SITE.phoneIntl}`} class="flex items-center gap-2 text-white/75 hover:text-white transition-colors"><Icon name="phone" class="w-4 h-4 shrink-0" /><span dir="ltr">{SITE.phone}</span></a></li>
-          <li><a href={SITE.whatsapp} target="_blank" rel="noopener" class="flex items-center gap-2 text-white/75 hover:text-white transition-colors"><Icon name="whatsapp" class="w-4 h-4 shrink-0" />הודעה בווטסאפ</a></li>
-        </ul>
-        <a href={href('contact#support')} class="btn btn-gold btn-sm mt-5"><Icon name="heart" class="w-4 h-4" />תמיכה במיזם</a>
-      </div>
+    <nav aria-label="על הסנהדרין" class="footer-line">
+      {[...learnLinks, ...studyLinks].map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <nav aria-label="באתר" class="footer-line mt-3">
+      {siteLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={href('letter')} lang="en">Letter to the British People</a>
+      <a href={SITE.officialSite} target="_blank" rel="noopener">האתר הרשמי של הסנהדרין</a>
+    </nav>
+    <div class="footer-line mt-3">
+      {contact.map((c) => (
+        <a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>{c.ltr ? <bdi dir="ltr">{c.label}</bdi> : c.label}</a>
+      ))}
+      <a href={href('contact#support')} class="footer-support">תמיכה במיזם</a>
     </div>
 
     <div class="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row gap-2 justify-between text-white/55 text-xs">
-      <p>© {year} {SITE.name}. כל הזכויות שמורות.</p>
+      <p>© {year} {SITE.name}. כל הזכויות שמורות. <span aria-hidden="true">·</span> <a href={href('accessibility')} class="underline underline-offset-2 hover:text-white">הצהרת נגישות</a></p>
       <p class="font-serif">"וְאָשִׁיבָה שֹׁפְטַיִךְ כְּבָרִאשֹׁנָה" (ישעיהו א, כו)</p>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .35rem;
+    font-size: .9375rem;
+    line-height: 1.7;
+  }
+  .footer-line a { color: rgb(255 255 255 / .78); transition: color .2s; }
+  .footer-line a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-line a + a::before {
+    content: '·';
+    display: inline-block;
+    margin-inline: .7rem;
+    color: var(--color-gold-light);
+  }
+  .footer-line .footer-support { color: var(--color-gold-light); font-weight: 600; }
+</style>

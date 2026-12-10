@@ -1,18 +1,24 @@
 ---
-import { BASE, SITE, asset, href, learnLinks, mainLinks } from '../data/site';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import { BASE, SITE, href, learnLinks, studyLinks, mainLinks } from '../data/site';
 
 const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
 const current = norm(Astro.url.pathname);
 const isActive = (link: string) => norm(link.split('#')[0]) === current;
-const learnActive = learnLinks.some((l) => isActive(l.href));
+const learnActive = [...learnLinks, ...studyLinks].some((l) => isActive(l.href));
+const groups = [
+  { title: 'יסודות', links: learnLinks },
+  { title: 'עיון ודבר תורה', links: studyLinks },
+];
 const contact = href('contact');
 ---
 
-<header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-line">
+<header id="site-header" lang="he" dir="rtl" class="sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-line">
   <div class="h-1 bg-gradient-to-l from-navy via-navy-mid to-gold"></div>
   <nav class="container-wide flex items-center justify-between gap-4 h-16" aria-label="ניווט ראשי">
     <a href={BASE} class="shrink-0 flex items-center" aria-label={`${SITE.name} – לעמוד הראשי`}>
-      <img src={asset(SITE.logo)} alt={SITE.name} width="1684" height="341" class="h-9 md:h-10 w-auto" />
+      <Image src={logo} alt={SITE.name} height={40} densities={[1, 2]} format="webp" loading="eager" class="h-9 md:h-10 w-auto" />
     </a>
 
     <!-- Desktop -->
@@ -27,12 +33,17 @@ const contact = href('contact');
           על הסנהדרין
           <svg class="w-3.5 h-3.5 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
         </button>
-        <div id="learn-menu" class="dropdown hidden absolute right-0 top-full mt-2 w-[34rem] card p-3 grid grid-cols-2 gap-1">
-          {learnLinks.map((l) => (
-            <a href={l.href} class:list={['block rounded-lg px-3 py-2.5 hover:bg-parchment transition-colors', isActive(l.href) && 'bg-navy-soft']}>
-              <span class="block font-semibold text-navy text-[0.95rem]">{l.label}</span>
-              <span class="block text-muted text-xs mt-0.5">{l.desc}</span>
-            </a>
+        <div id="learn-menu" class="dropdown hidden absolute right-0 top-full mt-2 w-[36rem] card p-4 grid grid-cols-[1.25fr_1fr] gap-4">
+          {groups.map((g, gi) => (
+            <div class:list={[gi > 0 && 'border-r border-line pr-4']}>
+              <p class="text-xs font-semibold text-gold-ink px-3 mb-1.5">{g.title}</p>
+              {g.links.map((l) => (
+                <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined} class:list={['block rounded-lg px-3 py-2 hover:bg-parchment transition-colors', isActive(l.href) && 'bg-navy-soft']}>
+                  <span class="block font-semibold text-navy text-[0.95rem]">{l.label}</span>
+                  <span class="block text-muted text-xs mt-0.5">{l.desc}</span>
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </li>
@@ -51,7 +62,7 @@ const contact = href('contact');
       aria-controls="mobile-menu"
     >
       <svg class="w-5 h-5 icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
-      <svg class="w-5 h-5 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
+      <svg class="w-5 h-5 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="M6 15l6-6 6 6" /></svg>
       תפריט
     </button>
   </nav>
@@ -65,14 +76,16 @@ const contact = href('contact');
           <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
         ))}
       </ul>
-      <div>
-        <p class="text-xs font-semibold text-gold mb-2 px-3">על הסנהדרין</p>
-        <ul class="grid gap-1 list-none m-0 p-0">
-          {learnLinks.map((l) => (
-            <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
-          ))}
-        </ul>
-      </div>
+      {groups.map((g) => (
+        <div>
+          <p class="text-xs font-semibold text-gold-ink mb-2 px-3">{g.title}</p>
+          <ul class="grid gap-1 list-none m-0 p-0">
+            {g.links.map((l) => (
+              <li><a href={l.href} class:list={['m-link', isActive(l.href) && 'is-active']}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <a href={contact} class="btn btn-primary w-full">הצטרפו אלינו / צור קשר</a>
     </div>
   </div>
@@ -119,7 +132,14 @@ const contact = href('contact');
       if (!item.contains(e.target as Node)) set(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') set(false);
+      if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+        set(false);
+        btn.focus();
+      }
+    });
+    // Close when keyboard focus leaves the menu
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) set(false);
     });
   });
 
@@ -134,7 +154,10 @@ const contact = href('contact');
   };
   toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+      setMenu(false);
+      toggle.focus();
+    }
   });
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 </script>
